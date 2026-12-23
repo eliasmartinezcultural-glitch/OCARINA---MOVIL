@@ -56,6 +56,8 @@
       <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar proyectos, temas..." autocomplete="off" aria-label="Buscar en todos los proyectos"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>×</button><kbd>⌕</kbd></label>
       <div class="filter-row" id="filters" aria-label="Filtrar proyectos">
         <button class="filter-chip active" data-filter="todos" type="button" aria-pressed="true">Todos</button>
+        <button class="filter-chip" data-filter="principales" type="button" aria-pressed="false">Principales</button>
+        <button class="filter-chip" data-filter="archivo" type="button" aria-pressed="false">Archivo</button>
         <button class="filter-chip" data-filter="audiovisual" type="button" aria-pressed="false">Audiovisual</button>
         <button class="filter-chip" data-filter="cultura" type="button" aria-pressed="false">Cultura</button>
         <button class="filter-chip" data-filter="juegos" type="button" aria-pressed="false">Juegos</button>
@@ -65,6 +67,7 @@
         <button class="filter-chip" data-filter="tecnologia" type="button" aria-pressed="false">Tecnología</button>
         <button class="filter-chip" data-filter="universos" type="button" aria-pressed="false">Universos</button>
         <button class="filter-chip" data-filter="herramientas" type="button" aria-pressed="false">Herramientas</button>
+        <button class="filter-chip" data-filter="colaboraciones" type="button" aria-pressed="false">Colaboraciones</button>
       </div>
       <div class="catalog-tools"><div class="results-line"><span id="resultCount" aria-live="polite">Preparando catálogo…</span><span>CATÁLOGO OCARINA</span></div><label class="sort-control">Ordenar <select id="sortSelect" aria-label="Ordenar proyectos"><option value="featured">Relevancia</option><option value="az">A a Z</option><option value="za">Z a A</option></select></label></div>
       <div class="project-grid" id="projectGrid" aria-live="polite"></div>
