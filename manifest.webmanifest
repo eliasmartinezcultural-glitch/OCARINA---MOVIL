@@ -14,8 +14,8 @@
   "categories": ["education", "entertainment", "lifestyle"],
   "shortcuts": [
     {"name":"Explorar universos","short_name":"Universos","url":"./#universos","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml"}]},
-    {"name":"Escuchar radio","short_name":"Radio","url":"https://zeno.fm/radio/radiando-ando/"},
-    {"name":"Ver videos","short_name":"Videos","url":"https://www.youtube.com/@EliasM-creator"}
+    {"name":"Escuchar radio","short_name":"Radio","url":"./#radio"},
+    {"name":"Ver videos","short_name":"Videos","url":"./#videos"}
   ],
   "icons": [
     {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
