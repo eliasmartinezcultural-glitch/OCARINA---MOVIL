@@ -1,4 +1,4 @@
-const CACHE_NAME='ocarina-movil-v3';
+const CACHE_NAME='ocarina-movil-v4';
 const CORE=['./','./index.html','./styles.css','./projects.js','./app.js','./manifest.webmanifest','./assets/icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)));
