@@ -41,4 +41,4 @@ En GitHub: Settings → Pages → Deploy from a branch → main → / (root).
 URL prevista: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
 
 ## Estado de esta entrega
-Versión 0.2: catálogo ampliado, filtros, búsqueda, guardados locales, navegación móvil y base PWA. La verificación de cada proyecto público y la revisión de contenidos siguen pendientes; no se declara que la publicación de Pages esté activa hasta comprobarla.
+Versión 0.3: catálogo ampliado, filtros, búsqueda, guardados locales, navegación móvil, instalación guiada y atajos PWA. La verificación de cada proyecto público y la revisión de contenidos siguen pendientes; no se declara que la publicación de Pages esté activa hasta comprobarla.
