@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Versión 0.3 · Acceso móvil y control de calidad
+- Botón de instalación visible también en navegadores sin aviso automático.
+- Instrucciones específicas para agregar al inicio en iPhone y Android.
+- Atajos de Universos, Radio y Videos desde el icono de la PWA.
+- Caché versionada para distribuir la actualización.
+
 ## Versión 0.2 · Arquitectura móvil ampliada
 - Catálogo independiente de 54 repositorios identificados.
 - Clasificación editorial: Núcleo, Archivo y Colaboraciones.
