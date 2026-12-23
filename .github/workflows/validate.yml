@@ -1,14 +1,11 @@
 name: Validar Ocarina Móvil
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   validar:
     runs-on: ubuntu-latest
@@ -19,12 +16,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Revisar sintaxis JavaScript
+      - name: Revisar sintaxis
         run: |
           node --check app.js
           node --check projects.js
           node --check sw.js
-      - name: Validar catálogo
+      - name: Validar catálogo y reglas públicas
         run: node scripts/validate-catalog.mjs
       - name: Validar manifiesto
         run: node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest','utf8')); console.log('Manifiesto válido')"
+      - name: Verificar páginas esenciales
+        run: |
+          test -s index.html
+          test -s privacidad.html
+          test -s 404.html
+          test -s assets/icon.svg
+          echo "Estructura pública completa."
