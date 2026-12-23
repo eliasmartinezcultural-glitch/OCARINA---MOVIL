@@ -1,0 +1,15 @@
+{
+  "name": "Ocarina Móvil",
+  "short_name": "Ocarina",
+  "description": "Todos los universos de Ocarina Producciones en tu celular.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f0e8",
+  "theme_color": "#172d42",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
