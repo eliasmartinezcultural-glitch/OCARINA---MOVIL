@@ -35,7 +35,7 @@ play?.addEventListener('click',()=>{if(audio?.paused)startAudio();else audio?.pa
 volume?.addEventListener('input',()=>{if(audio)audio.volume=Number(volume.value);});
 audio?.addEventListener('playing',()=>radioStatus('playing'));audio?.addEventListener('waiting',()=>radioStatus('connecting'));audio?.addEventListener('pause',()=>radioStatus('paused'));audio?.addEventListener('error',()=>radioStatus('error'));
 try{if(localStorage.getItem('ocarina-radio-hidden')==='1'){dock.hidden=true;reopen.hidden=false;}}catch(error){}
-hide?.addEventListener('click',()=>{if(audio&&!audio.paused)audio.pause();if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;try{localStorage.setItem('ocarina-radio-hidden','1');}catch(error){}});
+hide?.addEventListener('click',()=>{if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;try{localStorage.setItem('ocarina-radio-hidden','1');}catch(error){}});
 reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;try{localStorage.removeItem('ocarina-radio-hidden');}catch(error){}});
 radioStatus('ready');
 
