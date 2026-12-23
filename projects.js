@@ -1,7 +1,7 @@
-/* Puertas públicas verificadas de Ocarina. No incluir repositorios ni desarrollos internos. */
-window.OCARINA_PROJECTS = [
- {id:"youtube",title:"Ocarina audiovisual",subtitle:"Videos y producciones",description:"Historias, registros y contenidos audiovisuales publicados por Ocarina.",category:"Audiovisual",icon:"▶",url:"https://www.youtube.com/@EliasM-creator",action:"Ver producciones",verified:true},
- {id:"radio",title:"Radiando Ando",subtitle:"Radio online",description:"Escuchá la radio desde tu teléfono y acompañanos estés donde estés.",category:"Audio",icon:"♫",url:"https://zeno.fm/radio/radiando-ando/",action:"Escuchar ahora",verified:true},
- {id:"instagram",title:"Ocarina en Instagram",subtitle:"Novedades y producciones",description:"Seguinos para conocer publicaciones, trabajos y nuevas historias.",category:"Comunidad",icon:"◎",url:"https://www.instagram.com/ocarina_producciones.spch/",action:"Ver Instagram",verified:true},
- {id:"facebook",title:"Comunidad Ocarina",subtitle:"Facebook",description:"Un espacio para seguir las novedades y encontrarnos con la comunidad.",category:"Comunidad",icon:"f",url:"https://www.facebook.com/61572235945053",action:"Visitar Facebook",verified:true}
+/* Solo puertas públicas verificadas. Nunca incluir repositorios ni desarrollos internos. */
+window.OCARINA_PROJECTS=[
+{id:"youtube",title:"Ocarina audiovisual",subtitle:"Videos y producciones",description:"Historias, registros y contenidos audiovisuales publicados por Ocarina.",category:"Audiovisual",icon:"▶",url:"https://www.youtube.com/@EliasM-creator",action:"Ver producciones",verified:true},
+{id:"radio",title:"Radiando Ando",subtitle:"Radio online",description:"Escuchá la radio desde tu teléfono y acompañanos estés donde estés.",category:"Audio",icon:"♫",url:"https://zeno.fm/radio/radiando-ando/",action:"Escuchar ahora",verified:true},
+{id:"instagram",title:"Ocarina en Instagram",subtitle:"Novedades y producciones",description:"Seguinos para conocer publicaciones, trabajos y nuevas historias.",category:"Comunidad",icon:"◎",url:"https://www.instagram.com/ocarina_producciones.spch/",action:"Ver Instagram",verified:true},
+{id:"facebook",title:"Comunidad Ocarina",subtitle:"Facebook",description:"Un espacio para seguir las novedades y encontrarnos con la comunidad.",category:"Comunidad",icon:"f",url:"https://www.facebook.com/61572235945053",action:"Visitar Facebook",verified:true}
 ];
