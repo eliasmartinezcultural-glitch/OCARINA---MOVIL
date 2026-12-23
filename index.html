@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172d42">
+  <meta name="description" content="Todos los universos, proyectos y producciones de Ocarina en un solo lugar, pensado para usar desde el celular.">
+  <title>Ocarina Móvil — Todos nuestros universos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ocarina Móvil, inicio">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span><strong>OCARINA</strong><small>UNIVERSOS EN MOVIMIENTO</small></span>
+    </a>
+    <button class="icon-button" id="shareBtn" type="button" aria-label="Compartir Ocarina Móvil" title="Compartir">↗</button>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-kicker"><span class="live-dot"></span> CULTURA · TERRITORIO · CREATIVIDAD</div>
+      <h1>Todo Ocarina.<br><em>En tu bolsillo.</em></h1>
+      <p>Un solo lugar para explorar lo que hacemos, descubrir nuestros proyectos y entrar directamente a cada universo.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#universos">Explorar universos <span>↓</span></a>
+        <button class="button button-outline" id="installBtn" type="button" hidden>Instalar acceso</button>
+      </div>
+      <div class="hero-foot"><span>Historias, personas y territorio.</span><span>01 / OCARINA MÓVIL</span></div>
+    </section>
+
+    <section class="quick-area" aria-label="Accesos directos">
+      <div class="section-heading compact">
+        <div><span class="eyebrow">A UN TOQUE</span><h2>Accesos rápidos</h2></div>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card quick-radio" href="https://zeno.fm/radio/radiando-ando/" target="_blank" rel="noopener"><span class="quick-icon">♫</span><span><strong>Escuchar radio</strong><small>Radiando Ando</small></span><b>↗</b></a>
+        <a class="quick-card" href="https://www.youtube.com/@EliasM-creator" target="_blank" rel="noopener"><span class="quick-icon">▶</span><span><strong>Ver videos</strong><small>YouTube</small></span><b>↗</b></a>
+        <a class="quick-card" href="https://www.instagram.com/ocarina_producciones.spch/" target="_blank" rel="noopener"><span class="quick-icon">◎</span><span><strong>Instagram</strong><small>Novedades y trabajos</small></span><b>↗</b></a>
+        <a class="quick-card" href="https://www.facebook.com/61572235945053" target="_blank" rel="noopener"><span class="quick-icon">f</span><span><strong>Facebook</strong><small>Comunidad Ocarina</small></span><b>↗</b></a>
+      </div>
+    </section>
+
+    <section class="universe-section" id="universos">
+      <div class="section-heading">
+        <div><span class="eyebrow">EL MAPA COMPLETO</span><h2>Explorá nuestros universos</h2><p>Elegí un proyecto o buscá por nombre.</p></div>
+      </div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar proyectos, temas..." autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="filter-row" id="filters" aria-label="Filtrar proyectos">
+        <button class="filter-chip active" data-filter="todos" type="button">Todos</button>
+        <button class="filter-chip" data-filter="audiovisual" type="button">Audiovisual</button>
+        <button class="filter-chip" data-filter="cultura" type="button">Cultura</button>
+        <button class="filter-chip" data-filter="juegos" type="button">Juegos</button>
+        <button class="filter-chip" data-filter="herramientas" type="button">Herramientas</button>
+      </div>
+      <div class="results-line"><span id="resultCount">11 proyectos</span><span>ACCESO DIRECTO ↗</span></div>
+      <div class="project-grid" id="projectGrid">
+        <a class="project-card featured" data-category="cultura" data-search="multiverso ocarina plataforma proyectos mundos" href="https://github.com/eliasmartinezcultural-glitch/MULTIVERSO-OCARINA" target="_blank" rel="noopener">
+          <span class="card-number">01 / CENTRAL</span><span class="project-symbol">✳</span><h3>Multiverso Ocarina</h3><p>La puerta institucional a los mundos y desarrollos de Ocarina.</p><span class="card-link">Explorar el multiverso <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="audiovisual" data-search="ocarina tv videos audiovisual producciones" href="https://github.com/eliasmartinezcultural-glitch/OCARINA-TV" target="_blank" rel="noopener">
+          <span class="card-number">02 / IMAGEN</span><span class="project-symbol">▶</span><h3>Ocarina TV</h3><p>Producciones audiovisuales, videos e historias.</p><span class="card-link">Entrar <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="audiovisual" data-search="ocarina wild naturaleza territorio fauna" href="https://github.com/eliasmartinezcultural-glitch/OCARINA-WILD" target="_blank" rel="noopener">
+          <span class="card-number">03 / NATURALEZA</span><span class="project-symbol">⌁</span><h3>Ocarina Wild</h3><p>Naturaleza, paisaje y vida en el territorio.</p><span class="card-link">Entrar <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="cultura" data-search="librito biblioteca digital libros hemeroteca obras" href="https://github.com/eliasmartinezcultural-glitch/LIBRITO" target="_blank" rel="noopener">
+          <span class="card-number">04 / LECTURA</span><span class="project-symbol">▤</span><h3>Librito</h3><p>Biblioteca digital, obras, hemeroteca y recursos.</p><span class="card-link">Abrir biblioteca <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="herramientas" data-search="soporte local chañar a mano servicios instituciones teléfonos" href="https://github.com/eliasmartinezcultural-glitch/SOPORTE-LOCAL" target="_blank" rel="noopener">
+          <span class="card-number">05 / COMUNIDAD</span><span class="project-symbol">⌖</span><h3>Soporte Local</h3><p>Información útil, contactos y servicios de cercanía.</p><span class="card-link">Consultar <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="juegos" data-search="sabias que historia chañar juego verdadero falso" href="https://github.com/eliasmartinezcultural-glitch/SABIAS-QUE" target="_blank" rel="noopener">
+          <span class="card-number">06 / APRENDER</span><span class="project-symbol">?</span><h3>¿Sabías qué?</h3><p>Juego para descubrir historias y curiosidades locales.</p><span class="card-link">Jugar y descubrir <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="cultura" data-search="entre paca y moscatel historia chañar libro memoria" href="https://github.com/eliasmartinezcultural-glitch/ENTRE-PACA-Y-MOSCATEL" target="_blank" rel="noopener">
+          <span class="card-number">07 / MEMORIA</span><span class="project-symbol">❧</span><h3>Entre Paca y Moscatel</h3><p>Un recorrido por la memoria y la historia del lugar.</p><span class="card-link">Conocer el proyecto <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="herramientas" data-search="chañar hub mapa recursos local" href="https://github.com/eliasmartinezcultural-glitch/chanar-hub" target="_blank" rel="noopener">
+          <span class="card-number">08 / TERRITORIO</span><span class="project-symbol">⌘</span><h3>Chañar Hub</h3><p>Un punto de encuentro para recursos y proyectos locales.</p><span class="card-link">Entrar <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="juegos" data-search="simon dice encuentra mapa interactivo san patricio chañar" href="https://github.com/eliasmartinezcultural-glitch/Simon-dice-Encuentra" target="_blank" rel="noopener">
+          <span class="card-number">09 / EXPLORAR</span><span class="project-symbol">◎</span><h3>Simón dice: encontrá</h3><p>Una experiencia lúdica para explorar y ubicar lugares.</p><span class="card-link">Descubrir <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="herramientas" data-search="codigo cero herramientas tecnología" href="https://github.com/eliasmartinezcultural-glitch/C-DIGO-CERO" target="_blank" rel="noopener">
+          <span class="card-number">10 / TECNOLOGÍA</span><span class="project-symbol">⌁</span><h3>Código Cero</h3><p>Experimentos, recursos y soluciones digitales.</p><span class="card-link">Explorar <b>↗</b></span>
+        </a>
+        <a class="project-card" data-category="cultura" data-search="historia chañar history chañar patrimonio memoria" href="https://github.com/eliasmartinezcultural-glitch/HISTORY-CHA-AR" target="_blank" rel="noopener">
+          <span class="card-number">11 / HISTORIA</span><span class="project-symbol">◷</span><h3>Historia Chañar</h3><p>Memoria, patrimonio e identidad local.</p><span class="card-link">Conocer <b>↗</b></span>
+        </a>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No encontramos proyectos con esa búsqueda. Probá con otra palabra.</p>
+      <p class="catalog-note">Este catálogo inicial reúne proyectos identificados. Se ampliará y verificará para mostrar el archivo completo de Ocarina.</p>
+    </section>
+
+    <section class="about-section" id="oc arina">
+      <span class="eyebrow">QUIÉNES SOMOS</span>
+      <h2>Historias, personas y territorio.</h2>
+      <p>Ocarina Producciones es un proyecto independiente de comunicación y producción audiovisual que crea experiencias, contenidos y herramientas con identidad territorial.</p>
+      <a class="text-link" href="https://www.instagram.com/ocarina_producciones.spch/" target="_blank" rel="noopener">Conocer y contactar a Ocarina <span>↗</span></a>
+    </section>
+
+    <section class="contact-section">
+      <div><span class="eyebrow">¿TENÉS UNA IDEA?</span><h2>Hagamos algo que valga la pena contar.</h2><p>Propuestas, colaboraciones, historias y proyectos.</p></div>
+      <a class="button button-light" href="https://www.instagram.com/ocarina_producciones.spch/" target="_blank" rel="noopener">Contactar <span>↗</span></a>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a class="nav-item selected" href="#inicio"><span>⌂</span><small>Inicio</small></a>
+    <a class="nav-item" href="#universos"><span>✳</span><small>Universos</small></a>
+    <a class="nav-item" href="https://zeno.fm/radio/radiando-ando/" target="_blank" rel="noopener"><span>♫</span><small>Radio</small></a>
+    <a class="nav-item" href="https://www.instagram.com/ocarina_producciones.spch/" target="_blank" rel="noopener"><span>◎</span><small>Contacto</small></a>
+  </nav>
+
+  <footer><span>OCARINA PRODUCCIONES</span><span>Un desarrollo de Universo Ocarina · Elías Martínez</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
