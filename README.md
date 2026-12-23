@@ -2,27 +2,43 @@
 
 Centro de acceso móvil a los proyectos, contenidos y universos de Ocarina Producciones.
 
-## Principios
-- Diseñado primero para teléfonos y pantallas táctiles.
-- Navegación simple, botones cómodos y lectura clara.
-- Carga ligera, sin cuentas ni registro.
-- Catálogo buscable y filtrable.
-- Accesos directos a radio, video y redes.
-- Base PWA: instalación opcional y caché básica.
-- Proyecto independiente: no modifica ni depende de Multiverso Ocarina.
+## Ley principal
+**Toda decisión se diseña primero para el teléfono.** La versión de escritorio es una adaptación posterior, nunca el punto de partida.
+
+## Experiencia móvil
+- Diseño mobile-first y navegación inferior accesible con el pulgar.
+- Controles táctiles amplios, lectura cómoda y una acción clara por bloque.
+- Buscador global, filtros temáticos y orden por relevancia o alfabeto.
+- Catálogo progresivo: muestra 12 proyectos y permite cargar más.
+- Guardados locales sin cuenta, registro ni envío de datos personales.
+- Atajos a radio, YouTube, Instagram y Facebook.
+- Compartir desde el menú nativo del teléfono cuando el navegador lo permite.
+- Detección de conexión y mensajes breves.
+- PWA con instalación opcional y caché básica de recursos.
+- Respeto por las preferencias de movimiento reducido y controles accesibles.
+
+## Catálogo
+El archivo projects.js contiene el catálogo independiente de la interfaz. Actualmente incluye 54 repositorios localizados en la cuenta y clasificados como Núcleo, Archivo o Colaboraciones.
+
+La inclusión en el archivo no significa que un proyecto esté terminado, activo o publicado. Cuando no existe un sitio público verificado, el acceso lleva al repositorio de desarrollo de GitHub y se identifica como tal.
 
 ## Estructura
-- `index.html`: portada y catálogo.
-- `styles.css`: diseño adaptable.
-- `app.js`: búsqueda, filtros, compartir, instalación y navegación.
-- `manifest.webmanifest`: identidad instalable.
-- `sw.js`: caché básica.
-- `assets/icon.svg`: icono.
+- index.html: estructura semántica, portada y navegación.
+- styles.css: sistema visual mobile-first, accesibilidad y adaptación a pantallas amplias.
+- projects.js: catálogo de proyectos, separado de la presentación.
+- app.js: búsqueda, filtros, orden, favoritos, compartir, instalación y navegación.
+- manifest.webmanifest: identidad instalable.
+- sw.js: caché local y funcionamiento básico sin conexión.
+- assets/icon.svg: icono vectorial.
+- docs/ARQUITECTURA-MOVIL.md: reglas técnicas y de experiencia.
 
-## Estado
-Primera versión funcional de la portada y catálogo inicial. Los enlaces a proyectos se dirigen a sus repositorios oficiales como destino verificable inicial; en la siguiente etapa se comprobarán las URLs públicas de cada experiencia y se completará el inventario de Ocarina antes de presentarlo como catálogo exhaustivo.
+## Privacidad
+No hay inicio de sesión, formularios, analítica, perfiles ni envío de favoritos a servidores. Los favoritos se guardan solamente en el almacenamiento local del navegador de ese dispositivo.
 
 ## Publicación
-Configurar GitHub Pages desde Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+En GitHub: Settings → Pages → Deploy from a branch → main → / (root).
 
-URL esperada de Pages: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
+URL prevista: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
+
+## Estado de esta entrega
+Versión 0.2: catálogo ampliado, filtros, búsqueda, guardados locales, navegación móvil y base PWA. La verificación de cada proyecto público y la revisión de contenidos siguen pendientes; no se declara que la publicación de Pages esté activa hasta comprobarla.
