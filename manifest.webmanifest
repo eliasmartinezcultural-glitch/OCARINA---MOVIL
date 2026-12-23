@@ -1,23 +1,16 @@
 {
-  "id": "./",
-  "name": "Ocarina Móvil",
-  "short_name": "Ocarina",
-  "description": "Todos los universos y proyectos de Ocarina Producciones, diseñados para el celular.",
-  "lang": "es-AR",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
-  "background_color": "#f4f0e8",
-  "theme_color": "#172d42",
-  "categories": ["education", "entertainment", "lifestyle"],
-  "shortcuts": [
-    {"name":"Explorar universos","short_name":"Universos","url":"./#universos","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml"}]},
-    {"name":"Escuchar radio","short_name":"Radio","url":"./#radio"},
-    {"name":"Ver videos","short_name":"Videos","url":"./#videos"}
-  ],
-  "icons": [
-    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
-  ]
+ "id":"./",
+ "name":"Ocarina Móvil",
+ "short_name":"Ocarina",
+ "description":"Historias, cultura, territorio y producciones de Ocarina.",
+ "lang":"es-AR",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "display_override":["standalone","minimal-ui"],
+ "orientation":"portrait",
+ "background_color":"#17191f",
+ "theme_color":"#17191f",
+ "categories":["education","entertainment","lifestyle"],
+ "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
