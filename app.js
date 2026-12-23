@@ -93,8 +93,8 @@ let installPrompt;
 const installBtn=$('installBtn');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installBtn)installBtn.hidden=false;});
 installBtn?.addEventListener('click',async()=>{
- if(!installPrompt){showToast('Podés agregar Ocarina desde el menú del navegador.');return;}
- installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;
+ if(!installPrompt){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);showToast(ios?'En Safari: Compartir → Añadir a pantalla de inicio.':'Abrí el menú del navegador y elegí Instalar aplicación o Añadir a pantalla de inicio.');return;}
+ installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;showToast(choice.outcome==='accepted'?'Ocarina Móvil se está agregando al inicio.':'Podés volver a intentarlo desde este botón.');
 });
 function updateConnection(){
  const online=navigator.onLine;
