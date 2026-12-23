@@ -1,11 +1,43 @@
 (()=>{'use strict';
-const entries=Array.isArray(window.OCARINA_PROJECTS)?window.OCARINA_PROJECTS.filter(item=>item.verified===true&&/^https:\/\//.test(item.url)&&!item.url.includes('github.com')):[];
-const list=document.getElementById('experienceList');
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(list)list.innerHTML=entries.map((item,index)=>`<a class="experience-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><div class="experience-meta"><span>${String(index+1).padStart(2,'0')} / ${esc(item.category.toUpperCase())}</span><span class="experience-icon">${esc(item.icon)}</span></div><div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></div><div class="experience-enter"><span>${esc(item.action)}</span><b>↗</b></div></a>`).join('');
-let timer;const toast=document.getElementById('toast');function notify(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2300);}
-document.getElementById('shareBtn')?.addEventListener('click',async()=>{const data={title:'Ocarina Móvil',text:'Descubrí Ocarina Producciones: historias, cultura y territorio.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);notify('Enlace copiado. Ya podés compartirlo.');}else notify('Compartí el enlace desde el navegador.');}catch(error){if(error.name!=='AbortError')notify('No se pudo compartir en este momento.');}});
+const $=(selector,root=document)=>root.querySelector(selector);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const toast=$('#toast');let toastTimer;
+function notify(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
+const works=Array.isArray(window.OCARINA_WORKS)?window.OCARINA_WORKS:[];
+const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES:[];
+const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
+const site=window.OCARINA_SITE||'';
+const workGrid=$('#workGrid');
+if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
+const universeGrid=$('#universeGrid');
+if(universeGrid)universeGrid.innerHTML=universes.map(item=>`<a class="universe-card ${esc(item.theme)}" href="${esc(site+item.path)}" target="_blank" rel="noopener noreferrer"><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Entrar ↗</b></a>`).join('');
+const servicesGrid=$('#servicesGrid');
+if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card"><span class="service-number">${esc(item.number)}</span><span class="service-icon">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
+
+$('#shareBtn')?.addEventListener('click',async()=>{const data={title:'Ocarina Móvil',text:'Descubrí Ocarina Producciones: historias, cultura y territorio.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);notify('Enlace copiado. Ya podés compartirlo.');}else notify('Usá la opción Compartir de tu navegador.');}catch(error){if(error.name!=='AbortError')notify('No se pudo compartir en este momento.');}});
+
+let installPrompt=null;const installBtn=$('#installBtn');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installBtn)installBtn.hidden=false;});
+installBtn?.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;if(result.outcome==='accepted')notify('Ocarina Móvil se está instalando.');return;}notify(/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari: Compartir → Agregar a pantalla de inicio.':'Abrí el menú del navegador y elegí Instalar o Agregar a pantalla de inicio.');});
+window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.hidden=true;notify('Ocarina Móvil quedó instalada.');});
+
+const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. Algunas experiencias externas no estarán disponibles.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
+
 const nav=[...document.querySelectorAll('.nav-item')],sections=nav.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}),{rootMargin:'-28% 0px -62% 0px'});sections.forEach(section=>observer.observe(section));}
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}),{rootMargin:'-28% 0px -62% 0px',threshold:0});sections.forEach(section=>observer.observe(section));}
+
+const audio=$('#radioAudio'),play=$('#radioPlay'),state=$('#radioState'),message=$('#radioMessage'),volume=$('#radioVolume'),dock=$('#radioDock'),hide=$('#radioHide'),reopen=$('#radioReopen');let audioReady=false;
+const radioStates={ready:['LISTO','Escuchá nuestra transmisión.','▶'],connecting:['CONECTANDO','Conectando con la transmisión…','Ⅱ'],playing:['EN VIVO','Estás escuchando Ocarina Radio.','Ⅱ'],paused:['PAUSADA','La transmisión quedó pausada.','▶'],error:['SIN SEÑAL','No pudimos conectar. Probá abrir la radio online.','▶']};
+function radioStatus(name){const item=radioStates[name]||radioStates.ready;if(state)state.textContent=item[0];if(message)message.textContent=item[1];if(play){play.textContent=item[2];play.setAttribute('aria-label',name==='playing'?'Pausar Ocarina Radio':'Reproducir Ocarina Radio');}dock?.classList.toggle('is-playing',name==='playing');}
+function initAudio(){if(audioReady||!audio)return;audio.src=window.OCARINA_STREAM||'https://stream.zeno.fm/amfjjcz4tlgtv';audio.preload='none';audio.volume=Number(volume?.value??.8);audioReady=true;}
+async function startAudio(){if(!audio)return;initAudio();radioStatus('connecting');try{await audio.play();}catch(error){radioStatus('error');}}
+play?.addEventListener('click',()=>{if(audio?.paused)startAudio();else audio?.pause();});
+volume?.addEventListener('input',()=>{if(audio)audio.volume=Number(volume.value);});
+audio?.addEventListener('playing',()=>radioStatus('playing'));audio?.addEventListener('waiting',()=>radioStatus('connecting'));audio?.addEventListener('pause',()=>radioStatus('paused'));audio?.addEventListener('error',()=>radioStatus('error'));
+try{if(localStorage.getItem('ocarina-radio-hidden')==='1'){dock.hidden=true;reopen.hidden=false;}}catch(error){}
+hide?.addEventListener('click',()=>{if(audio&&!audio.paused)audio.pause();if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;try{localStorage.setItem('ocarina-radio-hidden','1');}catch(error){}});
+reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;try{localStorage.removeItem('ocarina-radio-hidden');}catch(error){}});
+radioStatus('ready');
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(registration=>{registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)notify('Hay una actualización lista. Cerrá y volvé a abrir Ocarina Móvil.');});});}).catch(()=>{}));
 })();
