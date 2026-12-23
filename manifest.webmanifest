@@ -1,16 +1,1 @@
-{
- "id":"./",
- "name":"Ocarina Móvil",
- "short_name":"Ocarina",
- "description":"Historias, cultura, territorio y producciones de Ocarina.",
- "lang":"es-AR",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "display_override":["standalone","minimal-ui"],
- "orientation":"portrait",
- "background_color":"#17191f",
- "theme_color":"#17191f",
- "categories":["education","entertainment","lifestyle"],
- "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
-}
+{"id":"./","name":"Ocarina Móvil","short_name":"Ocarina","description":"Historias, cultura, territorio y producciones de Ocarina.","lang":"es-AR","start_url":"./","scope":"./","display":"standalone","display_override":["standalone","minimal-ui"],"orientation":"portrait","background_color":"#17191f","theme_color":"#17191f","categories":["education","entertainment","lifestyle"],"icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
