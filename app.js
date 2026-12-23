@@ -31,7 +31,7 @@ function projectCard(project){
 function getFiltered(){
  const term=(search?.value||'').trim().toLocaleLowerCase('es');
  let list=projects.filter(project=>{
-  const categoryMatch=activeFilter==='todos'||project.category===activeFilter;
+  const categoryMatch=activeFilter==='todos'||(activeFilter==='principales'&&project.group==='Núcleo')||(activeFilter==='archivo'&&(project.group==='Archivo'||project.group==='Colaboraciones'))||(activeFilter==='colaboraciones'&&project.group==='Colaboraciones')||project.category===activeFilter;
   const text=[project.title,project.description,project.repo,project.category,project.group].join(' ').toLocaleLowerCase('es');
   return categoryMatch&&(!term||text.includes(term));
  });
