@@ -4,11 +4,16 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ocarina-movil-validation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Obtener código
         uses: actions/checkout@v4
