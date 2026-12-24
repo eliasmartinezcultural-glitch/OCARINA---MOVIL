@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Versión 1.3 · Una experiencia más completa
+- Se incorpora un regalo documental gratuito de LIBRITO: Carta Orgánica Municipal de San Patricio del Chañar (PDF oficial íntegro de 44 páginas).
+- Se identifica la autoría institucional y la procedencia del documento, con acceso directo al PDF y a la biblioteca original.
+- Se conserva el reproductor flotante de Ocarina Radio: reproducción, volumen, estado, ocultar y recuperar.
+- Se renueva la caché de la aplicación para distribuir los cambios de esta versión.
+
 ## Versión 1.2 · Ajustes de experiencia y radio
 - El reproductor flotante se puede ocultar sin detener la transmisión y recuperar desde un acceso compacto.
 - Se suma acceso directo a la radio online externa como alternativa si la transmisión integrada no conecta.
