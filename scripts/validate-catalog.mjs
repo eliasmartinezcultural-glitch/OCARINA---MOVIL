@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;const version='1.21';
+const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;const version='1.22';
 assert.equal(data.OCARINA_VERSION,version);
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES'])assert.ok(Array.isArray(data[key])&&data[key].length>0,key+' vacío.');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES']){const ids=data[key].map(x=>x.id);assert.equal(new Set(ids).size,ids.length,'IDs duplicados: '+key);}
@@ -11,8 +11,8 @@ for(const item of data.OCARINA_WORKS)assert.ok(item.id&&item.title&&item.descrip
 for(const item of data.OCARINA_UNIVERSES)assert.ok(item.id&&item.title&&item.description&&/^[a-z0-9-]+\/$/.test(item.path));
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const privacy=read('privacidad.html'),notFound=read('404.html'),vcf=read('agenda-contactos-chanar.vcf'),csv=read('agenda-contactos-chanar.csv');
-assert.ok(html.includes('data-build="1.21"')&&html.includes('Todo lo cercano,'));
-assert.ok(!html.includes('novedades')&&!html.includes('release-section')&&!html.includes('VERSIÓN 1.21'),'No mostrar explicaciones de mejoras.');
+assert.ok(html.includes('data-build="1.22"')&&html.includes('Todo lo cercano,'));
+assert.ok(!html.includes('novedades')&&!html.includes('release-section')&&!html.includes('VERSIÓN 1.22'),'No mostrar explicaciones de mejoras.');
 assert.ok(!html.includes('github.com/eliasmartinezcultural-glitch/OCARINA---MOVIL'));
 for(const id of ['puentes','historia','trabajo','contacto'])assert.ok(html.includes('id="'+id+'"'));
 for(const id of ['locateMe','locationResult','historyAnswerToggle','historyAnswer','showRadio','radioDock','radioReopen','workGrid','universeGrid'])assert.ok(html.includes('id="'+id+'"'),'Falta '+id);
@@ -20,7 +20,7 @@ const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Se
 assert.ok([...html.matchAll(/<section\b/g)].length<=6,'La portada debe ser breve.');
 assert.ok(html.includes('agenda-contactos-chanar.vcf')&&html.includes('agenda-contactos-chanar.csv')&&html.includes('chanar-hub/'));
 assert.ok(app.includes('navigator.geolocation.getCurrentPosition')&&app.includes("localStorage.setItem('ocarina-radio-hidden'"));
-assert.ok(css.includes('.tool-grid')&&css.includes('.bottom-nav')&&css.includes('.radio-dock')&&css.includes('@media(min-width:650px)')&&css.includes('prefers-reduced-motion'));
+assert.ok(html.includes('id="topVersion"')&&html.includes('data-build="1.22"'));assert.ok(css.includes('--night:#071827')&&css.includes('--cyan:#56d9e8')&&css.includes('.hero-orbit'));assert.ok(css.includes('.tool-grid')&&css.includes('.bottom-nav')&&css.includes('.radio-dock')&&css.includes('@media(min-width:650px)')&&css.includes('prefers-reduced-motion'));
 assert.ok(sw.includes('ocarina-movil-v121')&&sw.includes("fetch(path,{cache:'reload'})")&&sw.includes("await caches.match('./index.html')")&&sw.includes('Promise.allSettled')&&sw.includes('await self.clients.claim()'));
 assert.ok(app.includes("updateViaCache:'none'")&&app.includes('registration.update()'));
 for(const file of ['./','./index.html','./styles.css','./projects.js','./app.js','./manifest.webmanifest','./assets/icon.svg'])assert.ok(sw.includes("'"+file+"'"));
