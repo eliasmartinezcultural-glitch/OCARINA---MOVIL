@@ -1,9 +1,15 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.24
+- Se retira Entre Paca y Moscatel de toda la experiencia pública hasta que la obra esté terminada.
+- Se compacta la experiencia en cinco secciones y cuatro accesos rápidos prioritarios.
+- Chañar HUB, Ocarina Wild, Ocarina TV y Ocarina Producciones quedan conectados mediante destinos públicos directos.
+- LIBRITO, Ocarina Recuerda, agenda y documentos se organizan como recursos comunitarios.
+- Se corrigen las pruebas de validación y se actualizan versión, manifiesto y caché offline.
+
 ## Versión 1.23
 - Texturas futuristas, cartografía, capas de luz y microanimaciones accesibles.
-- Sección de regalos: agenda, LIBRITO, Ocarina Recuerda, documentos públicos y Entre Paca y Moscatel.
-- El libro se identifica como en preparación: no se ofrece una descarga inexistente.
+- Sección de regalos: agenda, LIBRITO, Ocarina Recuerda y documentos públicos.
 - Catálogo, motor, caché, manifiesto y pruebas actualizados.
 
 # Registro interno de cambios · Ocarina Móvil
