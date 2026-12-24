@@ -20,16 +20,6 @@ URL:https://copronaf.neuquen.gob.ar/contacto/
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-FN:Policía
-N:Policía;;;;
-ORG:Provincia del Neuquén
-TEL;TYPE=WORK,VOICE:101
-ADR;TYPE=WORK:;;Provincia del Neuquén;;;;
-NOTE:Emergencias policiales. Fuente: https://copronaf.neuquen.gob.ar/contacto/. Consulta: 2026-12-23. Verificar si el dato cambió antes de acudir.
-URL:https://copronaf.neuquen.gob.ar/contacto/
-END:VCARD
-BEGIN:VCARD
-VERSION:3.0
 FN:Defensa Civil
 N:Defensa Civil;;;;
 ORG:Provincia del Neuquén
