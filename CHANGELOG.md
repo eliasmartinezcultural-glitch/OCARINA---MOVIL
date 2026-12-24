@@ -1,5 +1,20 @@
 # Registro de cambios · Ocarina Móvil
 
+## Versión 1.20 · Identidad visual y arquitectura de experiencia
+**Objetivo:** elevar la calidad visual de Ocarina Móvil y hacer visible la versión desde el primer instante.
+
+### Identidad y navegación
+- Se incorpora un indicador compacto de versión en el margen superior, sincronizado con la fuente única del motor.
+- Se refuerza la identidad visual con una paleta de bosque, piedra, arcilla y luz; superficies, bordes, jerarquías y espacios más consistentes.
+- Se profesionaliza la cabecera, los controles, la navegación inferior, los módulos de utilidad y las tarjetas editoriales.
+- Se mejoran los estados de interacción, foco, movimiento reducido y legibilidad en pantallas pequeñas y grandes.
+
+### Estructura
+- Se conserva la prioridad de Tender Puentes y el acceso directo a herramientas comunitarias.
+- Se mantiene separada la presentación de recursos útiles de la presentación institucional de Ocarina.
+- Se conserva el principio de no registro, ubicación voluntaria y radio sin reproducción automática.
+- Se actualizan la versión central, el manifiesto, la caché y los controles de coherencia.
+
 ## Versión 1.19 · Continuidad y confianza offline
 **Objetivo:** hacer más confiable la experiencia instalada, especialmente cuando la conexión es débil o intermitente.
 
