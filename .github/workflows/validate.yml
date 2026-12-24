@@ -21,6 +21,7 @@ jobs:
           node --check app.js
           node --check projects.js
           node --check sw.js
+          node --check scripts/validate-catalog.mjs
       - name: Validar catálogo y reglas públicas
         run: node scripts/validate-catalog.mjs
       - name: Validar manifiesto
