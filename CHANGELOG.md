@@ -1,5 +1,13 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.25
+- Se preserva la base 1.24 en una rama estable independiente.
+- Tres regalos públicos: agenda de contactos, cuaderno histórico y postal ilustrada descargable.
+- Se crea Webgrafía Ocarina con fuentes municipales, provinciales, universitarias, bibliográficas y periodísticas.
+- Se incorporan dedicatoria a Rosa Benita Bustos y créditos visibles a Elías Martínez.
+- Se amplía la adaptación responsive, orientación libre, zonas seguras, accesibilidad y navegación para seis accesos.
+- Se amplía la caché offline para el cuaderno, la webgrafía y la postal.
+
 ## Versión 1.24
 - Se retira Entre Paca y Moscatel de toda la experiencia pública hasta que la obra esté terminada.
 - Se compacta la experiencia en cinco secciones y cuatro accesos rápidos prioritarios.
