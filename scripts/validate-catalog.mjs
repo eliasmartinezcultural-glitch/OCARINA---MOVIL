@@ -3,23 +3,29 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'1.28');
+assert.equal(data.OCARINA_VERSION,'1.29');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,3,'Deben existir exactamente tres regalos.');
-assert.equal(data.OCARINA_UNIVERSES.length,5,'Deben existir cinco puertas.');
+assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
 for(const id of ['agenda','historia','postal'])assert.ok(data.OCARINA_GIFTS.some(x=>x.id===id),'Falta regalo '+id);
-for(const id of ['chanar-hub','wild','tv','ocarina','webgrafia'])assert.ok(data.OCARINA_UNIVERSES.some(x=>x.id===id),'Falta puerta '+id);
+for(const id of ['librito','wild','chanar-hub','sabias-que','codigo-cero','tv'])assert.ok(data.OCARINA_UNIVERSES.some(x=>x.id===id),'Falta puerta '+id);
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES']){const ids=data[key].map(x=>x.id);assert.equal(new Set(ids).size,ids.length,'IDs duplicados: '+key);}
-for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\/|^\.\//.test(item.url),'URL incorrecta: '+item.id);
+for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\//.test(item.url),'URL incorrecta: '+item.id);
+const expectedProjects={librito:'LIBRITO',wild:'OCARINA-WILD','chanar-hub':'chanar-hub','sabias-que':'SABIAS-QUE','codigo-cero':'C-DIGO-CERO',tv:'OCARINA-TV'};
+for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA_UNIVERSES.find(x=>x.id===id);assert.equal(item.url,'https://eliasmartinezcultural-glitch.github.io/'+path+'/','Destino público inesperado: '+id);}
+
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const booklet=read('regalo-historia.html'),web=read('webgrafia.html'),webjs=read('webgrafia.js'),postal=read('postal-chanar.svg');
 const vcf=read('agenda-contactos-chanar.vcf'),csv=read('agenda-contactos-chanar.csv'),privacy=read('privacidad.html'),notFound=read('404.html');
-assert.ok(html.includes('data-build="1.28"')&&html.includes('id="topVersion"'));
+assert.ok(html.includes('data-build="1.29"')&&html.includes('id="topVersion"'));
 assert.ok(html.includes('Rosa Benita')&&html.includes('Creado por')&&html.includes('Elías Martínez'));
 assert.ok(html.includes('dedication-message')&&html.includes('una forma de decirte gracias')&&html.includes('dedication-signature'),'La dedicatoria debe mantener su texto cuidado y firma.');
 assert.ok(html.includes('wa.me/?text=')&&html.includes('Compartir por WhatsApp'),'Falta el enlace profesional para compartir por WhatsApp.');
 assert.ok(html.includes('Historias,<br><em>personas y territorio.</em>'),'La identidad principal no coincide.');
 assert.ok(!/Todo lo cercano|a mano\./i.test(html),'No debe permanecer el lema anterior.');
+assert.ok(html.includes('radioMute')&&html.includes('radioRetry')&&html.includes('radioElapsed')&&html.includes('radioVisualizer'),'Faltan controles del reproductor avanzado.');
+assert.ok(app.includes('navigator.mediaSession')&&app.includes('ocarina-radio-volume')&&app.includes('ocarina-radio-muted'),'Faltan integración multimedia o preferencias persistentes de radio.');
+assert.ok(html.includes('Proyectos y espacios digitales')&&html.includes('Producciones audiovisuales'),'La presentación del ecosistema debe separar proyectos y producciones.');
 assert.ok(html.includes('assets/ocarina-orbit.svg')&&read('assets/ocarina-orbit.svg').includes('<svg'),'Falta ilustración vectorial original.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
 assert.ok(html.includes('assets/rosa-benita-bustos.jpg')&&read('assets/rosa-benita-bustos.jpg').length>1000,'Falta retrato de Rosa.');
@@ -35,8 +41,8 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 assert.ok(postal.includes('<svg')&&postal.includes('San Patricio')&&postal.includes('Ocarina'));
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(app.includes("item.id==='postal'")&&app.includes('printBooklet')&&app.includes('link.hash?document.getElementById'));
-assert.ok(sw.includes('ocarina-movil-v128')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./postal-chanar.svg'));
-assert.equal(manifest.version,'1.28');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
+assert.ok(sw.includes('ocarina-movil-v129')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./postal-chanar.svg'));
+assert.equal(manifest.version,'1.29');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 assert.ok((vcf.match(/BEGIN:VCARD/g)||[]).length>=10);assert.ok(csv.trim().split(/\r?\n/).length>=12);
-console.log('Ocarina Móvil 1.28 validado: tres regalos, cinco puertas, webgrafía curada, cuaderno histórico, postal y diseño adaptable.');
+console.log('Ocarina Móvil 1.29 validado: tres regalos, seis proyectos, radio avanzada, webgrafía, cuaderno histórico, postal y diseño adaptable.');
