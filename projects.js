@@ -1,5 +1,5 @@
 /* Catálogo editorial público. */
-window.OCARINA_VERSION="1.28";
+window.OCARINA_VERSION="1.29";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
@@ -9,11 +9,12 @@ window.OCARINA_WORKS=[
 {id:"cosechas",number:"04",category:"Producción · Territorio",title:"Cosechas Chañarenses",description:"Trabajo rural, producción y territorio desde una mirada local.",videoId:"hnZ0HWZPlOw"}
 ];
 window.OCARINA_UNIVERSES=[
-{id:"chanar-hub",number:"01",title:"Chañar HUB",description:"Una guía práctica con contactos, servicios y lugares útiles de la zona.",url:"https://eliasmartinezcultural-glitch.github.io/chanar-hub/",theme:"green",label:"COMUNIDAD"},
-{id:"wild",number:"02",title:"Ocarina Wild",description:"Un espacio dedicado a la naturaleza y los paisajes del territorio.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-WILD/",theme:"sand",label:"NATURALEZA"},
-{id:"tv",number:"03",title:"Ocarina TV",description:"Videos y contenidos audiovisuales publicados por Ocarina.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-TV/",theme:"violet",label:"AUDIOVISUAL"},
-{id:"ocarina",number:"04",title:"Ocarina Producciones",description:"Información sobre el emprendimiento, sus trabajos y cómo contactarlo.",url:window.OCARINA_SITE,theme:"blue",label:"PRODUCCIÓN"},
-{id:"webgrafia",number:"05",title:"Webgrafía Ocarina",description:"Una selección de enlaces y referencias para seguir leyendo sobre San Patricio del Chañar.",url:"./webgrafia.html",theme:"coral",label:"FUENTES"}
+{id:"librito",number:"01",title:"Librito",description:"Biblioteca digital con obras, documentos, hemeroteca y recursos para conocer y consultar la memoria local.",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/",theme:"violet",label:"BIBLIOTECA",symbol:"▤"},
+{id:"wild",number:"02",title:"Ocarina Wild",description:"Un recorrido por la fauna, la flora y los ambientes naturales del territorio chañarense.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-WILD/",theme:"green",label:"NATURALEZA",symbol:"✳"},
+{id:"chanar-hub",number:"03",title:"Chañar HUB",description:"Una guía digital práctica para encontrar contactos, servicios e información útil de la zona.",url:"https://eliasmartinezcultural-glitch.github.io/chanar-hub/",theme:"blue",label:"GUÍA LOCAL",symbol:"⌖"},
+{id:"sabias-que",number:"04",title:"¿Sabías que?",description:"Un juego de curiosidades y preguntas para descubrir historias y datos de San Patricio del Chañar.",url:"https://eliasmartinezcultural-glitch.github.io/SABIAS-QUE/",theme:"coral",label:"JUEGO CULTURAL",symbol:"?"},
+{id:"codigo-cero",number:"05",title:"Código Cero",description:"Un espacio de orientación comunitaria y consulta de información ante situaciones de emergencia.",url:"https://eliasmartinezcultural-glitch.github.io/C-DIGO-CERO/",theme:"sand",label:"ORIENTACIÓN",symbol:"＋"},
+{id:"tv",number:"06",title:"Ocarina TV",description:"Un espacio audiovisual para reunir videos, producciones y contenidos de Ocarina.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-TV/",theme:"violet",label:"AUDIOVISUAL",symbol:"▶"}
 ];
 window.OCARINA_SERVICES=[
 {number:"01",icon:"▶",title:"Producción audiovisual",description:"Videos institucionales, documentales, entrevistas, coberturas y piezas para redes."},
