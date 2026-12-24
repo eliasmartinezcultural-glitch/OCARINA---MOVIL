@@ -10,7 +10,10 @@ assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos princ
 for(const id of ['agenda','historia','postal'])assert.ok(data.OCARINA_GIFTS.some(x=>x.id===id),'Falta regalo '+id);
 for(const id of ['librito','wild','chanar-hub','sabias-que','codigo-cero','tv'])assert.ok(data.OCARINA_UNIVERSES.some(x=>x.id===id),'Falta puerta '+id);
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES']){const ids=data[key].map(x=>x.id);assert.equal(new Set(ids).size,ids.length,'IDs duplicados: '+key);}
-for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\/|^\.\//.test(item.url),'URL incorrecta: '+item.id);
+for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\//.test(item.url),'URL incorrecta: '+item.id);
+const expectedProjects={librito:'LIBRITO',wild:'OCARINA-WILD','chanar-hub':'chanar-hub','sabias-que':'SABIAS-QUE','codigo-cero':'C-DIGO-CERO',tv:'OCARINA-TV'};
+for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA_UNIVERSES.find(x=>x.id===id);assert.equal(item.url,'https://eliasmartinezcultural-glitch.github.io/'+path+'/','Destino público inesperado: '+id);}
+
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const booklet=read('regalo-historia.html'),web=read('webgrafia.html'),webjs=read('webgrafia.js'),postal=read('postal-chanar.svg');
 const vcf=read('agenda-contactos-chanar.vcf'),csv=read('agenda-contactos-chanar.csv'),privacy=read('privacidad.html'),notFound=read('404.html');
