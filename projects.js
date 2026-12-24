@@ -1,5 +1,5 @@
-/* Catálogo público editorial. Solo enlaces a experiencias terminadas, páginas públicas y canales oficiales. */
-window.OCARINA_VERSION="1.20";
+/* Catálogo editorial público. */
+window.OCARINA_VERSION="1.21";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
@@ -18,10 +18,7 @@ window.OCARINA_UNIVERSES=[
 window.OCARINA_SERVICES=[
 {number:"01",icon:"▶",title:"Producción audiovisual",description:"Videos institucionales, documentales, entrevistas, coberturas y piezas para redes."},
 {number:"02",icon:"▧",title:"Fotografía",description:"Personas, productos, espacios, eventos, instituciones y territorio."},
-{number:"03",icon:"✳",title:"Comunicación",description:"Contenidos y piezas para emprendimientos, empresas, instituciones y proyectos."},
-{number:"04",icon:"◷",title:"Historias y memoria",description:"Entrevistas, testimonios, archivo, patrimonio y relatos que merecen permanecer."},
-{number:"05",icon:"⌁",title:"Territorio y turismo",description:"Lugares, experiencias, producción y cultura desde una mirada cercana."},
-{number:"06",icon:"✺",title:"Contenidos digitales",description:"Edición de video, audio, fotografía y formatos listos para publicar."}
+{number:"03",icon:"✳",title:"Comunicación",description:"Contenidos y piezas para emprendimientos, empresas, instituciones y proyectos."}
 ];
 window.OCARINA_LINKS=[
 {id:"sitio",title:"Sitio oficial",url:window.OCARINA_SITE,verified:true},
