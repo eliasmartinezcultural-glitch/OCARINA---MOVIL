@@ -1,5 +1,13 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.22
+- Nueva identidad futurista e inmersiva: azul abismo, azul eléctrico y turquesa.
+- Portada más breve, navegación directa y herramientas comunitarias prioritarias.
+- Se retiran de la experiencia pública las explicaciones técnicas y los registros de mejoras.
+- Se mantienen agenda, ubicación voluntaria, historia local, radio, producciones, mundos, contacto e instalación.
+- Se optimizan jerarquía visual, controles táctiles, lectura, estados y adaptación responsive.
+- Se actualizan manifiesto, caché offline y validaciones automáticas.
+
 ## Versión 1.21
 - Se reemplaza la portada extensa por una experiencia breve, directa y orientada a tareas.
 - Se retira del sitio público el registro de mejoras y la explicación del entramado técnico.
