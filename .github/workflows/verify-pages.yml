@@ -20,7 +20,7 @@ jobs:
           for attempt in $(seq 1 20); do
             URL="${SITE_URL}?deployment_check=${GITHUB_RUN_ID}_${attempt}"
             if curl --fail --silent --show-error --location --max-time 10 -H 'Cache-Control: no-cache' "$URL" -o page.html; then
-              if grep -Fq "data-build=\"$EXPECTED_BUILD\"" page.html && grep -Fq "Todo lo cercano," page.html; then
+              if grep -Fq "data-build=\"$EXPECTED_BUILD\"" page.html && grep -Fq "Historias," page.html; then
                 echo "PUBLICACIÓN VERIFICADA: compilación $EXPECTED_BUILD."
                 exit 0
               fi

@@ -1,5 +1,12 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.27
+- Se reemplaza el lema anterior por “Historias, personas y territorio”.
+- Se ajustan título, metadatos y presentación para compartir la identidad real de Ocarina.
+- Se reescribe y jerarquiza la dedicatoria a Rosa Benita Bustos, con retrato discreto, composición editorial y firma personal.
+- Se incorpora un enlace de WhatsApp para compartir la página con un mensaje breve y su dirección oficial.
+- Se actualizan manifiesto, caché offline, documentación y validaciones.
+
 ## Versión 1.26
 - Se reescribe la comunicación pública para reflejar el alcance real de Ocarina como emprendimiento independiente en crecimiento.
 - Se eliminan expresiones que sugerían una comunidad conectada o una escala mayor a la existente.
