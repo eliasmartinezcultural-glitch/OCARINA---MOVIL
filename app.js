@@ -45,6 +45,7 @@ const locateButton=$('#locateMe'),locationResult=$('#locationResult'),locationMa
 locateButton?.addEventListener('click',()=>{
  if(!navigator.geolocation){if(locationResult)locationResult.textContent='Este dispositivo o navegador no permite obtener la ubicación.';return;}
  if(locationResult)locationResult.textContent='Solicitando permiso de ubicación al teléfono…';
+ if(locationMapLink)locationMapLink.hidden=true;
  if(locateButton)locateButton.disabled=true;
  navigator.geolocation.getCurrentPosition(position=>{
   const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Math.round(position.coords.accuracy||0);
