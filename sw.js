@@ -9,10 +9,18 @@ const SUPPORT=[
  './privacidad.html','./404.html'
 ];
 
-self.addEventListener('message',event=>{\n if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();\n});\n\nself.addEventListener('install',event=>{
+self.addEventListener('message',event=>{
+ if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();
+});
+
+self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await Promise.all(SHELL.map(async path=>{\n   const response=await fetch(path,{cache:'reload'});\n   if(!response.ok)throw new Error('No se pudo actualizar el recurso esencial: '+path);\n   await cache.put(path,response);\n  }));
+  await Promise.all(SHELL.map(async path=>{
+   const response=await fetch(path,{cache:'reload'});
+   if(!response.ok)throw new Error('No se pudo actualizar el recurso esencial: '+path);
+   await cache.put(path,response);
+  }));
   await Promise.allSettled(SUPPORT.map(async path=>{
    try{
     const response=await fetch(path,{cache:'reload'});
