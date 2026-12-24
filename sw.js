@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='ocarina-movil-v129';
+const CACHE='ocarina-movil-v314';
 const SHELL=['./','./index.html','./styles.css','./projects.js','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/rosa-benita-bustos.jpg','./assets/ocarina-orbit.svg','./regalo-historia.html','./webgrafia.html','./webgrafia.js','./postal-chanar.svg'];
 const SUPPORT=['./agenda-contactos-chanar.vcf','./agenda-contactos-chanar.csv','./privacidad.html','./404.html'];
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
