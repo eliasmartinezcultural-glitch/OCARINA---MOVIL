@@ -1,5 +1,5 @@
 /* Catálogo editorial público. */
-window.OCARINA_VERSION="1.24";
+window.OCARINA_VERSION="1.25";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
@@ -12,7 +12,8 @@ window.OCARINA_UNIVERSES=[
 {id:"chanar-hub",number:"01",title:"Chañar HUB",description:"La guía práctica: contactos, servicios y lugares útiles.",url:"https://eliasmartinezcultural-glitch.github.io/chanar-hub/",theme:"green",label:"COMUNIDAD"},
 {id:"wild",number:"02",title:"Ocarina Wild",description:"Naturaleza, paisajes y vida silvestre del territorio.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-WILD/",theme:"sand",label:"NATURALEZA"},
 {id:"tv",number:"03",title:"Ocarina TV",description:"Producciones audiovisuales, programas y contenidos para mirar.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-TV/",theme:"violet",label:"AUDIOVISUAL"},
-{id:"ocarina",number:"04",title:"Ocarina Producciones",description:"Conocé el proyecto, sus servicios y formas de contacto.",url:window.OCARINA_SITE,theme:"blue",label:"PRODUCCIÓN"}
+{id:"ocarina",number:"04",title:"Ocarina Producciones",description:"Conocé el proyecto, sus servicios y formas de contacto.",url:window.OCARINA_SITE,theme:"blue",label:"PRODUCCIÓN"},
+{id:"webgrafia",number:"05",title:"Webgrafía Ocarina",description:"Fuentes, archivos, lecturas y sitios sobre San Patricio del Chañar.",url:"./webgrafia.html",theme:"coral",label:"FUENTES"}
 ];
 window.OCARINA_SERVICES=[
 {number:"01",icon:"▶",title:"Producción audiovisual",description:"Videos institucionales, documentales, entrevistas, coberturas y piezas para redes."},
@@ -28,8 +29,7 @@ window.OCARINA_LINKS=[
 ];
 
 window.OCARINA_GIFTS=[
-{id:"agenda",number:"01",label:"PARA GUARDAR",title:"Agenda chañarense",description:"Contactos y servicios públicos para guardar en tu teléfono. Verificá los datos antes de usarlos.",theme:"mint",status:"Descarga gratuita",links:[{label:"Guardar contactos",url:"./agenda-contactos-chanar.vcf",download:true},{label:"Abrir planilla",url:"./agenda-contactos-chanar.csv",download:true}]},
-{id:"librito",number:"02",label:"BIBLIOTECA GRATUITA",title:"LIBRITO",description:"Biblioteca Digital Chañarense: documentos, investigaciones, obras y hemeroteca con sus fuentes y créditos.",theme:"blue",status:"Consulta libre",links:[{label:"Entrar a la biblioteca",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/"},{label:"Obras y documentos",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/obras.html"},{label:"Hemeroteca",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/hemeroteca.html"}]},
-{id:"recuerda",number:"03",label:"MEMORIA Y PATRIMONIO",title:"Ocarina Recuerda",description:"Archivo de referencias, documentos y relatos sobre la memoria de San Patricio del Chañar.",theme:"violet",status:"Archivo en crecimiento",links:[{label:"Explorar el archivo",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-RECUERDA-/"}]},
-{id:"documentos",number:"04",label:"DOCUMENTOS PÚBLICOS",title:"Nuestra vida institucional",description:"Documentos públicos locales, con fecha, procedencia y acceso gratuito.",theme:"cyan",status:"Disponibles en LIBRITO",links:[{label:"Carta Orgánica Municipal",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Carta-Organica-Municipal-San-Patricio-del-Chanar-2006.pdf"},{label:"Ordenanza 1536/25",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Ordenanza-1536-25-y-Decreto-2253-2025-San-Patricio-del-Chanar.pdf"}]}
+{id:"agenda",number:"01",label:"PARA GUARDAR",title:"Guía de contactos",description:"Contactos públicos y servicios útiles para tener a mano. Podés guardar la agenda en tu teléfono o abrir la planilla.",theme:"mint",status:"Regalo gratuito",links:[{label:"Guardar en mi teléfono",url:"./agenda-contactos-chanar.vcf",download:true},{label:"Abrir planilla",url:"./agenda-contactos-chanar.csv",download:true}]},
+{id:"historia",number:"02",label:"LECTURA CHAÑARENSE",title:"El Chañar: tierra, agua y memoria",description:"Un cuaderno breve y gratuito para conocer el territorio, sus primeros registros, el agua, el trabajo y la construcción de la comunidad.",theme:"blue",status:"Lectura gratuita · imprimible",links:[{label:"Leer el cuaderno",url:"./regalo-historia.html"}]},
+{id:"postal",number:"03",label:"PARA COMPARTIR",title:"Una postal del Chañar",description:"Una pieza ilustrada para guardar, compartir o imprimir. Un pequeño regalo de Ocarina para llevar el lugar con vos.",theme:"violet",status:"Postal digital gratuita",links:[{label:"Guardar postal",url:"./postal-chanar.svg",download:true},{label:"Ver postal",url:"./postal-chanar.svg"}]}
 ];
