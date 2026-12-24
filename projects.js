@@ -1,5 +1,5 @@
 /* Catálogo editorial público. */
-window.OCARINA_VERSION="1.23";
+window.OCARINA_VERSION="1.24";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
@@ -9,11 +9,10 @@ window.OCARINA_WORKS=[
 {id:"cosechas",number:"04",category:"Producción · Territorio",title:"Cosechas Chañarenses",description:"Trabajo rural, producción y territorio desde una mirada local.",videoId:"hnZ0HWZPlOw"}
 ];
 window.OCARINA_UNIVERSES=[
-{id:"cultura",number:"01",title:"Ocarina Cultura",description:"Artistas, músicos, creadores y expresiones culturales.",path:"cultura/",theme:"violet",label:"EXPRESIONES"},
-{id:"recuerda",number:"02",title:"Ocarina Recuerda",description:"Historia, memoria, fotografías y testimonios.",path:"recuerda/",theme:"sand",label:"MEMORIA"},
-{id:"descubre",number:"03",title:"Ocarina Descubre",description:"Lugares, paisajes, producción y experiencias.",path:"descubre/",theme:"green",label:"TERRITORIO"},
-{id:"archivo",number:"04",title:"Archivo Ocarina",description:"Un índice de producciones y registros documentales.",path:"archivos/",theme:"blue",label:"PRESERVACIÓN"},
-{id:"servicios",number:"05",title:"Servicios profesionales",description:"Audiovisual, fotografía y comunicación para proyectos.",path:"servicios/",theme:"coral",label:"PRODUCCIÓN"}
+{id:"chanar-hub",number:"01",title:"Chañar HUB",description:"La guía práctica: contactos, servicios y lugares útiles.",url:"https://eliasmartinezcultural-glitch.github.io/chanar-hub/",theme:"green",label:"COMUNIDAD"},
+{id:"wild",number:"02",title:"Ocarina Wild",description:"Naturaleza, paisajes y vida silvestre del territorio.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-WILD/",theme:"sand",label:"NATURALEZA"},
+{id:"tv",number:"03",title:"Ocarina TV",description:"Producciones audiovisuales, programas y contenidos para mirar.",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-TV/",theme:"violet",label:"AUDIOVISUAL"},
+{id:"ocarina",number:"04",title:"Ocarina Producciones",description:"Conocé el proyecto, sus servicios y formas de contacto.",url:window.OCARINA_SITE,theme:"blue",label:"PRODUCCIÓN"}
 ];
 window.OCARINA_SERVICES=[
 {number:"01",icon:"▶",title:"Producción audiovisual",description:"Videos institucionales, documentales, entrevistas, coberturas y piezas para redes."},
@@ -29,9 +28,8 @@ window.OCARINA_LINKS=[
 ];
 
 window.OCARINA_GIFTS=[
-{id:"agenda",number:"01",label:"PARA GUARDAR",title:"Agenda chañarense",description:"Contactos públicos y servicios para guardar en tu teléfono o consultar como planilla.",theme:"mint",status:"Descarga gratuita",links:[{label:"Guardar contactos",url:"./agenda-contactos-chanar.vcf",download:true},{label:"Abrir planilla",url:"./agenda-contactos-chanar.csv",download:true}]},
+{id:"agenda",number:"01",label:"PARA GUARDAR",title:"Agenda chañarense",description:"Contactos y servicios públicos para guardar en tu teléfono. Verificá los datos antes de usarlos.",theme:"mint",status:"Descarga gratuita",links:[{label:"Guardar contactos",url:"./agenda-contactos-chanar.vcf",download:true},{label:"Abrir planilla",url:"./agenda-contactos-chanar.csv",download:true}]},
 {id:"librito",number:"02",label:"BIBLIOTECA GRATUITA",title:"LIBRITO",description:"Biblioteca Digital Chañarense: documentos, investigaciones, obras y hemeroteca con sus fuentes y créditos.",theme:"blue",status:"Consulta libre",links:[{label:"Entrar a la biblioteca",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/"},{label:"Obras y documentos",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/obras.html"},{label:"Hemeroteca",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/hemeroteca.html"}]},
 {id:"recuerda",number:"03",label:"MEMORIA Y PATRIMONIO",title:"Ocarina Recuerda",description:"Archivo de referencias, documentos y relatos sobre la memoria de San Patricio del Chañar.",theme:"violet",status:"Archivo en crecimiento",links:[{label:"Explorar el archivo",url:"https://eliasmartinezcultural-glitch.github.io/OCARINA-RECUERDA-/"}]},
-{id:"entre-paca",number:"04",label:"LIBRO EN PREPARACIÓN",title:"Entre Paca y Moscatel",description:"Obra de divulgación histórica sobre el territorio, su gente y las transformaciones de San Patricio del Chañar.",theme:"sand",status:"El manuscrito y el PDF final siguen en preparación. Todavía no hay descarga.",links:[{label:"Conocer el proyecto",url:"https://eliasmartinezcultural-glitch.github.io/ENTRE-PACA-Y-MOSCATEL/"}]},
-{id:"documentos",number:"05",label:"DOCUMENTOS PÚBLICOS",title:"Nuestra vida institucional",description:"Documentos públicos locales, con fecha, procedencia y acceso gratuito.",theme:"cyan",status:"Disponibles en LIBRITO",links:[{label:"Carta Orgánica Municipal",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Carta-Organica-Municipal-San-Patricio-del-Chanar-2006.pdf"},{label:"Ordenanza 1536/25",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Ordenanza-1536-25-y-Decreto-2253-2025-San-Patricio-del-Chanar.pdf"}]}
+{id:"documentos",number:"04",label:"DOCUMENTOS PÚBLICOS",title:"Nuestra vida institucional",description:"Documentos públicos locales, con fecha, procedencia y acceso gratuito.",theme:"cyan",status:"Disponibles en LIBRITO",links:[{label:"Carta Orgánica Municipal",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Carta-Organica-Municipal-San-Patricio-del-Chanar-2006.pdf"},{label:"Ordenanza 1536/25",url:"https://eliasmartinezcultural-glitch.github.io/LIBRITO/documentos/Ordenanza-1536-25-y-Decreto-2253-2025-San-Patricio-del-Chanar.pdf"}]}
 ];
