@@ -1,25 +1,81 @@
-import{readFileSync}from'node:fs';import vm from'node:vm';import assert from'node:assert/strict';
-const context={window:{}};vm.runInNewContext(readFileSync(new URL('../projects.js',import.meta.url),'utf8'),context);
-const data=context.window;const ids=new Set();
-for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES'])assert.ok(Array.isArray(data[key])&&data[key].length>0,key+' debe contener elementos.');
-for(const item of data.OCARINA_LINKS){assert.ok(item.id&&!ids.has(item.id),'ID de enlace duplicado: '+item.id);ids.add(item.id);assert.ok(item.title&&item.verified===true,'Enlace no verificado: '+item.id);assert.ok(/^https:\/\//.test(item.url),'Enlace sin HTTPS: '+item.id);assert.ok(!/github\.com|raw\.githubusercontent\.com/i.test(item.url),'No se permiten repositorios en el catálogo público: '+item.id);}
-for(const item of data.OCARINA_WORKS){assert.ok(item.id&&item.title&&item.description,'Producción incompleta.');assert.ok(/^[A-Za-z0-9_-]{6,20}$/.test(item.videoId),'ID de video inválido: '+item.id);}
-for(const item of data.OCARINA_UNIVERSES){assert.ok(item.id&&item.title&&item.description,'Universo incompleto.');assert.ok(/^[a-z0-9-]+\/$/.test(item.path),'Ruta de universo inválida: '+item.id);}
-for(const item of data.OCARINA_SERVICES)assert.ok(item.number&&item.title&&item.description,'Servicio incompleto.');
-const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const html=read('index.html'),app=read('app.js'),sw=read('sw.js'),privacy=read('privacidad.html');
-assert.ok(html.includes('radioAudio')&&html.includes('radioPlay'),'Falta el reproductor de radio.');
-assert.ok(html.includes('workGrid')&&html.includes('universeGrid')&&html.includes('servicesGrid'),'Faltan módulos de catálogo.');
-assert.ok(!/href=["']https?:\/\/(?:www\.)?github\.com\//i.test(html),'El sitio público no debe enlazar repositorios.');
-for(const id of ['puentes','historia','locateMe','locationResult','historyAnswerToggle','showRadio'])assert.ok(html.includes('id="'+id+'"'),'Falta el componente público: '+id);
-assert.ok(html.includes('agenda-contactos-chanar.vcf')&&html.includes('agenda-contactos-chanar.csv'),'Faltan las descargas de la agenda.');
-assert.ok(app.includes('navigator.geolocation.getCurrentPosition'),'Falta la ubicación voluntaria.');
-assert.ok(app.includes('historyToggle')&&app.includes('showRadio'),'Faltan las interacciones educativas o de radio.');
-assert.ok(sw.includes('ocarina-movil-v14'),'La caché PWA no está versionada.');
-for(const file of ['agenda-contactos-chanar.vcf','agenda-contactos-chanar.csv'])assert.ok(sw.includes(file),'El recurso no se precarga para uso offline: '+file);
-assert.ok(privacy.includes('Ubicación voluntaria'),'Falta explicar el tratamiento de la ubicación.');
-const vcf=read('agenda-contactos-chanar.vcf'),csv=read('agenda-contactos-chanar.csv');
-assert.ok((vcf.match(/BEGIN:VCARD/g)||[]).length>=10,'La agenda VCF está incompleta.');
-assert.ok(csv.trim().split(/\r?\n/).length>=12,'La agenda CSV está incompleta.');
-assert.ok(csv.includes('2026-12-23'),'La agenda no informa su fecha de consulta.');
-console.log('Validación superada: '+data.OCARINA_LINKS.length+' enlaces públicos, '+data.OCARINA_WORKS.length+' producciones, '+data.OCARINA_UNIVERSES.length+' universos, '+data.OCARINA_SERVICES.length+' servicios y módulos Tender Puentes verificados.');
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const context = { window: {} };
+vm.runInNewContext(read('projects.js'), context);
+const data = context.window;
+const version = '1.18';
+
+assert.equal(data.OCARINA_VERSION, version, 'La versión central debe ser 1.18.');
+for (const key of ['OCARINA_LINKS', 'OCARINA_WORKS', 'OCARINA_UNIVERSES', 'OCARINA_SERVICES']) {
+  assert.ok(Array.isArray(data[key]) && data[key].length > 0, key + ' debe contener elementos.');
+}
+
+const ids = new Set();
+for (const item of data.OCARINA_LINKS) {
+  assert.ok(item.id && !ids.has(item.id), 'ID de enlace duplicado: ' + item.id);
+  ids.add(item.id);
+  assert.ok(item.title && item.verified === true, 'Enlace no verificado: ' + item.id);
+  assert.ok(/^https:\/\//.test(item.url), 'Enlace sin HTTPS: ' + item.id);
+  assert.ok(!/github\.com|raw\.githubusercontent\.com/i.test(item.url), 'No se permiten repositorios en el catálogo público: ' + item.id);
+}
+for (const item of data.OCARINA_WORKS) {
+  assert.ok(item.id && item.title && item.description, 'Producción incompleta.');
+  assert.ok(/^[A-Za-z0-9_-]{6,20}$/.test(item.videoId), 'ID de video inválido: ' + item.id);
+}
+for (const item of data.OCARINA_UNIVERSES) {
+  assert.ok(item.id && item.title && item.description, 'Universo incompleto.');
+  assert.ok(/^[a-z0-9-]+\/$/.test(item.path), 'Ruta de universo inválida: ' + item.id);
+}
+for (const item of data.OCARINA_SERVICES) {
+  assert.ok(item.number && item.title && item.description, 'Servicio incompleto.');
+}
+
+const html = read('index.html');
+const app = read('app.js');
+const css = read('styles.css');
+const sw = read('sw.js');
+const privacy = read('privacidad.html');
+const manifest = JSON.parse(read('manifest.webmanifest'));
+const vcf = read('agenda-contactos-chanar.vcf');
+const csv = read('agenda-contactos-chanar.csv');
+const changelog = read('CHANGELOG.md');
+const architecture = read('docs/ARQUITECTURA-MOVIL.md');
+
+assert.ok(html.includes('OCARINA MÓVIL · VERSIÓN 1.18'), 'El HTML debe tener versión de respaldo 1.18.');
+assert.ok(html.includes('id="appVersion"'), 'Falta el rótulo de versión.');
+assert.ok(app.includes('window.OCARINA_VERSION') && app.includes('versionLabel.textContent'), 'El motor no consume la versión central.');
+assert.ok(html.includes('id="puentes"') && html.includes('id="historia"'), 'Faltan los módulos centrales de Tender Puentes.');
+for (const id of ['locateMe', 'locationResult', 'historyAnswerToggle', 'showRadio', 'radioDock', 'radioReopen', 'workGrid', 'universeGrid', 'servicesGrid']) {
+  assert.ok(html.includes('id="' + id + '"'), 'Falta el componente público: ' + id);
+}
+assert.ok(html.includes('agenda-contactos-chanar.vcf') && html.includes('agenda-contactos-chanar.csv'), 'Faltan descargas de agenda.');
+assert.ok(html.includes('chanar-hub/'), 'Falta el acceso público a Chañar HUB.');
+assert.ok(app.includes('navigator.geolocation.getCurrentPosition'), 'Falta geolocalización voluntaria.');
+assert.ok(app.includes('historyToggle') && app.includes('showRadio'), 'Faltan interacciones educativas o de radio.');
+assert.ok(app.includes("localStorage.setItem('ocarina-radio-hidden'"), 'Falta persistencia local de preferencia de radio.');
+assert.ok(!/href=["']https?:\/\/(?:www\.)?github\.com\//i.test(html), 'La interfaz pública no debe enlazar repositorios.');
+assert.ok(css.includes('@media(max-width:370px)') && css.includes('@media(min-width:950px)'), 'Faltan adaptaciones responsive.');
+assert.ok(sw.includes('ocarina-movil-v118'), 'La caché debe corresponder a la versión 1.18.');
+for (const file of ['./', './index.html', './styles.css', './projects.js', './app.js', './agenda-contactos-chanar.vcf', './agenda-contactos-chanar.csv', './manifest.webmanifest', './privacidad.html']) {
+  assert.ok(sw.includes("'" + file + "'"), 'El recurso esencial no está precargado: ' + file);
+}
+assert.equal(manifest.name, 'Ocarina Móvil', 'Nombre PWA incorrecto.');
+assert.equal(manifest.start_url, './', 'Inicio PWA incorrecto.');
+assert.ok(privacy.includes('Ubicación voluntaria'), 'Falta explicar el tratamiento de ubicación.');
+assert.ok(privacy.includes('no las guarda ni las envía'), 'La política no aclara el tratamiento de coordenadas.');
+assert.ok((vcf.match(/BEGIN:VCARD/g) || []).length >= 10, 'La agenda VCF está incompleta.');
+assert.ok(csv.trim().split(/\r?\n/).length >= 12, 'La agenda CSV está incompleta.');
+assert.ok(csv.includes('2026-12-23'), 'La agenda no informa su fecha de consulta.');
+assert.ok(changelog.startsWith('# Registro de cambios · Ocarina Móvil\n\n## Versión 1.18'), 'El changelog no inicia en 1.18.');
+assert.ok(architecture.includes('Versión 1.18') && architecture.includes('Fuente única de versión'), 'La arquitectura no está alineada a 1.18.');
+
+console.log('Ocarina Móvil ' + version + ' validado: ' +
+  data.OCARINA_LINKS.length + ' enlaces públicos, ' +
+  data.OCARINA_WORKS.length + ' producciones, ' +
+  data.OCARINA_UNIVERSES.length + ' universos, ' +
+  data.OCARINA_SERVICES.length + ' servicios, ' +
+  (vcf.match(/BEGIN:VCARD/g) || []).length + ' contactos VCF y ' +
+  (csv.trim().split(/\r?\n/).length - 1) + ' filas CSV.');
