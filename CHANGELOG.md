@@ -1,41 +1,58 @@
-# Registro de cambios
+# Registro de cambios · Ocarina Móvil
 
-## Versión 1.4 · Tender puentes
-- Se redefine Ocarina Móvil como herramienta pública gratuita de utilidad, cultura, orientación, aprendizaje y entretenimiento para San Patricio del Chañar.
-- Se incorpora un acceso directo a Chañar HUB.
-- Se agregan agendas descargables CSV y VCF con teléfonos y correos públicos, fecha de consulta y fuentes institucionales.
-- Se incorpora una primera línea de tiempo educativa de la historia local, con cautelas y fuentes.
-- Se agrega ubicación voluntaria desde el teléfono: solo se solicita al tocar el botón; las coordenadas no se guardan ni se envían.
-- Se habilita el acceso al reproductor desde la sección de herramientas.
-- Se renueva la identidad visual hacia una paleta de río, chacras, bardas y tierra.
-- La agenda, la historia y los recursos esenciales se incorporan a la caché de la PWA para consulta sin conexión después de instalar y abrir la aplicación.
-- La radio en vivo y los mapas externos siguen necesitando internet.
+## Versión 1.18 · Tender puentes
+**Identidad de producto:** herramienta comunitaria gratuita, local, mobile-first y accesible.
+
+### Motor y coherencia de versión
+- La versión única del producto se define en `projects.js` mediante `OCARINA_VERSION`.
+- El pie de página toma el número de versión desde el motor; el HTML conserva un valor de respaldo.
+- La caché del Service Worker se identifica como `ocarina-movil-v118` para invalidar recursos anteriores.
+- La validación automática comprueba que motor, interfaz, manifiesto, catálogo, privacidad y caché estén alineados.
+
+### Experiencia pública
+- Se mantiene la puerta de entrada de Tender Puentes: utilidad comunitaria, cultura, historia, orientación, radio y producciones terminadas.
+- Chañar HUB queda presentado como guía local externa.
+- Agenda de contactos públicos en VCF y CSV, con fecha de consulta y referencias de origen.
+- Línea de tiempo educativa inicial de San Patricio del Chañar y pregunta de aprendizaje.
+- Ubicación GPS voluntaria, solicitada únicamente por acción expresa de la persona.
+- Reproductor de Ocarina Radio flotante, ocultable y recuperable.
+
+### Instalación y funcionamiento sin conexión
+- La PWA precarga la interfaz, el motor, los estilos, la agenda, la privacidad y los recursos locales esenciales.
+- Navegación y contenidos precargados pueden consultarse offline después de la primera instalación/carga online.
+- Radio en vivo, YouTube, mapas externos y documentos alojados fuera de este sitio requieren conexión, salvo descarga previa del usuario.
+
+### Privacidad y accesibilidad
+- Sin registro ni perfiles.
+- No se envían ni almacenan coordenadas desde Ocarina Móvil; abrir un mapa externo transfiere las coordenadas a ese servicio.
+- Se conserva navegación táctil, teclado, foco visible, estados anunciados y diseño adaptable.
+
+## Versión 1.4 · Tender puentes (base funcional)
+- Incorporación inicial de agenda, Chañar HUB, historia local, ubicación voluntaria y preparación offline.
 
 ## Versión 1.3 · Una experiencia más completa
-- Se incorpora un regalo documental gratuito de LIBRITO: Carta Orgánica Municipal de San Patricio del Chañar (PDF oficial íntegro de 44 páginas).
-- Se identifica la autoría institucional y la procedencia del documento, con acceso directo al PDF y a la biblioteca original.
-- Se conserva el reproductor flotante de Ocarina Radio: reproducción, volumen, estado, ocultar y recuperar.
-- Se renueva la caché de la aplicación para distribuir los cambios de esta versión.
+- Se incorpora un regalo documental gratuito de LIBRITO: Carta Orgánica Municipal de San Patricio del Chañar (PDF oficial de 44 páginas).
+- Se identifica la procedencia institucional del documento.
+- Se conserva el reproductor flotante de Ocarina Radio.
 
 ## Versión 1.2 · Ajustes de experiencia y radio
 - El reproductor flotante se puede ocultar sin detener la transmisión y recuperar desde un acceso compacto.
-- Se suma acceso directo a la radio online externa como alternativa si la transmisión integrada no conecta.
-- Se actualizan la caché PWA, la documentación de arquitectura y la versión visible.
+- Se suma acceso directo a la radio online externa como alternativa.
 
 ## Versión 1.1 · Plataforma editorial móvil
-- Portfolio con cuatro producciones audiovisuales publicadas en el sitio oficial.
-- Puertas a cinco espacios editoriales: Cultura, Recuerda, Descubre, Archivo y Servicios.
-- Sección de servicios, territorio y comunidad.
-- Reproductor flotante de Ocarina Radio con volumen, estado, ocultar y recuperar.
-- Accesos profesionales por WhatsApp y correo.
-- Compartir nativo, instalación PWA, detección offline y aviso de actualización.
-- Miniaturas diferidas para no cargar reproductores de video completos.
-- Validación automática de enlaces, videos, rutas, catálogo y estructura.
+- Portfolio audiovisual, cinco universos editoriales, servicios, territorio y comunidad.
+- Reproductor de radio, compartir nativo, instalación PWA y detección offline.
 
 ## Versión 1.0 · Replanteo público
-- Identidad visual grafito, lima y violeta.
-- Catálogo público separado de los repositorios.
-- Navegación inferior y estructura mobile-first.
+- Catálogo público separado de los repositorios y navegación mobile-first.
 
-## Regla permanente
-Solo se muestran producciones terminadas y destinos públicos comprobados. No se publican prototipos ni repositorios como si fueran experiencias finales.
+## Leyes permanentes del producto
+1. Tender puentes: igualdad de acceso, utilidad pública y cercanía territorial.
+2. El celular es el dispositivo principal; escritorio es una adaptación.
+3. La interfaz debe ser simple; la arquitectura interna puede ser sofisticada.
+4. Solo se publican producciones terminadas y destinos públicos comprobados.
+5. Nunca se enlazan repositorios, ramas, commits, código fuente ni herramientas internas desde la experiencia pública.
+6. Ocarina Móvil es independiente de Multiverso Ocarina y Sentinel.
+7. No se exige registro para explorar.
+8. No se afirma disponibilidad offline de servicios que dependen de internet.
+9. No se declara publicada una versión hasta verificar el despliegue real.
