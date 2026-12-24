@@ -1,4 +1,4 @@
-# Arquitectura de Ocarina Móvil · Versión 1.19
+# Arquitectura de Ocarina Móvil · Versión 1.20
 
 ## Propósito
 Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para tender puentes de igualdad mediante utilidad cotidiana, orientación, aprendizaje, cultura, memoria, radio y entretenimiento. No es solamente una vidriera de la productora.
@@ -22,7 +22,7 @@ Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para 
 - `OCARINA_LINKS`: destinos públicos verificados.
 
 ## Capas del motor
-- `index.html`: estructura semántica, contenido, navegación y accesos.
+- `index.html`: estructura semántica, contenido, navegación, versión superior visible y accesos.
 - `styles.css`: sistema visual, mobile-first, contraste, tamaños táctiles, foco y adaptación.
 - `projects.js`: configuración central, versión y catálogo editorial.
 - `app.js`: renderizado del catálogo, navegación, compartir, instalación, radio, conexión, ubicación voluntaria y microinteracciones educativas.
