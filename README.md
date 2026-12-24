@@ -1,4 +1,4 @@
-# Ocarina Móvil · Versión 1.18
+# Ocarina Móvil · Versión 1.19
 
 **Tender puentes.** Herramienta pública, gratuita, local y mobile-first para acercar utilidad, cultura, historia, orientación, radio y entretenimiento a la comunidad.
 
