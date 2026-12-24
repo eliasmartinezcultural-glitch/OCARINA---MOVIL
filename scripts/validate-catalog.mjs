@@ -63,6 +63,7 @@ for (const file of ['./', './index.html', './styles.css', './projects.js', './ap
   assert.ok(sw.includes("'" + file + "'"), 'El recurso esencial no está precargado: ' + file);
 }
 assert.equal(manifest.name, 'Ocarina Móvil', 'Nombre PWA incorrecto.');
+assert.equal(manifest.version, version, 'La versión del manifiesto PWA debe estar alineada.');
 assert.equal(manifest.start_url, './', 'Inicio PWA incorrecto.');
 assert.ok(privacy.includes('Ubicación voluntaria'), 'Falta explicar el tratamiento de ubicación.');
 assert.ok(privacy.includes('no las guarda ni las envía'), 'La política no aclara el tratamiento de coordenadas.');
