@@ -46,7 +46,7 @@ Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para 
 8. Comunidad y contacto: participación y vías oficiales.
 
 ## Funcionamiento sin conexión
-El Service Worker instala primero un shell esencial (portada, estilos, catálogo, motor, manifiesto e icono) y luego intenta guardar recursos complementarios sin bloquear la instalación si alguno falla. La navegación offline recupera la ruta guardada o vuelve a la portada local. Una vez instalada y abierta online, la interfaz y los recursos que se hayan guardado pueden seguir disponibles sin conexión.
+El Service Worker instala primero un shell esencial (portada, estilos, catálogo, motor, manifiesto e icono) solicitando cada recurso con `cache: reload` para evitar reutilizar respuestas HTTP antiguas. Luego intenta guardar recursos complementarios sin bloquear la instalación si alguno falla. El motor solicita una comprobación de actualización al registrar el Service Worker (`updateViaCache: none`). La navegación offline recupera la ruta guardada o vuelve a la portada local. Una vez instalada y abierta online, la interfaz y los recursos que se hayan guardado pueden seguir disponibles sin conexión.
 No se promete offline para transmisión de radio, plataformas audiovisuales, mapas externos ni documentos alojados en otros dominios. Para mapas sin conexión se requiere una futura base cartográfica local o un paquete descargable con licencias y atribuciones resueltas.
 
 ## Privacidad
@@ -56,6 +56,9 @@ No se promete offline para transmisión de radio, plataformas audiovisuales, map
 - Si la persona abre un mapa externo, el enlace incluye las coordenadas y rige la política del proveedor externo.
 - El audio nunca comienza automáticamente.
 - Las preferencias del reproductor se guardan localmente en el dispositivo.
+
+## Registro público de mejoras
+La portada muestra el historial funcional de las versiones 1.18, 1.19 y 1.20, con límites offline explícitos. El número superior enlaza a ese registro.
 
 ## Reglas de publicación
 1. Solo mostrar experiencias terminadas y verificadas.
