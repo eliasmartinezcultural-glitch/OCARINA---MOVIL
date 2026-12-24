@@ -1,5 +1,13 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.23
+- Texturas futuristas, cartografía, capas de luz y microanimaciones accesibles.
+- Sección de regalos: agenda, LIBRITO, Ocarina Recuerda, documentos públicos y Entre Paca y Moscatel.
+- El libro se identifica como en preparación: no se ofrece una descarga inexistente.
+- Catálogo, motor, caché, manifiesto y pruebas actualizados.
+
+# Registro interno de cambios · Ocarina Móvil
+
 ## Versión 1.22
 - Nueva identidad futurista e inmersiva: azul abismo, azul eléctrico y turquesa.
 - Portada más breve, navegación directa y herramientas comunitarias prioritarias.

@@ -6,6 +6,7 @@ function notify(message){if(!toast)return;toast.textContent=message;toast.classL
 const works=Array.isArray(window.OCARINA_WORKS)?window.OCARINA_WORKS:[];
 const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES:[];
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
+const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
 const appVersion=String(window.OCARINA_VERSION||'1.20');
 const versionLabel=$('#appVersion');
@@ -17,7 +18,7 @@ const workGrid=$('#workGrid');
 if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
 const universeGrid=$('#universeGrid');
 if(universeGrid)universeGrid.innerHTML=universes.map(item=>`<a class="universe-card ${esc(item.theme)}" href="${esc(site+item.path)}" target="_blank" rel="noopener noreferrer"><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Entrar ↗</b></a>`).join('');
-const servicesGrid=$('#servicesGrid');
+const giftGrid=$('#giftGrid');if(giftGrid)giftGrid.innerHTML=gifts.map(item=>{const links=item.links.map(link=>'<a class="gift-link" href="'+esc(link.url)+'" '+(link.download?'download':'')+' '+(link.url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' ↗</a>').join('');const symbols={agenda:'▤',librito:'▥',recuerda:'⌂','entre-paca':'▤',documentos:'✳'};return '<article class="gift-card '+esc(item.theme)+'"><span class="gift-label">'+esc(item.number)+' / '+esc(item.label)+'</span><div class="gift-symbol">'+(symbols[item.id]||'✳')+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><small class="gift-status">'+esc(item.status)+'</small><div class="gift-links">'+links+'</div></article>';}).join('');const servicesGrid=$('#servicesGrid');
 if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card"><span class="service-number">${esc(item.number)}</span><span class="service-icon">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
 
 $('#shareBtn')?.addEventListener('click',async()=>{const data={title:'Ocarina Móvil',text:'Descubrí Ocarina Producciones: historias, cultura y territorio.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);notify('Enlace copiado. Ya podés compartirlo.');}else notify('Usá la opción Compartir de tu navegador.');}catch(error){if(error.name!=='AbortError')notify('No se pudo compartir en este momento.');}});
