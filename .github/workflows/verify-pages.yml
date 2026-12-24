@@ -1,0 +1,42 @@
+name: Verificar publicación pública de Ocarina Móvil
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  comprobar-sitio:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Obtener versión esperada
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Comprobar que la página pública entrega esa versión
+        env:
+          SITE_URL: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
+        run: |
+          EXPECTED_VERSION=$(sed -n 's/.*OCARINA_VERSION="\([^"]*\)".*/\1/p' projects.js | head -n 1)
+          if [ -z "$EXPECTED_VERSION" ]; then
+            echo "No se pudo leer la versión oficial desde projects.js."
+            exit 1
+          fi
+          echo "Versión esperada: $EXPECTED_VERSION"
+          for attempt in $(seq 1 24); do
+            URL="${SITE_URL}?deployment_check=${GITHUB_RUN_ID}_${attempt}"
+            if curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$URL" -o page.html; then
+              if grep -Fq "V $EXPECTED_VERSION" page.html && grep -Fq "Tender" page.html; then
+                echo "PUBLICACIÓN VERIFICADA: la página pública entrega la versión $EXPECTED_VERSION."
+                exit 0
+              fi
+              echo "Intento $attempt: el sitio responde, pero todavía no entrega la versión $EXPECTED_VERSION."
+            else
+              echo "Intento $attempt: el sitio todavía no responde correctamente."
+            fi
+            sleep 15
+          done
+          echo "ERROR: GitHub Pages informó publicación, pero la página pública no entregó la versión $EXPECTED_VERSION dentro del plazo."
+          exit 1
