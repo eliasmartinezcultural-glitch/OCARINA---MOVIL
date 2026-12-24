@@ -1,56 +1,68 @@
-# Arquitectura de Ocarina Móvil · Versión 1.2
+# Arquitectura de Ocarina Móvil · Versión 1.18
 
 ## Propósito
-Ser la puerta de entrada móvil a las producciones terminadas, los universos editoriales y los servicios profesionales de Ocarina Producciones.
+Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para tender puentes de igualdad mediante utilidad cotidiana, orientación, aprendizaje, cultura, memoria, radio y entretenimiento. No es solamente una vidriera de la productora.
 
-## Leyes mundiales
-1. El teléfono es el dispositivo principal; escritorio es una adaptación.
-2. Solo se publican producciones terminadas y destinos públicos comprobados.
-3. La aplicación nunca enlaza repositorios, ramas, commits, código fuente ni herramientas internas.
-4. La identidad visual es independiente de Multiverso Ocarina.
-5. Cada pantalla tiene jerarquía clara y acciones táctiles cómodas.
-6. La navegación frecuente queda al alcance del pulgar.
-7. El sitio debe ser liviano y tolerante a conexiones variables.
-8. No se exige registro para explorar.
-9. No se inicia audio automáticamente; la persona decide reproducir.
-10. La persona puede ocultar o recuperar el reproductor flotante.
-11. No se afirma que una página o proyecto esté publicado sin verificarlo.
-12. Los servicios externos conservan sus propias condiciones y políticas.
+## Principio de producto
+- Frente simple, motor ordenado y sofisticado.
+- Acciones claras, lectura accesible y controles cómodos para personas con distintos niveles de alfabetización digital.
+- San Patricio del Chañar como territorio de pertenencia y contenido.
+- Sin registro obligatorio ni perfiles.
+- El celular es el dispositivo principal; escritorio es una adaptación.
+- Ocarina Móvil no se conecta técnica ni visualmente con Multiverso Ocarina o Sentinel.
 
-## Arquitectura de contenidos
-- Inicio: identidad, propuesta y acceso.
-- Producciones: piezas audiovisuales concretas con destino directo a YouTube.
-- Universos: Cultura, Recuerda, Descubre, Archivo y Servicios.
-- Qué hacemos: seis líneas de trabajo tomadas del sitio oficial.
-- Territorio: identidad local y mirada regional.
-- Comunidad: invitación a proponer historias.
-- Contacto: WhatsApp, correo y redes oficiales.
-- Radio: reproductor flotante con control de volumen y ocultar/recuperar.
+## Fuente única de versión y catálogo
+`projects.js` es la fuente de configuración editorial y versión:
+- `OCARINA_VERSION`: versión oficial que consume el pie de página.
+- `OCARINA_SITE`: sitio central de Ocarina Producciones.
+- `OCARINA_STREAM`: fuente de audio.
+- `OCARINA_WORKS`: producciones audiovisuales terminadas.
+- `OCARINA_UNIVERSES`: experiencias editoriales públicas.
+- `OCARINA_SERVICES`: líneas profesionales.
+- `OCARINA_LINKS`: destinos públicos verificados.
 
-## Sistema visual
-Grafito profundo, lima eléctrica, violeta y marfil. Tipografía de sistema, composición editorial, contraste alto, módulos de lectura breve y controles grandes. No reutiliza la estética de Multiverso Ocarina.
+## Capas del motor
+- `index.html`: estructura semántica, contenido, navegación y accesos.
+- `styles.css`: sistema visual, mobile-first, contraste, tamaños táctiles, foco y adaptación.
+- `projects.js`: configuración central, versión y catálogo editorial.
+- `app.js`: renderizado del catálogo, navegación, compartir, instalación, radio, conexión, ubicación voluntaria y microinteracciones educativas.
+- `sw.js`: ciclo de vida PWA, caché versionada, actualización y fallback offline.
+- `manifest.webmanifest`: nombre, alcance, orientación, modo de instalación e icono.
+- `agenda-contactos-chanar.vcf`: agenda importable en teléfonos.
+- `agenda-contactos-chanar.csv`: agenda consultable como planilla.
+- `privacidad.html`: explicación pública de datos y servicios externos.
+- `scripts/validate-catalog.mjs`: pruebas estructurales y de coherencia.
+- `.github/workflows/validate.yml`: validación automática en GitHub Actions.
+- `CHANGELOG.md`: registro de versiones.
 
-## Datos
-projects.js es la fuente única del contenido editorial:
-- OCARINA_WORKS: producciones audiovisuales con IDs públicos de YouTube.
-- OCARINA_UNIVERSES: destinos de los espacios del sitio oficial.
-- OCARINA_SERVICES: líneas de servicio.
-- OCARINA_LINKS: canales y puertas públicas verificadas.
-- OCARINA_STREAM: transmisión de audio utilizada por el sitio oficial.
+## Módulos públicos
+1. Tender Puentes: acceso a herramientas comunitarias.
+2. Chañar a mano: acceso a Chañar HUB y agenda descargable.
+3. Memoria Chañarense: historia local y actividades educativas.
+4. Orientación: geolocalización voluntaria del dispositivo.
+5. Ocarina Radio: reproducción explícita, volumen, ocultar y recuperar.
+6. Regalos Ocarina: materiales documentales gratuitos.
+7. Producciones y universos: catálogo de experiencias y trabajos terminados.
+8. Comunidad y contacto: participación y vías oficiales.
 
-## Rendimiento y accesibilidad
-JavaScript sin bibliotecas externas, imágenes diferidas, miniaturas en lugar de iframes de reproducción automática, CSS responsive, safe areas, foco visible, navegación por teclado, reduced motion, PWA y caché offline de recursos esenciales.
+## Funcionamiento sin conexión
+El Service Worker precarga los recursos locales esenciales. Una vez instalada y abierta online, la interfaz, los estilos, el motor, el catálogo, la agenda y las páginas locales esenciales pueden seguir disponibles sin conexión.
+No se promete offline para transmisión de radio, plataformas audiovisuales, mapas externos ni documentos alojados en otros dominios. Para mapas sin conexión se requiere una futura base cartográfica local o un paquete descargable con licencias y atribuciones resueltas.
 
 ## Privacidad
-No se solicitan cuentas ni datos personales. Solo se guarda localmente la preferencia de ocultar el reproductor. El audio requiere una acción explícita. Los enlaces externos pueden aplicar sus propias políticas.
+- No se crean cuentas ni perfiles.
+- La ubicación se solicita únicamente por acción explícita.
+- Ocarina Móvil no guarda ni envía las coordenadas a sus servidores.
+- Si la persona abre un mapa externo, el enlace incluye las coordenadas y rige la política del proveedor externo.
+- El audio nunca comienza automáticamente.
+- Las preferencias del reproductor se guardan localmente en el dispositivo.
 
-## Límite técnico del repositorio
-El repositorio que aloja GitHub Pages es público y el código fuente puede consultarse directamente desde GitHub. La aplicación no enlaza repositorios ni muestra herramientas internas, pero la interfaz por sí sola no puede ocultar el código de un repositorio público.
+## Reglas de publicación
+1. Solo mostrar experiencias terminadas y verificadas.
+2. No enlazar repositorios, ramas, commits, código fuente ni herramientas internas desde la interfaz pública.
+3. No confundir la existencia de código con la publicación efectiva.
+4. Verificar el deployment y probarlo desde un dispositivo antes de declarar una versión disponible.
+5. Mantener una única fuente para la versión y ejecutar las pruebas antes de cada publicación.
 
-## Incorporación de una producción
-1. Confirmar que esté terminada.
-2. Probarla desde un teléfono.
-3. Verificar que el destino sea público y estable.
-4. Redactar una descripción comprobable.
-5. Añadir la ficha al catálogo.
-6. Ejecutar validaciones y revisar el despliegue real.
+## Límite del alojamiento
+El repositorio que sirve GitHub Pages es público y su código puede consultarse directamente en GitHub. La interfaz no enlaza repositorios ni muestra herramientas internas, pero no puede ocultar el código de un repositorio público. La separación del código privado requiere una arquitectura de publicación diferente.
