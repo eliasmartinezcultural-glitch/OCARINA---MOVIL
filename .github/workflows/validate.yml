@@ -1,7 +1,7 @@
 name: Validar Ocarina Móvil
 on:
   push:
-    branches: [main]
+    branches: [main, development/1.25]
   pull_request:
     branches: [main]
   workflow_dispatch:
