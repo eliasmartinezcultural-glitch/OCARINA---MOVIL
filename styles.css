@@ -156,3 +156,34 @@ footer{background:#10251f}
  .bridge-card{min-height:185px}
  .history-card{min-height:0}
 }
+
+/* Accesibilidad de lectura: primero una columna en teléfonos. */
+.bridge-grid{grid-template-columns:1fr}
+.bridge-card{min-height:0;padding:20px 18px}
+.bridge-tag{font-size:9px}
+.bridge-card h3{font-size:22px}
+.bridge-card p{font-size:13px;line-height:1.65}
+.bridge-card>b{font-size:10px}
+.bridge-downloads a,.location-action{font-size:10px;padding:12px}
+.location-result{font-size:11px!important;line-height:1.6!important}
+.bridge-footnote{font-size:11px;line-height:1.7}
+.history-grid{grid-template-columns:1fr}
+.history-card{min-height:0;padding:19px 17px}
+.history-card h3{font-size:22px}
+.history-card p{font-size:12px;line-height:1.7}
+.history-card small{font-size:9px}
+.history-question h3{font-size:22px}
+.history-question p{font-size:12px}
+.history-question button{font-size:11px}
+.history-sources{font-size:11px}
+@media(min-width:650px){
+ .bridge-grid{grid-template-columns:repeat(2,1fr)}
+ .bridge-card{min-height:250px;padding:22px}
+ .history-grid{grid-template-columns:repeat(2,1fr)}
+ .history-card{min-height:245px}
+}
+@media(min-width:950px){
+ .bridge-grid{grid-template-columns:repeat(3,1fr)}
+ .history-grid{grid-template-columns:repeat(4,1fr)}
+ .history-card{min-height:270px}
+}
