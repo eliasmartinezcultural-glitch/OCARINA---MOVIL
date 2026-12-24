@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173a33">
 <meta name="description" content="Ocarina Móvil: recursos útiles, agendas descargables, historia, orientación, radio y experiencias gratuitas para San Patricio del Chañar.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="author" content="Ocarina Producciones · Elías Martínez">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ocarina Móvil · Tender puentes">
@@ -26,7 +26,7 @@
 <div class="network-status" id="networkStatus" role="status" aria-live="polite" hidden></div>
 <header class="topbar">
  <a class="brand" href="#inicio" aria-label="Ocarina, inicio"><span class="brand-symbol">o<span>.</span></span><span class="brand-name">OCARINA<small>PRODUCCIONES</small></span></a>
- <div class="top-actions"><span class="version-chip" id="topVersion" aria-label="Versión de la aplicación">V 1.20</span><button class="install-button" id="installBtn" type="button">Instalar</button><button class="share-button" id="shareBtn" type="button" aria-label="Compartir Ocarina Móvil">↗</button></div>
+ <div class="top-actions"><a class="version-chip" id="topVersion" href="#novedades" aria-label="Versión 1.20. Ver novedades">V 1.20</a><button class="install-button" id="installBtn" type="button">Instalar</button><button class="share-button" id="shareBtn" type="button" aria-label="Compartir Ocarina Móvil">↗</button></div>
 </header>
 <main id="contenido">
 <section class="hero" id="inicio">
@@ -38,6 +38,16 @@
   <div class="hero-actions"><a class="primary-action" href="#puentes">Encontrar una herramienta <b>↓</b></a><a class="secondary-action" href="#universos">Conocer Ocarina ↗</a></div>
  </div>
  <div class="hero-bottom"><span>IGUALDAD · COMUNIDAD · TERRITORIO</span><span>RECURSOS GRATUITOS · SIEMPRE CERCA</span></div>
+</section>
+
+<section class="release-section section-pad" id="novedades">
+ <div class="section-heading"><div><p class="eyebrow">ACTUALIZACIONES · OCARINA MÓVIL</p><h2>Una herramienta<br><em>que sigue creciendo.</em></h2></div><p>Estas son las mejoras incorporadas hasta la versión 1.20, tanto en la experiencia que usás como en su funcionamiento interno.</p></div>
+ <div class="release-grid">
+  <article class="release-card release-current"><span class="release-version">VERSIÓN 1.20 · ACTUAL</span><h3>Una experiencia más clara y profesional</h3><ul><li>Nueva identidad visual con tonos naturales, jerarquías más claras y tarjetas renovadas.</li><li>Indicador de versión visible en la parte superior y acceso directo a este registro.</li><li>Mejor adaptación a teléfonos, tablets y computadoras.</li><li>Controles más legibles, foco visible y respeto por la preferencia de movimiento reducido.</li><li>Validaciones para mantener alineados la interfaz, el motor, el manifiesto y la caché.</li></ul></article>
+  <article class="release-card"><span class="release-version">VERSIÓN 1.19 · MOTOR</span><h3>Más confiabilidad sin conexión</h3><ul><li>Separación entre recursos esenciales y recursos complementarios para que un archivo opcional no bloquee la instalación.</li><li>Recuperación de la portada cuando una página no está disponible sin conexión.</li><li>Caché identificada por versión y limpieza de cachés anteriores.</li><li>Actualización del Service Worker y recuperación de sesiones abiertas cuando una nueva versión toma el control.</li><li>Aviso si no se puede preparar el modo sin conexión.</li></ul></article>
+  <article class="release-card"><span class="release-version">VERSIÓN 1.18 · BASE PÚBLICA</span><h3>Tender puentes desde el celular</h3><ul><li>Accesos a Chañar HUB y agenda pública descargable en formatos VCF y CSV.</li><li>Historia local con una pregunta para aprender y recordar.</li><li>Ubicación voluntaria, solicitada solo cuando la persona toca el botón.</li><li>Reproductor flotante de Ocarina Radio, con volumen, ocultar y recuperar.</li><li>Experiencia instalable, sin registro, con recursos locales disponibles offline después de la primera carga.</li><li>Acceso a documentos gratuitos, producciones, universos, servicios y contacto.</li></ul></article>
+ </div>
+ <p class="release-note">Límites claros: la radio en vivo, YouTube, mapas y documentos alojados en otros sitios necesitan conexión, salvo que la persona descargue previamente el material. La ubicación no se guarda ni se envía a Ocarina.</p>
 </section>
 
 <section class="bridges-section section-pad" id="puentes">
