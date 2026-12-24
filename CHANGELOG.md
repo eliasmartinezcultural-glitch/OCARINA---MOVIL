@@ -1,5 +1,19 @@
 # Registro de cambios · Ocarina Móvil
 
+## Versión 1.19 · Continuidad y confianza offline
+**Objetivo:** hacer más confiable la experiencia instalada, especialmente cuando la conexión es débil o intermitente.
+
+### Motor PWA y recuperación
+- El Service Worker separa recursos esenciales de recursos complementarios: un contacto o documento opcional que no responda no impide instalar la base offline.
+- La navegación sin conexión intenta recuperar la página solicitada y, si no está disponible, abre la portada guardada antes de recurrir a la página 404.
+- Los recursos locales se almacenan con una caché nueva y versionada; las cachés antiguas se limpian durante la activación.
+- La aplicación gestiona el cambio de controlador del Service Worker y recarga la interfaz cuando una actualización toma el control de una sesión ya instalada.
+- Si el registro del Service Worker falla, se informa que la versión online sigue disponible.
+
+### Accesibilidad y mantenimiento
+- Se mantiene la navegación sin registro y la solicitud explícita de ubicación.
+- Se incorporan comprobaciones automáticas para el fallback offline, la caché versionada y la activación del Service Worker.
+
 ## Versión 1.18 · Tender puentes
 **Identidad de producto:** herramienta comunitaria gratuita, local, mobile-first y accesible.
 
