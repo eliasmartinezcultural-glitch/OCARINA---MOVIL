@@ -21,7 +21,7 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();ins
 installBtn?.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;if(result.outcome==='accepted')notify('Ocarina Móvil se está instalando.');return;}notify(/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari: Compartir → Agregar a pantalla de inicio.':'Abrí el menú del navegador y elegí Instalar o Agregar a pantalla de inicio.');});
 window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.hidden=true;notify('Ocarina Móvil quedó instalada.');});
 
-const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. Algunas experiencias externas no estarán disponibles.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
+const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. La agenda, la historia y las herramientas guardadas siguen disponibles. Radio y mapas externos necesitan internet.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
 
 const nav=[...document.querySelectorAll('.nav-item')],sections=nav.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}),{rootMargin:'-28% 0px -62% 0px',threshold:0});sections.forEach(section=>observer.observe(section));}
@@ -38,6 +38,39 @@ try{if(localStorage.getItem('ocarina-radio-hidden')==='1'){dock.hidden=true;reop
 hide?.addEventListener('click',()=>{if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;try{localStorage.setItem('ocarina-radio-hidden','1');}catch(error){}});
 reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;try{localStorage.removeItem('ocarina-radio-hidden');}catch(error){}});
 radioStatus('ready');
+
+
+/* Herramientas de Tender Puentes: ubicación voluntaria y aprendizaje breve. */
+const locateButton=$('#locateMe'),locationResult=$('#locationResult'),locationMapLink=$('#locationMapLink');
+locateButton?.addEventListener('click',()=>{
+ if(!navigator.geolocation){if(locationResult)locationResult.textContent='Este dispositivo o navegador no permite obtener la ubicación.';return;}
+ if(locationResult)locationResult.textContent='Solicitando permiso de ubicación al teléfono…';
+ if(locateButton)locateButton.disabled=true;
+ navigator.geolocation.getCurrentPosition(position=>{
+  const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Math.round(position.coords.accuracy||0);
+  if(locationResult)locationResult.textContent='Tu ubicación aproximada: '+lat.toFixed(5)+', '+lon.toFixed(5)+' · precisión estimada '+accuracy+' m. Estas coordenadas se muestran aquí y no se envían ni guardan.';
+  if(locationMapLink){locationMapLink.href='https://www.openstreetmap.org/?mlat='+encodeURIComponent(lat)+'&mlon='+encodeURIComponent(lon)+'#map=17/'+lat+'/'+lon;locationMapLink.hidden=false;textContentSafe(locationMapLink,'Ver mapa (necesita internet) ↗');}
+  if(locateButton)locateButton.disabled=false;
+ },error=>{
+  const messages={1:'No diste permiso. Podés habilitar la ubicación en los ajustes del navegador.',2:'El teléfono no pudo determinar la ubicación. Probá en un lugar abierto.',3:'La solicitud tardó demasiado. Volvé a intentarlo.'};
+  if(locationResult)locationResult.textContent=messages[error.code]||'No pudimos obtener la ubicación en este momento.';
+  if(locateButton)locateButton.disabled=false;
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+});
+function textContentSafe(node,value){node.textContent=value;}
+const historyToggle=$('#historyAnswerToggle'),historyAnswer=$('#historyAnswer');
+historyToggle?.addEventListener('click',()=>{
+ const opening=historyAnswer?.hidden??true;
+ if(historyAnswer)historyAnswer.hidden=!opening;
+ historyToggle.setAttribute('aria-expanded',String(opening));
+ historyToggle.innerHTML=opening?'Ocultar respuesta <b>−</b>':'Ver respuesta <b>＋</b>';
+});
+$('#showRadio')?.addEventListener('click',()=>{
+ if(dock)dock.hidden=false;
+ if(reopen)reopen.hidden=true;
+ try{localStorage.removeItem('ocarina-radio-hidden');}catch(error){}
+ dock?.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
 
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(registration=>{registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)notify('Hay una actualización lista. Cerrá y volvé a abrir Ocarina Móvil.');});});}).catch(()=>{}));
 })();
