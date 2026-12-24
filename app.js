@@ -7,7 +7,7 @@ const works=Array.isArray(window.OCARINA_WORKS)?window.OCARINA_WORKS:[];
 const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES:[];
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'1.18');
+const appVersion=String(window.OCARINA_VERSION||'1.19');
 const versionLabel=$('#appVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
 document.documentElement.dataset.appVersion=appVersion;
@@ -77,5 +77,19 @@ $('#showRadio')?.addEventListener('click',()=>{
  dock?.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(registration=>{registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)notify('Hay una actualización lista. Cerrá y volvé a abrir Ocarina Móvil.');});});}).catch(()=>{}));
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
+ const hadController=Boolean(navigator.serviceWorker.controller);
+ let reloadedForController=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(hadController&&!reloadedForController){reloadedForController=true;window.location.reload();}
+ });
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(registration=>{
+  registration.addEventListener('updatefound',()=>{
+   const worker=registration.installing;
+   worker?.addEventListener('statechange',()=>{
+    if(worker.state==='installed'&&hadController)notify('Actualización preparada. Recargando…');
+   });
+  });
+ }).catch(()=>notify('No pudimos preparar el modo sin conexión. Podés seguir usando la versión online.')));
+}
 })();
