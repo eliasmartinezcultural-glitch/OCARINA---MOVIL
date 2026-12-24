@@ -20,6 +20,9 @@
 - Regalos Ocarina: documentos y recursos gratuitos.
 - Producciones, universos editoriales, comunidad y contacto.
 
+## Mejoras visibles hasta 1.20
+La portada incorpora un registro público de las versiones 1.18, 1.19 y 1.20. El indicador superior lleva a ese registro. El Service Worker solicita recursos esenciales sin reutilizar respuestas HTTP antiguas y el flujo de publicación incorpora una comprobación posterior del sitio público.
+
 ## Arquitectura
 - `index.html`: estructura semántica y navegación.
 - `styles.css`: identidad visual y responsive mobile-first.
