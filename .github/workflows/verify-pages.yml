@@ -14,7 +14,7 @@ jobs:
       - name: Obtener versión esperada
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: Comprobar que la página pública entrega esa versión
         env:
           SITE_URL: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
