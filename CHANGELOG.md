@@ -1,3 +1,10 @@
+## Versión 1.29
+- Presentación profesional del ecosistema digital: Librito, Ocarina Wild, Chañar HUB, ¿Sabías que?, Código Cero y Ocarina TV.
+- Reorganización editorial: primero los seis proyectos, luego una selección de producciones audiovisuales; accesos institucionales y webgrafía quedan diferenciados.
+- Ocarina Radio incorpora interfaz avanzada, estado de señal, visualizador animado, tiempo de escucha, silencio, volumen persistente y reconexión manual.
+- Integración con Media Session cuando el navegador la admite, para controles compatibles con pantalla bloqueada y dispositivos multimedia.
+- Se actualizan caché offline, accesos rápidos de instalación y validaciones automáticas.
+
 # Registro interno de cambios · Ocarina Móvil
 
 ## Versión 1.28
