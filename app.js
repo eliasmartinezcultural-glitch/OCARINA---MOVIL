@@ -8,7 +8,7 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'1.20');
+const appVersion=String(window.OCARINA_VERSION||'1.25');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
@@ -17,8 +17,10 @@ document.documentElement.dataset.appVersion=appVersion;
 const workGrid=$('#workGrid');
 if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
 const universeGrid=$('#universeGrid');
-if(universeGrid)universeGrid.innerHTML=universes.map(item=>`<a class="universe-card ${esc(item.theme)}" href="${esc(item.url||site+item.path)}" target="_blank" rel="noopener noreferrer"><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Entrar ↗</b></a>`).join('');
-const giftGrid=$('#giftGrid');if(giftGrid)giftGrid.innerHTML=gifts.map(item=>{const links=item.links.map(link=>'<a class="gift-link" href="'+esc(link.url)+'" '+(link.download?'download':'')+' '+(link.url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' ↗</a>').join('');const symbols={agenda:'▤',librito:'▥',recuerda:'⌂',documentos:'✳'};return '<article class="gift-card '+esc(item.theme)+'"><span class="gift-label">'+esc(item.number)+' / '+esc(item.label)+'</span><div class="gift-symbol">'+(symbols[item.id]||'✳')+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><small class="gift-status">'+esc(item.status)+'</small><div class="gift-links">'+links+'</div></article>';}).join('');const servicesGrid=$('#servicesGrid');
+if(universeGrid)universeGrid.innerHTML=universes.map(item=>{const external=/^https:\/\//i.test(item.url||'');return `<a class="universe-card ${esc(item.theme)}" href="${esc(item.url||site+item.path)}" ${external?'target="_blank" rel="noopener noreferrer"':''}><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Entrar ↗</b></a>`;}).join('');
+const giftGrid=$('#giftGrid');
+if(giftGrid)giftGrid.innerHTML=gifts.map(item=>{const links=item.links.map(link=>'<a class="gift-link" href="'+esc(link.url)+'" '+(link.download?'download':'')+' '+(link.url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' ↗</a>').join(''),symbols={agenda:'▤',historia:'▥',postal:'✧'},artwork=item.id==='postal'?'<img class="gift-art" src="./postal-chanar.svg" alt="Postal ilustrada de San Patricio del Chañar" loading="lazy">':'';return '<article class="gift-card '+esc(item.theme)+'"><span class="gift-label">'+esc(item.number)+' / '+esc(item.label)+'</span><div class="gift-symbol">'+(symbols[item.id]||'✳')+'</div>'+artwork+'<h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><small class="gift-status">'+esc(item.status)+'</small><div class="gift-links">'+links+'</div></article>';}).join('');
+const servicesGrid=$('#servicesGrid');
 if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card"><span class="service-number">${esc(item.number)}</span><span class="service-icon">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
 
 $('#shareBtn')?.addEventListener('click',async()=>{const data={title:'Ocarina Móvil',text:'Descubrí Ocarina Producciones: historias, cultura y territorio.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);notify('Enlace copiado. Ya podés compartirlo.');}else notify('Usá la opción Compartir de tu navegador.');}catch(error){if(error.name!=='AbortError')notify('No se pudo compartir en este momento.');}});
@@ -30,7 +32,7 @@ window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.hidden=true
 
 const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. La agenda, la historia y las herramientas guardadas siguen disponibles. Radio y mapas externos necesitan internet.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
 
-const nav=[...document.querySelectorAll('.nav-item')],sections=nav.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+const nav=[...document.querySelectorAll('.nav-item')],sections=nav.map(link=>link.hash?document.getElementById(link.hash.slice(1)):null).filter(Boolean);
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}),{rootMargin:'-28% 0px -62% 0px',threshold:0});sections.forEach(section=>observer.observe(section));}
 
 const audio=$('#radioAudio'),play=$('#radioPlay'),state=$('#radioState'),message=$('#radioMessage'),volume=$('#radioVolume'),dock=$('#radioDock'),hide=$('#radioHide'),reopen=$('#radioReopen');let audioReady=false;
@@ -66,6 +68,7 @@ locateButton?.addEventListener('click',()=>{
  },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
 });
 function textContentSafe(node,value){node.textContent=value;}
+$('#printBooklet')?.addEventListener('click',()=>window.print());
 const historyToggle=$('#historyAnswerToggle'),historyAnswer=$('#historyAnswer');
 historyToggle?.addEventListener('click',()=>{
  const opening=historyAnswer?.hidden??true;
