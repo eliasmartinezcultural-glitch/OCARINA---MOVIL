@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='ocarina-movil-v123';
+const CACHE='ocarina-movil-v124';
 const SHELL=['./','./index.html','./styles.css','./projects.js','./app.js','./manifest.webmanifest','./assets/icon.svg'];
 const SUPPORT=['./agenda-contactos-chanar.vcf','./agenda-contactos-chanar.csv','./privacidad.html','./404.html'];
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
