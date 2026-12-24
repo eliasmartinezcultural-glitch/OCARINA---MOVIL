@@ -14,7 +14,7 @@ jobs:
       - name: Obtener versión esperada
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: Comprobar que la página pública entrega esa compilación
         env:
           SITE_URL: https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/
@@ -22,7 +22,7 @@ jobs:
           EXPECTED_BUILD=$(sed -n 's/.*data-build="\([^"]*\)".*/\1/p' index.html | head -n 1)
           if [ -z "$EXPECTED_BUILD" ]; then echo "No se pudo leer el identificador interno."; exit 1; fi
           for attempt in $(seq 1 20); do
-            URL="\${SITE_URL}?deployment_check=\${GITHUB_RUN_ID}_\${attempt}"
+            URL="${SITE_URL}?deployment_check=${GITHUB_RUN_ID}_${attempt}"
             if curl --fail --silent --show-error --location --max-time 10 -H 'Cache-Control: no-cache' "$URL" -o page.html; then
               if grep -Fq "data-build=\"$EXPECTED_BUILD\"" page.html && grep -Fq "Todo lo cercano," page.html; then
                 echo "PUBLICACIÓN VERIFICADA: compilación $EXPECTED_BUILD."
