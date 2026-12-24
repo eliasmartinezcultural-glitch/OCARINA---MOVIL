@@ -1,4 +1,4 @@
-# Arquitectura de Ocarina Móvil · Versión 1.18
+# Arquitectura de Ocarina Móvil · Versión 1.19
 
 ## Propósito
 Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para tender puentes de igualdad mediante utilidad cotidiana, orientación, aprendizaje, cultura, memoria, radio y entretenimiento. No es solamente una vidriera de la productora.
@@ -26,7 +26,7 @@ Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para 
 - `styles.css`: sistema visual, mobile-first, contraste, tamaños táctiles, foco y adaptación.
 - `projects.js`: configuración central, versión y catálogo editorial.
 - `app.js`: renderizado del catálogo, navegación, compartir, instalación, radio, conexión, ubicación voluntaria y microinteracciones educativas.
-- `sw.js`: ciclo de vida PWA, caché versionada, actualización y fallback offline.
+- `sw.js`: ciclo de vida PWA, caché versionada, actualización, shell esencial y recuperación de navegación offline.
 - `manifest.webmanifest`: nombre, alcance, orientación, modo de instalación e icono.
 - `agenda-contactos-chanar.vcf`: agenda importable en teléfonos.
 - `agenda-contactos-chanar.csv`: agenda consultable como planilla.
@@ -46,7 +46,7 @@ Ocarina Móvil es una herramienta pública, gratuita, local y mobile-first para 
 8. Comunidad y contacto: participación y vías oficiales.
 
 ## Funcionamiento sin conexión
-El Service Worker precarga los recursos locales esenciales. Una vez instalada y abierta online, la interfaz, los estilos, el motor, el catálogo, la agenda y las páginas locales esenciales pueden seguir disponibles sin conexión.
+El Service Worker instala primero un shell esencial (portada, estilos, catálogo, motor, manifiesto e icono) y luego intenta guardar recursos complementarios sin bloquear la instalación si alguno falla. La navegación offline recupera la ruta guardada o vuelve a la portada local. Una vez instalada y abierta online, la interfaz y los recursos que se hayan guardado pueden seguir disponibles sin conexión.
 No se promete offline para transmisión de radio, plataformas audiovisuales, mapas externos ni documentos alojados en otros dominios. Para mapas sin conexión se requiere una futura base cartográfica local o un paquete descargable con licencias y atribuciones resueltas.
 
 ## Privacidad
