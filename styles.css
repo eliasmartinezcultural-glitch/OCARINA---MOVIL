@@ -177,3 +177,16 @@ button,.install-button,.share-button,.nav-item,.gift-link,.primary-action{min-he
 @media(min-width:980px){.universe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.universe-card{min-height:205px}}
 @media(max-width:380px){.radio-dock-pro{left:7px;right:7px;padding:11px 11px 10px;border-radius:18px}.radio-pro-main{gap:8px}.radio-play-button{width:38px;height:38px}.radio-visualizer{flex-basis:43px;gap:1px}.radio-visualizer i:nth-child(n+17){display:none}.radio-pro-tools{gap:6px}.radio-pro-tools .volume-control{gap:5px}.radio-pro-tools .volume-control span{font-size:6px}.radio-tool-button,.radio-external,.radio-hide{width:29px;height:29px}.universe-card{min-height:155px;padding-left:68px}.universe-symbol{left:13px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.radio-visualizer i,.radio-dock-pro.is-playing .radio-dot{animation:none!important}.radio-visualizer i{transform:scaleY(.65)}}
+
+
+/* 3.14 · cierre editorial, legibilidad y señal de versión */
+.version-chip{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:7px 10px;border:1px solid rgba(101,230,194,.42);border-radius:999px;background:linear-gradient(135deg,rgba(101,230,194,.16),rgba(86,217,232,.08));color:#baf8e8;font-size:9px;font-weight:950;letter-spacing:.12em;box-shadow:0 0 18px rgba(86,217,232,.1),inset 0 1px rgba(255,255,255,.08)}
+.dedication-card{position:relative;isolation:isolate;overflow:hidden}
+.dedication-message{max-width:62ch;font-size:clamp(12px,3.2vw,14px);line-height:1.8;letter-spacing:.005em;color:#c7d8df}
+.dedication-message.dedication-lead{font-size:clamp(14px,3.8vw,17px);line-height:1.65;color:#f2fbfd;font-weight:750}
+.dedication-message.dedication-thanks{margin-top:18px;padding:12px 14px;border-left:2px solid #65e6c2;border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(101,230,194,.09),transparent 88%);color:#dffcf4;font-weight:850}
+.dedication-signature{display:block;margin-top:18px;line-height:1.75;color:#a9bfca;font-size:11px}
+.dedication-signature strong{color:#f3fbfd;font-size:13px;letter-spacing:.02em}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #65e6c2;outline-offset:4px}
+@media(max-width:380px){.version-chip{min-width:52px;padding:6px 8px;font-size:8px}.dedication-card{padding:20px 17px}.dedication-message{line-height:1.72}}
+@media(prefers-contrast:more){.version-chip,.dedication-message.dedication-thanks{border-color:#fff;color:#fff}.dedication-message{color:#fff}}
