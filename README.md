@@ -1,5 +1,11 @@
 # Ocarina Móvil
 
+## Versión 1.28
+- Renovación gráfica futurista y mobile-first con ilustración vectorial propia, texturas, luces y microanimaciones.
+- Ajustes para pantallas pequeñas desde 320 px, zonas seguras y navegación táctil.
+- Respeto por la preferencia del sistema de reducir movimiento.
+- La dedicatoria a Rosa mantiene su tratamiento humano, legible y sin efectos invasivos.
+
 ## Versión 1.27
 - Identidad pública: “Historias, personas y territorio”. Se retira el lema “Todo lo cercano, a mano”.
 - Dedicatoria ampliada y jerarquizada para Rosa Benita Bustos, con retrato discreto y composición editorial propia.

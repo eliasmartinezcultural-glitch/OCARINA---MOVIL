@@ -10,7 +10,7 @@
   "orientation": "any",
   "background_color": "#071827",
   "theme_color": "#071827",
-  "version": "1.27",
+  "version": "1.28",
   "shortcuts": [{"name":"Tres regalos","url":"./#regalos"},{"name":"Webgrafía Ocarina","url":"./webgrafia.html"},{"name":"Cuaderno de historia","url":"./regalo-historia.html"}],
   "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
