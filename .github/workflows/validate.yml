@@ -1,7 +1,7 @@
 name: Validar Ocarina Móvil
 on:
   push:
-    branches: [main, development/1.25]
+    branches: [main, development/1.25, development/1.26]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -42,4 +42,5 @@ jobs:
           test -s privacidad.html
           test -s 404.html
           test -s assets/icon.svg
+          test -s assets/rosa-benita-bustos.jpg
           echo "Estructura pública completa."
