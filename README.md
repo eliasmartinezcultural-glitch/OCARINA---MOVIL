@@ -1,5 +1,11 @@
 # Ocarina Móvil
 
+## Versión 1.27
+- Identidad pública: “Historias, personas y territorio”. Se retira el lema “Todo lo cercano, a mano”.
+- Dedicatoria ampliada y jerarquizada para Rosa Benita Bustos, con retrato discreto y composición editorial propia.
+- Enlace directo para compartir la página por WhatsApp con un mensaje breve y el vínculo oficial.
+- Se actualizan metadatos para compartir, versión, caché offline y controles automáticos.
+
 ## Versión 1.26
 - Se ajusta la presentación para describir a Ocarina como un emprendimiento independiente en crecimiento, sin sugerir una escala o comunidad que todavía no tiene.
 - Se simplifican los textos de portada, recursos, producciones, contacto, cuaderno histórico y webgrafía.
