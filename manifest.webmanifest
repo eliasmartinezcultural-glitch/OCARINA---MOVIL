@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ocarina Móvil",
   "short_name": "Ocarina",
-  "description": "Herramientas, historias y cultura para San Patricio del Chañar.",
+  "description": "Producciones, información local y materiales gratuitos de Ocarina Producciones.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,7 @@
   "orientation": "any",
   "background_color": "#071827",
   "theme_color": "#071827",
-  "version": "1.25",
+  "version": "1.26",
   "shortcuts": [{"name":"Tres regalos","url":"./#regalos"},{"name":"Webgrafía Ocarina","url":"./webgrafia.html"},{"name":"Cuaderno de historia","url":"./regalo-historia.html"}],
   "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
