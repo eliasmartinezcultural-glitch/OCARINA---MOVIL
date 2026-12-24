@@ -1,5 +1,14 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.28
+- Renovación visual futurista con ilustración vectorial original de órbitas, coordenadas y territorio.
+- Nuevas texturas de trama, capas luminosas, profundidad y microanimaciones en portada, tarjetas y navegación.
+- Composición ajustada primero a teléfonos compactos, con refinamientos para tablet y escritorio.
+- Animaciones desactivadas o reducidas según la preferencia de accesibilidad del dispositivo.
+- La dedicatoria a Rosa conserva su tono sobrio y recibe una textura ambiental muy sutil, sin animar ni alterar el retrato.
+- Se actualizan versión, manifiesto, caché offline y validaciones.
+
+
 ## Versión 1.27
 - Se reemplaza el lema anterior por “Historias, personas y territorio”.
 - Se ajustan título, metadatos y presentación para compartir la identidad real de Ocarina.
