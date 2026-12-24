@@ -1,5 +1,12 @@
 # Registro interno de cambios · Ocarina Móvil
 
+## Versión 1.26
+- Se reescribe la comunicación pública para reflejar el alcance real de Ocarina como emprendimiento independiente en crecimiento.
+- Se eliminan expresiones que sugerían una comunidad conectada o una escala mayor a la existente.
+- Se aclara el alcance local de los contenidos y la disponibilidad internacional del sitio web.
+- Se incorpora el retrato original de Rosa Benita Bustos en tamaño discreto y con diseño adaptable.
+- Se amplían las comprobaciones automáticas para la imagen y la versión.
+
 ## Versión 1.25
 - Se preserva la base 1.24 en una rama estable independiente.
 - Tres regalos públicos: agenda de contactos, cuaderno histórico y postal ilustrada descargable.
