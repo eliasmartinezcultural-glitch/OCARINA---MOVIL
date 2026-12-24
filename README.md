@@ -1,5 +1,12 @@
 # Ocarina Móvil
 
+## Versión 1.26
+- Se ajusta la presentación para describir a Ocarina como un emprendimiento independiente en crecimiento, sin sugerir una escala o comunidad que todavía no tiene.
+- Se simplifican los textos de portada, recursos, producciones, contacto, cuaderno histórico y webgrafía.
+- Se incorpora el retrato original de Rosa Benita Bustos en pequeño formato dentro de la dedicatoria.
+- Se aclara que el sitio puede consultarse desde cualquier lugar con internet, pero su contenido está centrado en San Patricio del Chañar.
+- Se conserva la experiencia breve, los tres materiales gratuitos y la adaptación móvil.
+
 ## Versión 1.25
 - Tres regalos gratuitos: guía de contactos, cuaderno histórico y postal digital.
 - Nueva Webgrafía Ocarina con búsqueda y filtros por historia, cultura, turismo y archivos.
