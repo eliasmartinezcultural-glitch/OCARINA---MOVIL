@@ -1,3 +1,8 @@
+## Versión 1.29
+- Ecosistema público de seis proyectos digitales y selección de producciones audiovisuales.
+- Reproductor de Ocarina Radio con reproducción, silencio, volumen, reconexión, preferencias locales y compatibilidad Media Session cuando esté disponible.
+- Enlaces externos con apertura segura y accesos rápidos desde la aplicación instalada.
+
 # Ocarina Móvil
 
 ## Versión 1.28
