@@ -1,5 +1,12 @@
 # Ocarina Móvil
 
+## Versión 1.25
+- Tres regalos gratuitos: guía de contactos, cuaderno histórico y postal digital.
+- Nueva Webgrafía Ocarina con búsqueda y filtros por historia, cultura, turismo y archivos.
+- Dedicatoria a Rosa Benita Bustos y créditos de creación a Elías Martínez.
+- Adaptación ampliada a teléfonos compactos, pantallas grandes, orientación horizontal, zonas seguras y accesibilidad.
+- Edición estable 1.24 preservada en `release/1.24-estable`; desarrollo de esta etapa en `development/1.25`.
+
 Experiencia pública móvil de Ocarina Producciones para acercar herramientas, historias, cultura y recursos gratuitos a San Patricio del Chañar.
 
 ## Criterio de producto
