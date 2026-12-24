@@ -1,50 +1,35 @@
-# Ocarina Móvil · Versión 1.20
+# Ocarina Móvil
 
-**Tender puentes.** Herramienta pública, gratuita, local y mobile-first para acercar utilidad, cultura, historia, orientación, radio y entretenimiento a la comunidad.
+Experiencia pública móvil de Ocarina Producciones para acercar herramientas, historias, cultura y recursos gratuitos a San Patricio del Chañar.
 
-## Ley pública
-- La experiencia debe servir a personas con distintos niveles de alfabetización digital.
-- La interfaz es simple; el motor y la estructura se mantienen ordenados y verificables.
-- Solo se muestran experiencias terminadas y destinos públicos comprobados.
-- Nunca se enlazan repositorios, ramas, commits, código fuente ni herramientas internas desde la aplicación.
-- Multiverso Ocarina y Sentinel permanecen independientes.
-- No se exige registro ni se crean perfiles.
-- No se promete conexión offline para servicios que dependen de internet.
+## Criterio de producto
+- La experiencia pública debe ser breve, clara y fácil de usar desde el primer contacto.
+- La complejidad técnica, los diagnósticos, las auditorías y los registros de versiones permanecen en la documentación interna.
+- No se exponen repositorios, código fuente ni herramientas internas en la interfaz pública.
+- No se requiere cuenta ni registro.
+- La ubicación solo se solicita mediante una acción voluntaria.
+- La aplicación debe seguir ofreciendo recursos esenciales después de su primera carga.
 
-## Módulos
-- Tender Puentes: accesos directos a recursos.
-- Chañar a mano: Chañar HUB y agenda pública descargable VCF/CSV.
-- Memoria Chañarense: historia local y microaprendizaje.
-- Orientación: ubicación voluntaria del dispositivo.
-- Ocarina Radio: reproductor flotante, volumen, ocultar y recuperar.
-- Regalos Ocarina: documentos y recursos gratuitos.
-- Producciones, universos editoriales, comunidad y contacto.
+## Versión 1.21
+- Portada simplificada y reorganizada para priorizar acciones concretas.
+- Accesos directos a Chañar HUB, agenda, historia, radio, ubicación y documento gratuito.
+- Selección compacta de producciones y mundos Ocarina.
+- Navegación inferior persistente y reproductor de radio flotante.
+- Identidad visual mobile-first y diseño adaptativo.
+- Se retiran del recorrido público los registros y explicaciones de mejoras.
+- Caché PWA y validaciones automáticas alineadas a la nueva interfaz.
 
-## Mejoras visibles hasta 1.20
-La portada incorpora un registro público de las versiones 1.18, 1.19 y 1.20. El indicador superior lleva a ese registro. El Service Worker solicita recursos esenciales sin reutilizar respuestas HTTP antiguas y el flujo de publicación incorpora una comprobación posterior del sitio público.
+## Estructura
+- `index.html`: experiencia pública.
+- `styles.css`: sistema visual adaptable.
+- `app.js`: navegación, instalación, radio, ubicación, interacciones y Service Worker.
+- `projects.js`: versión y catálogo editorial.
+- `sw.js`: caché y funcionamiento offline.
+- `manifest.webmanifest`: configuración instalable.
+- `scripts/` y `docs/`: control y documentación internos.
 
-## Arquitectura
-- `index.html`: estructura semántica y navegación.
-- `styles.css`: identidad visual y responsive mobile-first.
-- `projects.js`: fuente única de versión, configuración y catálogo.
-- `app.js`: motor de interacción, renderizado, instalación, radio, geolocalización y estados.
-- `sw.js`: PWA, caché versionada y soporte offline.
-- `manifest.webmanifest`: instalación e identidad de la aplicación.
-- `agenda-contactos-chanar.vcf` / `agenda-contactos-chanar.csv`: agenda descargable.
-- `privacidad.html`: transparencia de datos.
-- `scripts/validate-catalog.mjs`: validación estructural.
-- `.github/workflows/validate.yml`: control automático.
-- `docs/ARQUITECTURA-MOVIL.md`: especificación técnica y reglas de producto.
+## Límites de conectividad
+La radio en vivo, YouTube, mapas externos y documentos alojados fuera de este sitio necesitan conexión. La agenda y los recursos esenciales se preparan para uso offline después de la primera carga satisfactoria.
 
-## Versión
-La fuente única es `window.OCARINA_VERSION` en `projects.js`. El motor actualiza el rótulo visible y el Service Worker utiliza una caché vinculada a la versión.
-
-## Offline real: límites
-Después de instalar y abrir la aplicación con conexión, la interfaz y los recursos locales precargados pueden consultarse offline. La radio, YouTube, los mapas externos y los documentos servidos desde otros dominios necesitan conexión, salvo descarga previa del usuario.
-
-## Privacidad
-No hay cuentas ni perfiles. La geolocalización solo se solicita por acción explícita. Ocarina Móvil no guarda ni envía coordenadas; abrir un mapa externo transfiere las coordenadas al proveedor del mapa.
-
-## Código y publicación
-El repositorio de GitHub Pages es público y su código puede consultarse en GitHub. La interfaz pública no enlaza el repositorio, pero no puede ocultar el código de un repositorio público.
-No se considera publicada una versión hasta verificar el deployment real y probar la experiencia pública.
+## Comprobación
+Antes de dar por publicada una versión, deben pasar las validaciones del repositorio, terminar la publicación de GitHub Pages y verificarse la compilación desplegada en la URL pública. La prueba automática no sustituye una prueba real de instalación y uso en teléfonos.
