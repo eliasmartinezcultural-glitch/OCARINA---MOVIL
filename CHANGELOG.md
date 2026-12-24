@@ -1,3 +1,9 @@
+## Versión 3.14
+- Dedicatoria a Rosa Benita Bustos reescrita en una versión breve, íntima y de lectura cómoda en celular.
+- Identificación pública de versión 3.14 en el margen superior derecho, sincronizada con el catálogo y la aplicación.
+- Ajustes de jerarquía visual, legibilidad, foco accesible y presentación adaptable.
+- Actualización coordinada de caché, manifiesto, documentación y pruebas automáticas.
+
 ## Versión 1.29
 - Presentación profesional del ecosistema digital: Librito, Ocarina Wild, Chañar HUB, ¿Sabías que?, Código Cero y Ocarina TV.
 - Reorganización editorial: primero los seis proyectos, luego una selección de producciones audiovisuales; accesos institucionales y webgrafía quedan diferenciados.
