@@ -15,6 +15,14 @@
 - Se conserva el principio de no registro, ubicación voluntaria y radio sin reproducción automática.
 - Se actualizan la versión central, el manifiesto, la caché y los controles de coherencia.
 
+### Auditoría maestra de publicación · cierre de 1.20
+- El registro de mejoras 1.18, 1.19 y 1.20 queda visible desde el indicador superior de la aplicación.
+- La instalación del shell offline vuelve a solicitar los recursos esenciales sin reutilizar respuestas HTTP antiguas.
+- El registro del Service Worker solicita una comprobación inmediata de actualización y evita usar caché HTTP para el script del worker.
+- Se corrige la declaración de esquema de color y la legibilidad de las páginas de privacidad y error 404.
+- Se amplían las pruebas de coherencia de versión, identificadores, novedades, accesibilidad estructural y ciclo de actualización.
+- Se incorpora una comprobación automática posterior al despliegue: la publicación solo se considera verificada si la URL pública entrega el indicador de versión esperado.
+
 ## Versión 1.19 · Continuidad y confianza offline
 **Objetivo:** hacer más confiable la experiencia instalada, especialmente cuando la conexión es débil o intermitente.
 
