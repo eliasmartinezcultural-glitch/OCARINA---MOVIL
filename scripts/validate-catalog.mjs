@@ -8,7 +8,7 @@ vm.runInNewContext(read('projects.js'), context);
 const data = context.window;
 const version = '1.19';
 
-assert.equal(data.OCARINA_VERSION, version, 'La versión central debe ser 1.18.');
+assert.equal(data.OCARINA_VERSION, version, 'La versión central debe ser 1.19.');
 for (const key of ['OCARINA_LINKS', 'OCARINA_WORKS', 'OCARINA_UNIVERSES', 'OCARINA_SERVICES']) {
   assert.ok(Array.isArray(data[key]) && data[key].length > 0, key + ' debe contener elementos.');
 }
