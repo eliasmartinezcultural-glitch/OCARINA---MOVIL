@@ -18,7 +18,7 @@ const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read(
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html');
-assert.ok(html.includes('data-build="4.26"')&&html.includes('id="topVersion"')&&html.includes('V 4.26'));
+assert.ok(html.includes('data-build="4.27"')&&html.includes('id="topVersion"')&&html.includes('V 4.27'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -33,7 +33,7 @@ assert.ok(html.includes('Proyectos y espacios digitales')&&html.includes('Produc
 assert.ok(html.includes('assets/ocarina-orbit.svg')&&read('assets/ocarina-orbit.svg').includes('<svg'),'Falta ilustración vectorial original.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
 assert.ok(html.includes('assets/rosa-benita-bustos.jpg')&&read('assets/rosa-benita-bustos.jpg').length>1000,'Falta retrato de Rosa.');
-assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),booklet,web].join('\n')));
+assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('\n')));
 
 assert.ok(!/partido político|policía|policial/i.test(webjs));
 for(const id of ['puentes','regalos','historia','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
@@ -44,7 +44,7 @@ assert.ok(!html.includes('regalo-historia.html')&&!app.includes('printBooklet'))
 assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includes('CEHEPyC')&&webjs.includes('Diario Río Negro')&&webjs.includes('Turismo Neuquén'));
 
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
-assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&toolsModule.includes("$('#printBooklet')"));
+assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes("printBooklet")"));
 assert.ok(sw.includes('ocarina-movil-v427')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
 assert.equal(manifest.version,'4.27');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
@@ -54,4 +54,5 @@ assert.ok(core.includes('const modules=')&&core.includes('register(name,api={})'
 for(const [name,source] of [['navigation',navigation],['radio',radioModule],['tools',toolsModule]])assert.ok(source.includes("core.modules.register('"+name+"'"),'Módulo no conectado al motor: '+name);
 assert.ok(sw.includes('./modules/navigation.js')&&sw.includes('./modules/radio.js')&&sw.includes('./modules/tools.js'),'Los módulos deben estar disponibles en el shell offline.');
 assert.ok(!app.includes('const audio=$')&&!app.includes("const nav=[...document.querySelectorAll('.nav-item')")&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
-console.log('Ocarina Móvil 4.26 validado: motor modular, navegación, radio, herramientas, catálogo y experiencia pública.');
+assert.ok(!html.includes("agenda-contactos-chanar")&&!html.includes("Agenda de contactos"),"No deben quedar enlaces a la agenda retirada.");
+console.log("Ocarina Móvil 4.27 validado: documentos originales, créditos, límite de cinco y experiencia pública.");
