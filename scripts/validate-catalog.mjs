@@ -3,11 +3,11 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'4.26');
+assert.equal(data.OCARINA_VERSION,'4.27');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
-assert.equal(data.OCARINA_GIFTS.length,1,'Solo se publican obras completas y verificadas.');
+assert.equal(data.OCARINA_GIFTS.length,5,'La biblioteca debe tener cinco documentos como máximo y los cinco seleccionados en esta edición.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
-assert.equal(data.OCARINA_GIFTS[0].id,'historia','La biblioteca debe conservar solo la obra completa.');assert.equal(data.OCARINA_GIFTS[0].pending,undefined);assert.ok(data.OCARINA_GIFTS[0].links.some(x=>x.url==='regalo-historia.html'||x.url==='./regalo-historia.html'));
+assert.deepEqual(Array.from(data.OCARINA_GIFTS,x=>x.id),['carta-organica','paisaje-agrario','impacto-parque','bases-parque','cartografia-historica']);for(const gift of data.OCARINA_GIFTS){assert.ok(gift.credit&&gift.description&&gift.status,'Cada documento debe acreditar autoría, valor y estado.');assert.ok(gift.links.length>0&&gift.links.every(link=>/^https:\/\//.test(link.url)),'Cada regalo debe enlazar su fuente original.');}
 for(const id of ['librito','wild','chanar-hub','sabias-que','codigo-cero','tv'])assert.ok(data.OCARINA_UNIVERSES.some(x=>x.id===id),'Falta puerta '+id);
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES']){const ids=data[key].map(x=>x.id);assert.equal(new Set(ids).size,ids.length,'IDs duplicados: '+key);}
 for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\//.test(item.url),'URL incorrecta: '+item.id);
@@ -16,10 +16,10 @@ for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
-const booklet=read('regalo-historia.html'),web=read('webgrafia.html'),webjs=read('webgrafia.js');
+const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html');
 assert.ok(html.includes('data-build="4.26"')&&html.includes('id="topVersion"')&&html.includes('V 4.26'));
-assert.ok(html.includes('Una obra digital propia, terminada y disponible para leer')&&html.includes('BIBLIOTECA DIGITAL'));
+assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
 assert.ok(html.includes('Rosa Benita')&&html.includes('Creado por')&&html.includes('Elías Martínez'));
@@ -40,13 +40,13 @@ for(const id of ['puentes','regalos','historia','trabajo','dedicatoria','contact
 for(const id of ['locateMe','locationResult','historyAnswerToggle','historyAnswer','showRadio','radioDock','radioReopen','workGrid','universeGrid','giftGrid'])assert.ok(html.includes('id="'+id+'"'));
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'IDs HTML duplicados.');
 assert.equal([...html.matchAll(/<section\b/g)].length,6,'Se esperan seis secciones principales.');
-assert.ok(booklet.includes('tierra, agua y memoria')&&booklet.includes('Pulsos')&&booklet.includes('printBooklet'));
+assert.ok(!html.includes('regalo-historia.html')&&!app.includes('printBooklet'));
 assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includes('CEHEPyC')&&webjs.includes('Diario Río Negro')&&webjs.includes('Turismo Neuquén'));
 
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&toolsModule.includes("$('#printBooklet')"));
-assert.ok(sw.includes('ocarina-movil-v426')&&sw.includes('./core.js')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
-assert.equal(manifest.version,'4.26');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
+assert.ok(sw.includes('ocarina-movil-v427')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
+assert.equal(manifest.version,'4.27');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 
 assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"'),'Los módulos deben cargarse después del núcleo y antes de la aplicación.');
