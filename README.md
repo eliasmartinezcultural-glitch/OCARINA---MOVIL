@@ -64,3 +64,8 @@ La radio en vivo, YouTube, mapas externos y documentos alojados fuera de este si
 
 ## Comprobación
 Antes de dar por publicada una versión, deben pasar las validaciones del repositorio, terminar la publicación de GitHub Pages y verificarse la compilación desplegada en la URL pública. La prueba automática no sustituye una prueba real de instalación y uso en teléfonos.
+
+
+## Ley Mundial de Diseño y Evolución
+
+La identidad y los criterios obligatorios de interfaz están definidos en [DESIGN-LAW.md](./DESIGN-LAW.md). Ninguna mejora debe contradecir esa ley ni degradar capacidades aprobadas. Antes de publicar, ejecutar las validaciones y revisar la experiencia en móvil, tablet y escritorio.
