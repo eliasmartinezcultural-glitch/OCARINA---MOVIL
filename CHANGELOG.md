@@ -1,3 +1,11 @@
+## 4.32 · Radio de segundo plano y experiencia de escucha
+- Se refuerza Media Session: metadatos de Ocarina Radio y controles reproducir, pausar y detener desde superficies multimedia compatibles, incluida la pantalla bloqueada.
+- Se agrega temporizador voluntario de apagado y modo de escucha ampliado.
+- Se conserva el mismo flujo de audio al ocultar el reproductor; ocultar la interfaz no detiene la emisión.
+- Se incorpora una nueva capa visual para la radio: superficies cálidas, relieve, señales de emisión y composición de escucha.
+- Se amplía la Ley de Diseño con reglas de audio en segundo plano, honestidad de compatibilidad y controles del dispositivo.
+- Se sincronizan versión, caché offline y pruebas automáticas.
+
 ## 4.31 · Exploración inteligente y acabado editorial
 - Se incorpora un buscador local para encontrar proyectos y producciones por palabras clave, con filtros reversibles y estado accesible.
 - La portada suma un segundo acceso claro a los recursos gratuitos.

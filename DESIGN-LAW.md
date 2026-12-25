@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.1 · Actualizada para Ocarina Móvil 4.31**
+**Documento rector · Versión 1.2 · Actualizada para Ocarina Móvil 4.32**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -35,6 +35,9 @@ No inventar fechas, protagonistas, hechos, símbolos ni vínculos históricos. L
 - No esconder acciones esenciales en gestos ambiguos ni sumar pasos sin razón funcional.
 - Navegación consistente, cierre claro cuando corresponda y recuperación sencilla.
 - Radio flotante ocultable y recuperable; no interrumpir inesperadamente la reproducción.
+- Cuando el navegador lo permita, la radio debe integrarse con controles multimedia del sistema y pantalla bloqueada mediante Media Session; el estado debe reflejar la reproducción real.
+- La experiencia de escucha puede ofrecer temporizador de apagado y modo de escucha ampliado, siempre con controles visibles y reversibles.
+- Explicar con honestidad que la reproducción de fondo depende del navegador, sistema operativo, conexión y proveedor de streaming; no prometer continuidad tras forzar el cierre del navegador.
 - No exigir registro, instalación, descargas ni entrega de datos para acceder al contenido público.
 
 ## 5. Esquema técnico de pantalla
@@ -118,7 +121,16 @@ Las pruebas automáticas son necesarias, pero no reemplazan la comprobación vis
 - Los controles deben funcionar con teclado, tacto y tecnologías de asistencia; limpiar la búsqueda restaura todos los contenidos.
 - El diseño del buscador mantiene la paleta Terruño + Tecnología y no se convierte en un panel administrativo.
 
-## 12. Protocolo de evolución
+## 12. Radio, segundo plano y controles del dispositivo
+- Usar un único elemento de audio persistente mientras la página permanezca abierta; ocultar el reproductor no debe detener la transmisión.
+- No iniciar audio automáticamente. La reproducción comienza únicamente por una acción explícita de la persona.
+- Implementar Media Session para título, artista, carátula y acciones reproducir/pausar/detener cuando la plataforma lo admita.
+- No simular búsqueda, avance ni duración de pista en una transmisión de radio en vivo.
+- El temporizador de apagado es voluntario, visible y cancelable; no se guarda entre sesiones.
+- El modo de escucha ampliado debe respetar áreas seguras, controles táctiles, teclado, zoom y movimiento reducido.
+- No capturar audio ni mantener la pantalla encendida sin una necesidad clara.
+
+## 13. Protocolo de evolución
 Antes de cada cambio identificar problema, personas afectadas, sección, beneficio, riesgo, archivos y pruebas. Inspeccionar la versión vigente, modificar la menor cantidad de piezas posible, validar y registrar el resultado. Si una mejora no puede justificarse en utilidad, identidad, accesibilidad o sostenibilidad, no se incorpora.
 
 **Principio final:** Ocarina puede volverse más potente por dentro, pero para las personas debe seguir siendo cada vez más clara, cálida, accesible y fácil de usar.

@@ -10,7 +10,7 @@
   "orientation": "any",
   "background_color": "#24180f",
   "theme_color": "#24180f",
-  "version": "4.31",
+  "version": "4.32",
   "shortcuts": [
     {
       "name": "Proyectos Ocarina",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Escuchar Ocarina Radio",
-      "url": "./#puentes"
+      "url": "./#radio"
     },
     {
       "name": "Documentos del Chañar",
