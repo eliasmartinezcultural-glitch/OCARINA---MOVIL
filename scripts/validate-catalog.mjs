@@ -44,7 +44,7 @@ assert.ok(!html.includes('regalo-historia.html')&&!app.includes('printBooklet'))
 assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includes('CEHEPyC')&&webjs.includes('Diario Río Negro')&&webjs.includes('Turismo Neuquén'));
 
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
-assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes("printBooklet")"));
+assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes('printBooklet'));
 assert.ok(sw.includes('ocarina-movil-v427')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
 assert.equal(manifest.version,'4.27');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
