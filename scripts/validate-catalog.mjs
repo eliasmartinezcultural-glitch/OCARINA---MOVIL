@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'4.30');
+assert.equal(data.OCARINA_VERSION,'4.31');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,5,'La biblioteca debe tener cinco documentos como máximo y los cinco seleccionados en esta edición.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
@@ -15,10 +15,10 @@ const expectedProjects={librito:'LIBRITO',wild:'OCARINA-WILD','chanar-hub':'chan
 for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA_UNIVERSES.find(x=>x.id===id);assert.equal(item.url,'https://eliasmartinezcultural-glitch.github.io/'+path+'/','Destino público inesperado: '+id);}
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),identity=read('identity-rural-tech.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
-const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
+const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js'),discovery=read('modules/discovery.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html');
-assert.ok(html.includes('data-build="4.30"')&&html.includes('id="topVersion"')&&html.includes('V 4.30'));
+assert.ok(html.includes('data-build="4.31"')&&html.includes('id="topVersion"')&&html.includes('V 4.31'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -48,24 +48,26 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes('printBooklet'));
 assert.ok(sw.includes('ocarina-movil-v430')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
-assert.equal(manifest.version,'4.30');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
+assert.equal(manifest.version,'4.31');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 
-assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"'),'Los módulos deben cargarse después del núcleo y antes de la aplicación.');
+assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"')&&html.indexOf('src="app.js"')<html.indexOf('src="modules/discovery.js"'),'El módulo de descubrimiento debe cargarse después de la aplicación.');
 assert.ok(core.includes('const modules=')&&core.includes('register(name,api={})'),'El núcleo debe exponer un registro real de módulos.');
-for(const [name,source] of [['navigation',navigation],['radio',radioModule],['tools',toolsModule]])assert.ok(source.includes("core.modules.register('"+name+"'"),'Módulo no conectado al motor: '+name);
-assert.ok(sw.includes('./modules/navigation.js')&&sw.includes('./modules/radio.js')&&sw.includes('./modules/tools.js'),'Los módulos deben estar disponibles en el shell offline.');
+for(const [name,source] of [['navigation',navigation],['radio',radioModule],['tools',toolsModule],['discovery',discovery]])assert.ok(source.includes("core.modules.register('"+name+"'"),'Módulo no conectado al motor: '+name);
+assert.ok(sw.includes('./modules/navigation.js')&&sw.includes('./modules/radio.js')&&sw.includes('./modules/tools.js')&&sw.includes('./modules/discovery.js'),'Los módulos deben estar disponibles en el shell offline.');
+assert.ok(html.includes('id="discoverySearch"')&&html.includes('data-discovery-filter="projects"')&&html.includes('id="discoveryEmpty"'),'Falta el explorador público de contenidos.');
+assert.ok(discovery.includes("core.modules.register('discovery'")&&discovery.includes('aria-pressed')&&discovery.includes('normalize('),'El buscador debe ser accesible, tolerar acentos y estar conectado al núcleo.');
 assert.ok(!app.includes('const audio=$')&&!app.includes("const nav=[...document.querySelectorAll('.nav-item')")&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
 assert.ok(!html.includes("agenda-contactos-chanar")&&!html.includes("Agenda de contactos"),"No deben quedar enlaces a la agenda retirada.");
-console.log("Ocarina Móvil 4.30 validado: documentos originales, créditos, límite de cinco y experiencia pública.");
+console.log("Ocarina Móvil 4.31 validado: documentos originales, créditos, límite de cinco y experiencia pública.");
 
 const designLaw=read('DESIGN-LAW.md');
 assert.ok(designLaw.includes('Ley Mundial de Diseño y Evolución')&&designLaw.includes('Ley de no retroceso'),'Falta la ley mundial de diseño.');
 assert.ok(designLaw.includes('320 px')&&designLaw.includes('zoom del 200 %')&&designLaw.includes('WCAG AA'),'La ley debe establecer criterios verificables de pantalla y accesibilidad.');
 assert.ok(identity.includes('--soil-deep')&&identity.includes('@media(min-width:1100px)')&&identity.includes('prefers-contrast:more')&&identity.includes('prefers-reduced-motion:reduce'),'Falta el sistema visual reforzado o sus adaptaciones accesibles.');
-assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.30'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
+assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.31'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
 
 const detailing=read('identity-detailing.css');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
 assert.ok(detailing.includes('repeating-radial-gradient')&&detailing.includes('prefers-reduced-motion:reduce')&&detailing.includes('prefers-contrast:more'),'La capa de detalle debe incluir texturas y respetar accesibilidad.');
-assert.ok(html.includes('data-build="4.30"')&&html.includes('V 4.30'),'La versión 4.30 debe ser visible y coherente.');
+assert.ok(html.includes('data-build="4.31"')&&html.includes('V 4.31'),'La versión 4.31 debe ser visible y coherente.');

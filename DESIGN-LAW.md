@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.0 · Vigente desde Ocarina Móvil 4.29**
+**Documento rector · Versión 1.1 · Actualizada para Ocarina Móvil 4.31**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -30,6 +30,8 @@ No inventar fechas, protagonistas, hechos, símbolos ni vínculos históricos. L
 - Inicio breve, orientador y con una acción principal clara.
 - Secciones reconocibles, títulos concretos y textos breves.
 - Cada tarjeta explica qué ofrece y qué ocurre al tocarla.
+- Cuando el volumen de contenidos crece, ofrecer búsqueda y filtros claros; nunca ocultar resultados sin comunicar el estado ni permitir recuperar la vista completa.
+- La búsqueda debe tolerar mayúsculas y acentos, funcionar con teclado y lector de pantalla, y conservar visibles los filtros activos.
 - No esconder acciones esenciales en gestos ambiguos ni sumar pasos sin razón funcional.
 - Navegación consistente, cierre claro cuando corresponda y recuperación sencilla.
 - Radio flotante ocultable y recuperable; no interrumpir inesperadamente la reproducción.
@@ -109,7 +111,14 @@ Toda versión debe mantener funciones aprobadas salvo decisión explícita y doc
 - [ ] Revisión humana en un teléfono real.
 Las pruebas automáticas son necesarias, pero no reemplazan la comprobación visual y funcional en dispositivos reales.
 
-## 11. Protocolo de evolución
+## 11. Descubrimiento y navegación de contenidos
+- La exploración debe ayudar a encontrar proyectos y producciones sin recorrer toda la página.
+- El buscador consulta únicamente el contenido visible y aprobado del catálogo; no envía consultas a servidores ni registra términos.
+- Los filtros son explícitos, reversibles y anuncian la cantidad/ausencia de resultados.
+- Los controles deben funcionar con teclado, tacto y tecnologías de asistencia; limpiar la búsqueda restaura todos los contenidos.
+- El diseño del buscador mantiene la paleta Terruño + Tecnología y no se convierte en un panel administrativo.
+
+## 12. Protocolo de evolución
 Antes de cada cambio identificar problema, personas afectadas, sección, beneficio, riesgo, archivos y pruebas. Inspeccionar la versión vigente, modificar la menor cantidad de piezas posible, validar y registrar el resultado. Si una mejora no puede justificarse en utilidad, identidad, accesibilidad o sostenibilidad, no se incorpora.
 
 **Principio final:** Ocarina puede volverse más potente por dentro, pero para las personas debe seguir siendo cada vez más clara, cálida, accesible y fácil de usar.
