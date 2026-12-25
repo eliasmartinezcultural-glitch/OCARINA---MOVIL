@@ -7,7 +7,8 @@ assert.equal(data.OCARINA_VERSION,'4.26');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,4,'Deben existir cuatro entradas en la biblioteca.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
-for(const id of ['agenda','historia','postal','chanar-colores'])assert.ok(data.OCARINA_GIFTS.some(x=>x.id===id),'Falta regalo '+id);\nconst pendingGift=data.OCARINA_GIFTS.find(x=>x.id==='chanar-colores');assert.equal(pendingGift.pending,true);assert.equal(pendingGift.links.length,0,'No se habilita una descarga hasta alojar el PDF original.');
+for(const id of ['agenda','historia','postal','chanar-colores'])assert.ok(data.OCARINA_GIFTS.some(x=>x.id===id),'Falta regalo '+id);
+const pendingGift=data.OCARINA_GIFTS.find(x=>x.id==='chanar-colores');assert.equal(pendingGift.pending,true);assert.equal(pendingGift.links.length,0,'No se habilita una descarga hasta alojar el PDF original.');
 for(const id of ['librito','wild','chanar-hub','sabias-que','codigo-cero','tv'])assert.ok(data.OCARINA_UNIVERSES.some(x=>x.id===id),'Falta puerta '+id);
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES']){const ids=data[key].map(x=>x.id);assert.equal(new Set(ids).size,ids.length,'IDs duplicados: '+key);}
 for(const item of data.OCARINA_UNIVERSES)assert.ok(item.url&&/^https:\/\//.test(item.url),'URL incorrecta: '+item.id);
