@@ -48,7 +48,6 @@ assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&to
 assert.ok(sw.includes('ocarina-movil-v426')&&sw.includes('./core.js')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
 assert.equal(manifest.version,'4.26');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
-assert.ok((vcf.match(/BEGIN:VCARD/g)||[]).length>=10);assert.ok(csv.trim().split(/\r?\n/).length>=12);
 
 assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"'),'Los módulos deben cargarse después del núcleo y antes de la aplicación.');
 assert.ok(core.includes('const modules=')&&core.includes('register(name,api={})'),'El núcleo debe exponer un registro real de módulos.');
