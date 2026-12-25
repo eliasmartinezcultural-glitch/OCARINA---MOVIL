@@ -34,7 +34,6 @@ body{overflow-x:hidden;min-height:100vh;min-height:100svh}
 button,a,input{touch-action:manipulation}
 button,.install-button,.share-button,.nav-item,.gift-link,.primary-action{min-height:44px}
 .gift-card{display:flex;flex-direction:column}.gift-card .gift-links{margin-top:auto;padding-top:12px}
-.gift-art{position:relative;z-index:1;display:block;width:100%;max-height:180px;object-fit:contain;object-position:left center;margin:4px 0 12px;border:1px solid rgba(140,207,255,.2);border-radius:12px;background:#091b2a}
 .gift-card.violet{background:linear-gradient(145deg,#39345f,#0f2236)}.gift-card.mint{background:linear-gradient(145deg,#14564e,#0d293d)}.gift-card.blue{background:linear-gradient(145deg,#174a68,#0d2237)}.universe-card.coral{background:linear-gradient(145deg,#5c3e57,#172b42);border-color:rgba(213,164,255,.28)}
 .dedication-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 10%,rgba(202,167,255,.15),transparent 38%),linear-gradient(145deg,#101e36,#091a2b)}
 .dedication-card{position:relative;max-width:900px;margin:auto;padding:clamp(22px,5vw,44px);border:1px solid rgba(194,171,238,.25);border-radius:22px;background:linear-gradient(145deg,rgba(38,43,74,.82),rgba(10,28,46,.95));box-shadow:0 20px 65px rgba(0,0,0,.25);overflow:hidden}
