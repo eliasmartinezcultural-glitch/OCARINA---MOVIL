@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const $=(selector,root=document)=>root.querySelector(selector);
+const core=window.OcarinaCore||{storage:{get:(key,fallback=null)=>{try{const value=localStorage.getItem(key);return value===null?fallback:value;}catch(error){return fallback;}},set:(key,value)=>{try{localStorage.setItem(key,String(value));return true;}catch(error){return false;}},remove:key=>{try{localStorage.removeItem(key);return true;}catch(error){return false;}}},network:{isOnline:()=>navigator.onLine!==false},lifecycle:{onVisibilityChange:()=>()=>{},onPageHide:()=>()=>{},onPageShow:()=>()=>{}}};
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const toast=$('#toast');let toastTimer;
 function notify(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
@@ -45,8 +46,8 @@ function startElapsed(){if(!startedAt)startedAt=Date.now();clearInterval(elapsed
 function stopElapsed(){if(startedAt){elapsedBefore+=(Date.now()-startedAt)/1000;startedAt=0;}clearInterval(elapsedTimer);elapsedTimer=null;paintElapsed();}
 function initAudio(){if(audioReady||!audio)return;audio.src=window.OCARINA_STREAM||'https://stream.zeno.fm/amfjjcz4tlgtv';audio.preload='none';audio.volume=Number(volume?.value??.8);audioReady=true;}
 function paintMute(){if(!mute||!audio)return;const muted=audio.muted||audio.volume===0;mute.textContent=muted?'◖̸':'◖';mute.setAttribute('aria-label',muted?'Activar sonido':'Silenciar radio');mute.setAttribute('aria-pressed',String(muted));}
-function saveRadioPreferences(){try{localStorage.setItem('ocarina-radio-volume',String(volume?.value??.8));localStorage.setItem('ocarina-radio-muted',String(Boolean(audio?.muted)));}catch(error){}}
-async function startAudio(){if(!audio)return;if(!navigator.onLine){radioStatus('error');return;}initAudio();radioStatus('connecting');try{await audio.play();}catch(error){stopElapsed();radioStatus('error');}}
+function saveRadioPreferences(){try{core.storage.set('ocarina-radio-volume',String(volume?.value??.8));core.storage.set('ocarina-radio-muted',String(Boolean(audio?.muted)));}catch(error){}}
+async function startAudio(){if(!audio)return;if(!core.network.isOnline()){radioStatus('error');return;}initAudio();radioStatus('connecting');try{await audio.play();}catch(error){stopElapsed();radioStatus('error');}}
 play?.addEventListener('click',()=>{if(audio?.paused)startAudio();else audio?.pause();});
 volume?.addEventListener('input',()=>{if(!audio)return;audio.volume=Number(volume.value);if(audio.volume>0)audio.muted=false;paintMute();saveRadioPreferences();});
 mute?.addEventListener('click',()=>{if(!audio)return;audio.muted=!audio.muted;paintMute();saveRadioPreferences();});
@@ -57,11 +58,12 @@ audio?.addEventListener('stalled',()=>radioStatus('connecting'));
 audio?.addEventListener('pause',()=>{stopElapsed();if(!audio.error)radioStatus('paused');});
 audio?.addEventListener('error',()=>{stopElapsed();radioStatus('error');});
 try{
- const savedVolume=Number(localStorage.getItem('ocarina-radio-volume'));
+ const savedVolumeRaw=core.storage.get('ocarina-radio-volume',null);
+ const savedVolume=savedVolumeRaw===null?NaN:Number(savedVolumeRaw);
  if(Number.isFinite(savedVolume)&&savedVolume>=0&&savedVolume<=1&&volume)volume.value=String(savedVolume);
  if(audio)audio.volume=Number(volume?.value??.8);
- if(audio)audio.muted=localStorage.getItem('ocarina-radio-muted')==='true';
- if(localStorage.getItem('ocarina-radio-hidden')==='1'){dock.hidden=true;reopen.hidden=false;}
+ if(audio)audio.muted=core.storage.get('ocarina-radio-muted','false')==='true';
+ if(core.storage.get('ocarina-radio-hidden','0')==='1'){dock.hidden=true;reopen.hidden=false;}
 }catch(error){}
 paintMute();
 if('mediaSession'in navigator){
@@ -72,8 +74,8 @@ if('mediaSession'in navigator){
   navigator.mediaSession.setActionHandler('stop',()=>audio?.pause());
  }catch(error){}
 }
-hide?.addEventListener('click',()=>{if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;try{localStorage.setItem('ocarina-radio-hidden','1');}catch(error){}});
-reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;try{localStorage.removeItem('ocarina-radio-hidden');}catch(error){}});
+hide?.addEventListener('click',()=>{if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;core.storage.set('ocarina-radio-hidden','1');});
+reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');});
 radioStatus('ready');paintElapsed();
 
 
@@ -104,6 +106,10 @@ historyToggle?.addEventListener('click',()=>{
  historyToggle.setAttribute('aria-expanded',String(opening));
  historyToggle.innerHTML=opening?'Ocultar respuesta <b>−</b>':'Ver respuesta <b>＋</b>';
 });
+core.lifecycle.onVisibilityChange(({hidden})=>{if(hidden&&!audio?.paused)stopElapsed();else if(!hidden&&!audio?.paused)startElapsed();});
+core.lifecycle.onPageHide(()=>{if(!audio?.paused)stopElapsed();});
+core.lifecycle.onPageShow(()=>{if(!audio?.paused)startElapsed();});
+
 $('#showRadio')?.addEventListener('click',()=>{
  if(dock)dock.hidden=false;
  if(reopen)reopen.hidden=true;

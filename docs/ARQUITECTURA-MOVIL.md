@@ -1,24 +1,32 @@
 # Arquitectura interna · Ocarina Móvil
 
-## Versión 1.21
+## Versión 3.15 · Núcleo compartido
 
-### Experiencia pública
-La interfaz se reduce a cinco destinos principales: inicio, herramientas, historia, Ocarina y contacto. La portada prioriza accesos directos y evita mostrar auditorías, registros de cambios o explicaciones del sistema.
+### Principios
+- La interfaz pública no expone diagnósticos, arquitectura, registros técnicos ni herramientas internas.
+- Los módulos se mantienen desacoplados y se comunican mediante servicios compartidos.
+- La ausencia de una API del navegador no debe impedir que el resto de la aplicación funcione.
+- Las preferencias son locales y no requieren cuentas ni transmisión a servidores de Ocarina.
 
-### Catálogo
-`projects.js` mantiene una única fuente de versión y los catálogos editoriales de producciones, mundos, servicios y enlaces verificados.
+### Núcleo (core.js)
+- **Almacenamiento:** lectura, escritura, borrado y JSON con protección ante restricciones del navegador y respaldo temporal en memoria.
+- **Eventos internos:** suscripciones cancelables y emisión aislada de errores de los listeners.
+- **Conectividad:** estado online/offline y suscripción centralizada.
+- **Ciclo de vida:** visibilidad, pagehide y pageshow para pausar o reanudar tareas no esenciales.
+- **Capacidades:** detección de funciones disponibles sin asumir que todos los dispositivos son iguales.
+- **Diagnóstico local:** registro circular limitado, sin telemetría ni envío de datos personales.
 
-### Aplicación
-`app.js` gestiona la instalación, compartir, estado de conectividad, navegación, radio, ubicación voluntaria, pregunta educativa y registro del Service Worker. Los módulos son opcionales si el contenedor visual correspondiente no existe.
+### Aplicación (app.js)
+Gestiona la presentación y las interacciones públicas: catálogo, compartir, instalación, navegación, radio, ubicación voluntaria, contenidos y registro del Service Worker. Consume servicios del núcleo y conserva un fallback para carga parcial.
 
-### Offline
-`sw.js` mantiene un shell esencial separado de recursos complementarios. La instalación descarga los recursos esenciales con `cache: reload`; los complementarios no bloquean la instalación. La activación limpia cachés anteriores y toma el control de clientes.
+### Catálogo (projects.js)
+Única fuente de versión y datos editoriales de producciones, proyectos, servicios, enlaces y regalos.
 
-### Privacidad
-No hay cuentas ni perfiles. La ubicación solo se solicita al tocar el control. Las coordenadas no se guardan ni se envían a Ocarina. Al abrir un mapa externo, la persona sale del dominio de Ocarina.
+### Offline (sw.js)
+Mantiene un shell esencial y recursos complementarios. La instalación de una nueva caché debe completarse antes de activar la nueva versión; la activación limpia únicamente cachés anteriores con el prefijo propio de Ocarina. Los servicios externos continúan dependiendo de internet.
 
-### Límites
-Radio en vivo, YouTube, mapas y documentos externos requieren internet. El uso offline se limita a los recursos que el Service Worker logra almacenar en el dispositivo.
+### Persistencia y privacidad
+No hay cuentas ni perfiles. La ubicación solo se solicita mediante una acción voluntaria; las coordenadas no se almacenan ni se envían a Ocarina. Las preferencias del reproductor permanecen en el dispositivo.
 
-### Control de calidad
-Las pruebas comprueban versión, catálogo, IDs, enlaces, recursos esenciales, manifiesto, caché, componentes públicos y ausencia de información técnica de versiones en la interfaz.
+### Calidad y publicación
+Las validaciones automáticas comprueban sintaxis, catálogo, versión, manifiesto, estructura pública, núcleo, caché y recursos esenciales. La verificación de Pages comprueba que la compilación publicada coincida con el identificador del repositorio. Una prueba real en teléfonos sigue siendo necesaria para confirmar instalación, audio y comportamiento offline.

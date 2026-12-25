@@ -1,3 +1,11 @@
+## Versión 3.15
+- Se incorpora un núcleo compartido para almacenamiento tolerante a fallos, eventos internos, conectividad, ciclo de vida y diagnóstico local.
+- Se separa la infraestructura transversal del motor de interfaz para facilitar futuras ampliaciones sin concentrar responsabilidades en app.js.
+- Las preferencias de radio utilizan el servicio central de almacenamiento y conservan compatibilidad con claves existentes.
+- Se corrige la lectura inicial del volumen: una preferencia inexistente ya no se interpreta como volumen cero.
+- Se agregan pausas y reanudaciones coherentes del contador de escucha al ocultar o recuperar la página.
+- Se versionan de forma coordinada interfaz, catálogo, manifiesto y caché offline.
+
 ## Versión 3.14
 - Dedicatoria a Rosa Benita Bustos reescrita en una versión breve, íntima y de lectura cómoda en celular.
 - Identificación pública de versión 3.14 en el margen superior derecho, sincronizada con el catálogo y la aplicación.
