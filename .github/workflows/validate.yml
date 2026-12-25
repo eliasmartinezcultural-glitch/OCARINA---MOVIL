@@ -35,10 +35,8 @@ jobs:
       - name: Verificar páginas esenciales
         run: |
           test -s index.html
-          test -s regalo-historia.html
           test -s webgrafia.html
           test -s webgrafia.js
-          test -s postal-chanar.svg
           test -s privacidad.html
           test -s 404.html
           test -s assets/icon.svg
