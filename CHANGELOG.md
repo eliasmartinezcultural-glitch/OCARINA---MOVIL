@@ -1,3 +1,10 @@
+## Versión 4.26
+- Se sincroniza la identificación pública de versión 4.26 en portada, catálogo, núcleo, manifiesto y caché offline.
+- Se renueva la biblioteca con una presentación futurista y adaptable, manteniendo las acciones simples y accesibles.
+- Se incorpora al catálogo editorial el cuaderno educativo Chañar en Colores (20 páginas), con su estado de publicación claramente identificado.
+- No se habilita un enlace de descarga hasta que el PDF original esté alojado y comprobado dentro del sitio; se evita publicar una descarga rota.
+- Se amplían las validaciones automáticas para verificar la versión y bloquear descargas de materiales aún no publicados.
+
 ## Versión 4.11
 - Nueva capa de diseño editorial: mejor jerarquía visual, espacios, contraste, profundidad y lectura adaptable.
 - Se refinan portada, tarjetas, secciones, navegación y reproductor sin sumar complejidad a la experiencia pública.
