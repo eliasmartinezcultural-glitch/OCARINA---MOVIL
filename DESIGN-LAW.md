@@ -1,0 +1,115 @@
+# Ley Mundial de Diseño y Evolución — Ocarina Móvil
+
+**Documento rector · Versión 1.0 · Vigente desde Ocarina Móvil 4.29**
+
+Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
+
+## 1. Propósito irrenunciable
+Ocarina Móvil es un puente público entre las personas, la cultura y San Patricio del Chañar. Su lenguaje nace del encuentro entre **terruño y tecnología**. No debe parecer una plantilla tecnológica genérica ni una página rural decorada con efectos digitales. La tecnología debe sentirse como una herramienta que emerge del territorio: útil, clara, humana y contemporánea.
+
+## 2. ADN visual obligatorio
+- **Tierra profunda:** estructura, estabilidad y paisaje patagónico.
+- **Arcilla, cobre y madera:** chacras, trabajo, memoria, materia y calidez.
+- **Arena y tonos claros:** descanso visual, lectura y cercanía.
+- **Azul profundo:** conocimiento, confianza y dimensión digital.
+- **Azul eléctrico:** acciones, enlaces, señales e interacción; nunca ruido permanente.
+- El azul no debe borrar al marrón; el marrón no debe apagar la legibilidad.
+- Reutilizar tokens cromáticos compartidos; no inventar paletas paralelas por componente.
+- Texturas discretas inspiradas en tierra, surcos, madera, agua y cartografía.
+- Líneas digitales finas como canales, recorridos o conexiones; evitar rejillas dominantes, órbitas decorativas y neón excesivo.
+- Ilustraciones originales con función narrativa: chacras, canales de riego, mesetas, caminos, agua y arquitectura local.
+- La memoria de la colonia japonesa puede expresarse con geometría, ritmo y referencias documentadas; evitar ornamentos estereotipados.
+- No presentar imágenes de archivo como fotografías propias ni como evidencia local.
+
+## 3. Relato territorial y responsabilidad histórica
+La identidad reconoce el paisaje del valle y la meseta; chacras, agua y trabajo agrícola; familias pioneras y distintos orígenes que formaron el pueblo; historia y aporte de la colonia japonesa; vida cotidiana, oficios y memoria oral. Ningún origen debe borrar a los demás.
+No inventar fechas, protagonistas, hechos, símbolos ni vínculos históricos. Lo no verificado se presenta como pregunta, hipótesis o memoria atribuida, nunca como hecho confirmado.
+
+## 4. Arquitectura de experiencia
+- Primero la persona y su necesidad; después la tecnología.
+- Inicio breve, orientador y con una acción principal clara.
+- Secciones reconocibles, títulos concretos y textos breves.
+- Cada tarjeta explica qué ofrece y qué ocurre al tocarla.
+- No esconder acciones esenciales en gestos ambiguos ni sumar pasos sin razón funcional.
+- Navegación consistente, cierre claro cuando corresponda y recuperación sencilla.
+- Radio flotante ocultable y recuperable; no interrumpir inesperadamente la reproducción.
+- No exigir registro, instalación, descargas ni entrega de datos para acceder al contenido público.
+
+## 5. Esquema técnico de pantalla
+
+### Móvil — prioridad absoluta
+- Diseñar y probar desde **320 px**; anchos objetivo habituales: 360–430 px.
+- Una columna como base. Dos columnas solo para tarjetas cortas y equivalentes, sin comprimir texto.
+- Márgenes laterales de 16–22 px y separaciones constantes.
+- Texto de lectura general: objetivo 15–17 px; texto auxiliar no inferior a 12 px salvo metadatos breves.
+- Títulos fluidos, líneas cortas y sin cortes incómodos.
+- Objetivos táctiles de al menos **44 × 44 px** y controles importantes separados.
+- Respetar safe-area-inset; navegación inferior, reproductor y teclado nunca deben tapar contenido.
+- No depender del hover: foco, estado activo y respuesta táctil siempre visibles.
+- Reservar dimensiones de imágenes para evitar saltos de diseño.
+
+### Tablet
+- Grillas de 2–3 columnas según el contenido.
+- Conservar jerarquía, tamaño de lectura y aire; no estirar tarjetas vacías.
+- Contenido centrado y con ancho máximo razonable.
+
+### Escritorio
+- Adaptación secundaria, no móvil agrandado.
+- Contenido centrado y ancho de lectura controlado.
+- Hero equilibrado entre texto e imagen; grillas amplias sin convertir cada bloque en tarjeta.
+- El espacio adicional no se rellena con decoración.
+
+### Orientación y zoom
+- Funcionar en vertical y horizontal.
+- No bloquear zoom del navegador.
+- No fijar alturas que corten texto al aumentar la fuente.
+- Soportar **zoom del 200 %** sin pérdida de funciones ni desplazamiento horizontal injustificado.
+
+## 6. Tipografía, contraste y accesibilidad
+- Tipografías legibles y consistentes; preferir fuentes del sistema.
+- Contraste mínimo **WCAG AA**: 4.5:1 para texto normal y 3:1 para texto grande y componentes esenciales.
+- No comunicar estados únicamente mediante color.
+- Todo control con nombre accesible, estado y foco visible.
+- Imágenes informativas con texto alternativo; decorativas con alternativa vacía.
+- Jerarquía semántica correcta de encabezados, regiones y controles nativos.
+- Soportar prefers-reduced-motion y prefers-contrast: more.
+- Animaciones breves y funcionales, nunca necesarias para comprender.
+- Evitar texto incrustado en imágenes cuando pueda ser HTML seleccionable.
+
+## 7. Movimiento, interacción y rendimiento
+- Transiciones discretas; nada de parpadeos o movimiento ornamental invasivo.
+- Respetar reducción de movimiento.
+- Evitar efectos pesados, dependencias externas innecesarias y cargas bloqueantes.
+- Lazy-load fuera de pantalla; reservar dimensiones para evitar CLS.
+- No reproducir audio automáticamente.
+- Uso básico disponible con conexión lenta; offline coherente con el Service Worker.
+- No sumar rastreadores, formularios ni almacenamiento personal sin necesidad y explicación pública.
+
+## 8. Contenido y confianza
+- No publicar botones inactivos, enlaces rotos ni promesas de contenido inexistente.
+- No presentar fuente externa como material propio.
+- Documentos con autoría, institución, fecha, procedencia y condiciones de uso claras.
+- Diferenciar contenido editorial, información de servicio y producción audiovisual.
+- Evitar partidismo, policiales y accidentes como identidad editorial.
+- Contacto y llamados comerciales claros, respetuosos y no invasivos.
+
+## 9. Ley de no retroceso
+Toda versión debe mantener funciones aprobadas salvo decisión explícita y documentada; identidad Terruño + Tecnología y relato territorial; prioridad móvil y adaptación de escritorio; contraste, legibilidad, accesibilidad, rendimiento y facilidad de uso; créditos, privacidad, fuentes y atribuciones. No reintroducir estética futurista genérica, neón dominante, exceso de tarjetas ni complejidad innecesaria. Sincronizar versión visible, motor, manifiesto, caché, changelog y pruebas.
+**Una mejora que agrega funciones pero empeora claridad, velocidad o accesibilidad no es una mejora.**
+
+## 10. Puerta de calidad antes de publicar
+- [ ] Validación automática sin errores.
+- [ ] Versión coherente en portada, motor, manifiesto, caché y documentación.
+- [ ] Prueba a 320, 360, 390, 430, 768, 1024 y 1440 px.
+- [ ] Prueba vertical/horizontal, zoom 200 % y teclado.
+- [ ] Navegación, botones, radio, enlaces y descargas comprobados.
+- [ ] Contraste, foco, texto alternativo y movimiento reducido revisados.
+- [ ] Sin desbordes horizontales, controles tapados ni textos cortados.
+- [ ] Verificación de publicación pública completada.
+- [ ] Revisión humana en un teléfono real.
+Las pruebas automáticas son necesarias, pero no reemplazan la comprobación visual y funcional en dispositivos reales.
+
+## 11. Protocolo de evolución
+Antes de cada cambio identificar problema, personas afectadas, sección, beneficio, riesgo, archivos y pruebas. Inspeccionar la versión vigente, modificar la menor cantidad de piezas posible, validar y registrar el resultado. Si una mejora no puede justificarse en utilidad, identidad, accesibilidad o sostenibilidad, no se incorpora.
+
+**Principio final:** Ocarina puede volverse más potente por dentro, pero para las personas debe seguir siendo cada vez más clara, cálida, accesible y fácil de usar.
