@@ -1,0 +1,155 @@
+/* OCARINA MÓVIL 4.33 · Sistema de acabado profesional
+   Una experiencia editorial cálida, territorial y precisa. Más oficio visual; menos ruido. */
+:root{
+ --pro-ink:#160f0a;--pro-paper:#f3e5d3;--pro-muted:#d5c0a8;
+ --pro-clay:#bd8257;--pro-copper:#d3a477;--pro-blue:#8fc7ff;
+ --pro-blue-deep:#164c82;--pro-line:rgba(222,184,145,.22);
+ --pro-radius:22px;--pro-shadow:0 20px 48px rgba(8,5,3,.24);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+ background:
+  radial-gradient(ellipse at 4% 18%,rgba(180,121,75,.075),transparent 28%),
+  radial-gradient(ellipse at 96% 52%,rgba(42,117,188,.075),transparent 32%),
+  linear-gradient(180deg,#24180f 0%,#2b1d13 46%,#1d1712 100%);
+}
+::selection{background:rgba(67,145,220,.42);color:#fff}
+.topbar{
+ min-height:68px;height:auto;padding:9px clamp(16px,4vw,42px);
+ background:linear-gradient(90deg,rgba(43,29,19,.97),rgba(28,29,34,.96));
+ border-bottom:1px solid rgba(213,164,119,.25);
+ box-shadow:0 10px 28px rgba(9,6,3,.18);
+}
+.brand{gap:12px}
+.brand-symbol{font-size:39px}
+.brand-name{letter-spacing:.22em}
+.top-actions{gap:9px}
+.version-chip{font-variant-numeric:tabular-nums;letter-spacing:.13em}
+.install-button,.share-button{
+ min-height:42px;height:42px;border-radius:12px;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.install-button:hover,.share-button:hover{background:rgba(37,113,190,.25);border-color:rgba(143,199,255,.65);transform:translateY(-1px)}
+.hero{
+ min-height:clamp(590px,76svh,790px);
+ padding:clamp(76px,10vw,126px) clamp(22px,7vw,100px) 92px;
+ background:
+  radial-gradient(ellipse at 79% 42%,rgba(40,126,206,.2),transparent 34%),
+  radial-gradient(ellipse at 9% 92%,rgba(184,124,76,.2),transparent 39%),
+  linear-gradient(116deg,#3a291b 0%,#261a12 50%,#17283d 100%);
+}
+.hero-grid{opacity:.11;background-size:54px 54px}
+.hero-copy{max-width:690px}
+.hero .eyebrow{font-size:10px;letter-spacing:.2em}
+.hero h1{font-size:clamp(48px,9vw,94px);line-height:.98;letter-spacing:-.065em;text-wrap:balance}
+.hero-description{max-width:470px;font-size:clamp(14px,1.3vw,16px);line-height:1.8;color:#ead7c0}
+.hero-art{width:min(48vw,610px);right:1.5%;opacity:.9}
+.hero-foot{font-size:9px;letter-spacing:.14em;color:#d0b392}
+.primary-action,.secondary-action{min-height:52px;padding-inline:21px;border-radius:13px;font-size:12px}
+.primary-action{box-shadow:0 12px 30px rgba(20,91,163,.22)}
+.primary-action:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary-action{background:rgba(17,25,35,.35);border-color:rgba(220,185,149,.42)}
+.section-pad{padding:clamp(54px,7vw,88px) clamp(18px,4.5vw,68px)}
+.section-heading{gap:13px;margin-bottom:30px}
+.section-heading h2,.history-card h2,.contact-section h2{font-size:clamp(35px,5vw,62px);line-height:1.02;letter-spacing:-.055em}
+.section-heading .eyebrow,.contact-section .eyebrow{font-size:10px;letter-spacing:.19em}
+.section-intro{max-width:470px;font-size:14px;line-height:1.75;color:#ddc8ae}
+.tools-section,.gift-section,.discover-section,.history-section,.dedication-section,.contact-section{position:relative}
+.tool-grid,.gift-grid,.universe-grid,.work-grid{gap:clamp(12px,1.6vw,18px)}
+.tool-card,.gift-card,.universe-card,.work-card{
+ border-radius:var(--pro-radius);
+ border-color:rgba(219,179,139,.32);
+ box-shadow:inset 0 1px rgba(255,241,224,.08),var(--pro-shadow);
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.tool-card:hover,.gift-card:hover,.universe-card:hover,.work-card:hover{
+ transform:translateY(-4px);border-color:rgba(143,199,255,.65);
+ box-shadow:inset 0 1px rgba(255,241,224,.12),0 26px 58px rgba(7,5,3,.34),0 0 0 1px rgba(80,151,219,.08);
+}
+.tool-card{min-height:205px;padding:20px 18px}
+.tool-icon,.universe-symbol,.gift-symbol{width:48px;height:48px;border-radius:15px}
+.tool-title,.gift-card h3,.universe-card h3,.work-copy h3{font-size:17px;line-height:1.25}
+.tool-copy,.gift-card p,.universe-card p,.work-copy p{font-size:13px;line-height:1.7}
+.tool-card>b,.tool-link,.gift-link,.history-link,.work-copy a{font-size:12px;font-weight:850}
+.gift-card{padding:clamp(18px,2.2vw,26px)}
+.gift-card-top{padding-bottom:13px;margin-bottom:15px}
+.gift-link{min-height:44px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+.history-card,.dedication-card{
+ border-radius:26px;border-color:rgba(217,177,136,.36);
+ box-shadow:0 26px 66px rgba(8,5,3,.3);
+}
+.history-card{padding:clamp(24px,4vw,48px)}
+.history-card p{font-size:15px;line-height:1.8}
+.history-question{border-radius:16px;padding:17px 20px}
+.history-question button{min-height:44px;padding:0 14px;border-radius:10px}
+.discovery-tools{border-radius:22px;padding:clamp(16px,2.5vw,24px)}
+.discovery-search{border-radius:14px;min-height:56px}
+.discovery-filters{gap:9px}
+.discovery-filter{min-height:44px;padding-inline:17px}
+.subheading{margin:34px 0 16px}
+.subheading h3{font-size:clamp(18px,2.4vw,23px);letter-spacing:-.025em}
+.universe-card,.work-card{border-radius:20px}
+.official-link,.reference-link{border-radius:15px;padding-inline:18px}
+.dedication-card{padding:clamp(24px,5vw,54px)}
+.dedication-heading{gap:18px}
+.dedication-portrait{width:clamp(78px,10vw,104px);height:clamp(78px,10vw,104px)}
+.dedication-message{font-size:15px;line-height:1.85;max-width:65ch}
+.dedication-message.dedication-lead{font-size:clamp(17px,2.1vw,21px);line-height:1.6}
+.contact-section>p:not(.eyebrow){font-size:15px;line-height:1.8;max-width:54ch}
+.contact-action{min-height:54px;border-radius:13px;padding-inline:20px}
+.social-row{gap:10px}
+.social-row a{min-height:42px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(143,199,255,.2);border-radius:11px;background:rgba(28,48,67,.24)}
+.radio-dock-pro{border-radius:20px}
+.radio-play-button{width:48px;height:48px}
+.radio-tool-button,.radio-hide,.radio-external{min-width:42px;min-height:42px}
+.bottom-nav{
+ border-top:1px solid rgba(217,177,136,.28);
+ background:rgba(34,25,19,.97);
+ box-shadow:0 -12px 36px rgba(7,5,3,.24);
+ backdrop-filter:blur(18px) saturate(130%);
+}
+.nav-item{min-height:58px;transition:color .18s,background .18s}
+.nav-item.active{color:#9acbff}
+.nav-item:focus-visible,.bottom-nav a:focus-visible{outline-offset:-4px}
+footer{padding:40px 22px calc(34px + var(--safe));border-top:1px solid rgba(217,177,136,.2)}
+.footer-brand{font-size:24px;letter-spacing:.12em}
+.footer-links a{min-height:40px;display:inline-flex;align-items:center}
+button:disabled,a[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+@media(min-width:900px){
+ .hero-copy{max-width:720px}
+ .hero-art{width:min(46vw,650px);right:3%}
+ .section-pad{padding-inline:max(5vw,calc((100vw - 1320px)/2))}
+ .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .hero{min-height:660px;padding-top:88px;padding-bottom:104px}
+ .hero-art{width:min(76vw,390px);right:-12%;top:53%;opacity:.43}
+ .hero-copy{max-width:590px}
+ .hero-foot{left:18px;right:18px;align-items:flex-end;font-size:8px;line-height:1.5}
+ .hero-foot span:first-child{max-width:52%}
+ .section-heading{margin-bottom:25px}
+ .tool-card{min-height:190px}
+ .social-row{display:flex;flex-wrap:wrap}
+ .social-row a{flex:1 1 auto;justify-content:center}
+}
+@media(max-width:380px){
+ .topbar{padding-inline:12px}.brand-name{font-size:10px}.version-chip{padding:6px 7px;font-size:8px}
+ .install-button{padding-inline:9px;font-size:9px}.top-actions{gap:5px}
+ .hero{min-height:630px;padding-inline:18px}
+ .hero h1{font-size:clamp(43px,12vw,52px)}
+ .hero-foot{font-size:7px}
+ .tool-grid{gap:8px}.tool-card{padding:14px 12px;min-height:180px}
+ .tool-title{font-size:15px}.tool-copy{font-size:12px}
+ .bottom-nav .nav-item small{font-size:9px}
+}
+@media(hover:none){.tool-card:hover,.gift-card:hover,.universe-card:hover,.work-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .primary-action:hover,.tool-card:hover,.gift-card:hover,.universe-card:hover,.work-card:hover{transform:none}
+}
+@media(prefers-contrast:more){
+ .tool-card,.gift-card,.universe-card,.work-card,.discovery-tools,.history-card,.dedication-card{border-color:rgba(255,255,255,.7)}
+ .section-intro,.tool-copy,.gift-card p,.universe-card p,.work-copy p,.dedication-message{color:#fff}
+ .social-row a{border-color:#fff}
+}

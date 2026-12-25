@@ -1,3 +1,12 @@
+## 4.33 · Edición integral de acabado profesional
+- Se incorpora una capa visual profesional independiente, con mayor precisión tipográfica, jerarquía, ritmo, superficies y estados de interacción.
+- Se refinan portada, secciones, tarjetas, biblioteca, memoria territorial, dedicatoria, contacto, navegación inferior y reproductor.
+- Se refuerza la composición responsive para móviles compactos, teléfonos grandes y escritorio.
+- Se mantiene Terruño + Tecnología: tierra, arcilla y papel como base; azul digital como señal funcional.
+- No se agregan paneles ni controles superfluos: las mejoras priorizan claridad, confianza, legibilidad y consistencia.
+- La Ley Mundial de Diseño sube a 1.3 y establece un estándar verificable de acabado profesional.
+- Se actualizan versión, caché offline y validaciones.
+
 ## 4.32 · Radio de segundo plano y experiencia de escucha
 - Se refuerza Media Session: metadatos de Ocarina Radio y controles reproducir, pausar y detener desde superficies multimedia compatibles, incluida la pantalla bloqueada.
 - Se agrega temporizador voluntario de apagado y modo de escucha ampliado.

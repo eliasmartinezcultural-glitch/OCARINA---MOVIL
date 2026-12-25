@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.2 · Actualizada para Ocarina Móvil 4.32**
+**Documento rector · Versión 1.3 · Actualizada para Ocarina Móvil 4.33**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -134,3 +134,18 @@ Las pruebas automáticas son necesarias, pero no reemplazan la comprobación vis
 Antes de cada cambio identificar problema, personas afectadas, sección, beneficio, riesgo, archivos y pruebas. Inspeccionar la versión vigente, modificar la menor cantidad de piezas posible, validar y registrar el resultado. Si una mejora no puede justificarse en utilidad, identidad, accesibilidad o sostenibilidad, no se incorpora.
 
 **Principio final:** Ocarina puede volverse más potente por dentro, pero para las personas debe seguir siendo cada vez más clara, cálida, accesible y fácil de usar.
+
+
+## 14. Estándar de acabado profesional — versión 1.3
+- La interfaz debe transmitir oficio, continuidad y confianza: jerarquía tipográfica deliberada, ritmo de espaciado constante, bordes, radios y sombras coherentes.
+- Cada sección debe tener una función editorial reconocible; no convertir todos los contenidos en tarjetas ni competir con la portada.
+- Los botones principales deben distinguirse de los secundarios por jerarquía, no por exceso de efectos. Estados hover, foco, activo y deshabilitado deben ser claros.
+- El acabado material combina papel, arcilla y tierra con señales azules puntuales. Las texturas nunca pueden reducir contraste ni legibilidad.
+- La portada debe explicar en pocos segundos qué es Ocarina, desde dónde nace y qué puede hacer la persona a continuación.
+- En móvil, las acciones deben quedar cómodas para el pulgar y la navegación inferior no puede tapar controles ni contenidos.
+- En escritorio, el espacio adicional debe mejorar composición y lectura, no inflar títulos ni estirar tarjetas.
+- Las mejoras visuales se implementan en capas independientes y se someten a prueba de no retroceso.
+- No se incorporan contadores ficticios, indicadores de actividad inventados, reseñas no verificadas, automatismos invasivos ni funciones de apariencia profesional sin utilidad concreta.
+- La página pública debe mantener un lenguaje cálido, humano y directo; toda complejidad técnica permanece fuera de la experiencia pública.
+
+**Criterio de aprobación:** si una persona encuentra antes lo que necesita, comprende mejor la propuesta y percibe más cuidado sin tener que aprender una interfaz nueva, la mejora cumple su propósito.
