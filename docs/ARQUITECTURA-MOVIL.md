@@ -1,6 +1,6 @@
 # Arquitectura interna · Ocarina Móvil
 
-## Versión 3.15 · Núcleo compartido
+## Versión 4.11 · Sistema visual y núcleo compartido
 
 ### Principios
 - La interfaz pública no expone diagnósticos, arquitectura, registros técnicos ni herramientas internas.

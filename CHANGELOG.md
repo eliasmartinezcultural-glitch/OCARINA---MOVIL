@@ -1,3 +1,9 @@
+## Versión 4.11
+- Nueva capa de diseño editorial: mejor jerarquía visual, espacios, contraste, profundidad y lectura adaptable.
+- Se refinan portada, tarjetas, secciones, navegación y reproductor sin sumar complejidad a la experiencia pública.
+- Se unifica la identificación 4.11 en interfaz, catálogo, núcleo, manifiesto, caché y validaciones.
+- Se conserva la arquitectura compartida, el catálogo, los recursos gratuitos, la privacidad y las funciones existentes.
+
 ## Versión 3.15
 - Se incorpora un núcleo compartido para almacenamiento tolerante a fallos, eventos internos, conectividad, ciclo de vida y diagnóstico local.
 - Se separa la infraestructura transversal del motor de interfaz para facilitar futuras ampliaciones sin concentrar responsabilidades en app.js.
