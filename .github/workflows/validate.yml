@@ -24,6 +24,7 @@ jobs:
       - name: Revisar sintaxis
         run: |
           node --check app.js
+          node --check modules/discovery.js
           node --check projects.js
           node --check sw.js
           node --check webgrafia.js
