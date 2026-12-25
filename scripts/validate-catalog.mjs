@@ -15,18 +15,19 @@ const expectedProjects={librito:'LIBRITO',wild:'OCARINA-WILD','chanar-hub':'chan
 for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA_UNIVERSES.find(x=>x.id===id);assert.equal(item.url,'https://eliasmartinezcultural-glitch.github.io/'+path+'/','Destino público inesperado: '+id);}
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
+const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
 const booklet=read('regalo-historia.html'),web=read('webgrafia.html'),webjs=read('webgrafia.js'),postal=read('postal-chanar.svg');
 const vcf=read('agenda-contactos-chanar.vcf'),csv=read('agenda-contactos-chanar.csv'),privacy=read('privacidad.html'),notFound=read('404.html');
 assert.ok(html.includes('data-build="4.12"')&&html.includes('id="topVersion"'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
-assert.ok(app.includes('core.storage.get')&&app.includes('core.storage.set')&&app.includes('core.lifecycle.onVisibilityChange'),'La aplicación no está integrada con el núcleo.');
+assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
 assert.ok(html.includes('Rosa Benita')&&html.includes('Creado por')&&html.includes('Elías Martínez'));
 assert.ok(html.includes('dedication-lead')&&html.includes('me enseñó a creer en mí')&&html.includes('tendiste un puente')&&html.includes('sin necesitar un solo libro')&&html.includes('dedication-signature'),'La dedicatoria debe mantener su texto cuidado y firma.');
 assert.ok(html.includes('wa.me/?text=')&&html.includes('Compartir por WhatsApp'),'Falta el enlace profesional para compartir por WhatsApp.');
 assert.ok(html.includes('Historias,<br><em>personas y territorio.</em>'),'La identidad principal no coincide.');
 assert.ok(!/Todo lo cercano|a mano\./i.test(html),'No debe permanecer el lema anterior.');
 assert.ok(html.includes('radioMute')&&html.includes('radioRetry')&&html.includes('radioElapsed')&&html.includes('radioVisualizer'),'Faltan controles del reproductor avanzado.');
-assert.ok(app.includes('navigator.mediaSession')&&app.includes('ocarina-radio-volume')&&app.includes('ocarina-radio-muted'),'Faltan integración multimedia o preferencias persistentes de radio.');
+assert.ok(radioModule.includes('navigator.mediaSession')&&radioModule.includes('ocarina-radio-volume')&&radioModule.includes('ocarina-radio-muted'),'Faltan integración multimedia o preferencias persistentes de radio.');
 assert.ok(html.includes('Proyectos y espacios digitales')&&html.includes('Producciones audiovisuales'),'La presentación del ecosistema debe separar proyectos y producciones.');
 assert.ok(html.includes('assets/ocarina-orbit.svg')&&read('assets/ocarina-orbit.svg').includes('<svg'),'Falta ilustración vectorial original.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
@@ -42,17 +43,15 @@ assert.ok(booklet.includes('tierra, agua y memoria')&&booklet.includes('Pulsos')
 assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includes('CEHEPyC')&&webjs.includes('Diario Río Negro')&&webjs.includes('Turismo Neuquén'));
 assert.ok(postal.includes('<svg')&&postal.includes('San Patricio')&&postal.includes('Ocarina'));
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
-assert.ok(app.includes("item.id==='postal'")&&app.includes('printBooklet')&&app.includes('link.hash?document.getElementById'));
+assert.ok(app.includes("item.id==='postal'")&&toolsModule.includes("$('#printBooklet')"));
 assert.ok(sw.includes('ocarina-movil-v412')&&sw.includes('./core.js')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./postal-chanar.svg'));
 assert.equal(manifest.version,'4.12');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 assert.ok((vcf.match(/BEGIN:VCARD/g)||[]).length>=10);assert.ok(csv.trim().split(/\r?\n/).length>=12);
 
-const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
 assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"'),'Los módulos deben cargarse después del núcleo y antes de la aplicación.');
 assert.ok(core.includes('const modules=')&&core.includes('register(name,api={})'),'El núcleo debe exponer un registro real de módulos.');
 for(const [name,source] of [['navigation',navigation],['radio',radioModule],['tools',toolsModule]])assert.ok(source.includes("core.modules.register('"+name+"'"),'Módulo no conectado al motor: '+name);
 assert.ok(sw.includes('./modules/navigation.js')&&sw.includes('./modules/radio.js')&&sw.includes('./modules/tools.js'),'Los módulos deben estar disponibles en el shell offline.');
-assert.ok(!app.includes('const audio= dedicatoria, tres regalos, seis proyectos, radio avanzada, enlaces, webgrafía y diseño adaptable.');
-)&&!app.includes('const nav=[...document.querySelectorAll')&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
-\nconsole.log('Ocarina Móvil 4.12 validado: dedicatoria, tres regalos, seis proyectos, radio avanzada, enlaces, webgrafía y diseño adaptable.');
+assert.ok(!app.includes('const audio=$')&&!app.includes("const nav=[...document.querySelectorAll('.nav-item')")&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
+console.log('Ocarina Móvil 4.12 validado: motor modular, navegación, radio, herramientas, catálogo y experiencia pública.');
