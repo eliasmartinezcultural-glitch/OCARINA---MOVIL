@@ -1,3 +1,11 @@
+## Versión 4.28
+- Se reemplaza la estética futurista genérica por una identidad visual Terruño + Tecnología.
+- Se incorporan gamas de tierra, arena, arcilla y marrones junto con azules eléctricos y profundos.
+- La ilustración principal representa chacras, canales de riego, mesetas y conexiones digitales del territorio.
+- La portada y la sección de memoria incorporan el relato de los pioneros, el encuentro de comunidades y la huella de la colonia japonesa.
+- La nueva capa visual se aplica también a Webgrafía, Privacidad y página 404.
+- Se actualizan versión, manifiesto, caché offline y validaciones.
+
 ## Versión 4.27
 - Se rehace la sección Regalos bajo el criterio de documentos originales completos: no se producen textos, cuadernos ni archivos para completar la colección.
 - Se incorporan cinco documentos identificados por autoría, institución responsable y fecha: Carta Orgánica Municipal; investigación de Finessi y Groch; Estudio de Impacto Ambiental del Parque Deportivo y Cultural; bases del concurso del Parque; y cartografía histórica municipal.
