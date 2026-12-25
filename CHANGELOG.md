@@ -1,3 +1,10 @@
+## Versión 4.30 — Texturas y terminaciones Terruño + Tecnología
+- Se incorpora una capa visual independiente de microtexturas minerales, curvas de nivel y estratos inspirados en el paisaje.
+- Se refinan portada, separadores, tarjetas, biblioteca, memoria territorial, dedicatoria, radio y navegación con relieves y detalles de baja intensidad.
+- Se refuerza el acabado material: arcilla y papel cálido conviven con señales azules precisas, sin neón dominante ni ruido visual.
+- Se mantienen las reglas de accesibilidad, foco visible, contraste, reducción de movimiento y prioridad móvil.
+- Se incorpora la nueva hoja de estilo al paquete offline y se sincronizan versión, motor, manifiesto, caché y validaciones.
+
 ## Versión 4.29 — Ley Mundial de Diseño y Terruño + Tecnología
 - Se establece la Ley Mundial de Diseño y Evolución como documento rector permanente.
 - Se refuerza el sistema visual: materialidad de tierra y arcilla, azul tecnológico con uso funcional, jerarquía editorial y espacios de lectura.
