@@ -43,7 +43,7 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 assert.ok(postal.includes('<svg')&&postal.includes('San Patricio')&&postal.includes('Ocarina'));
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(app.includes("item.id==='postal'")&&app.includes('printBooklet')&&app.includes('link.hash?document.getElementById'));
-assert.ok(sw.includes('ocarina-movil-v315')&&sw.includes('./core.js')&&&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./postal-chanar.svg'));
+assert.ok(sw.includes('ocarina-movil-v315')&&sw.includes('./core.js')&&sw.includes('./regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./postal-chanar.svg'));
 assert.equal(manifest.version,'3.15');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 assert.ok((vcf.match(/BEGIN:VCARD/g)||[]).length>=10);assert.ok(csv.trim().split(/\r?\n/).length>=12);
