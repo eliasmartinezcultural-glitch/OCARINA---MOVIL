@@ -9,7 +9,7 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'4.11');
+const appVersion=String(window.OCARINA_VERSION||'4.27');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
@@ -20,7 +20,7 @@ if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube
 const universeGrid=$('#universeGrid');
 if(universeGrid)universeGrid.innerHTML=universes.map(item=>{const external=/^https:\/\//i.test(item.url||'');return `<a class="universe-card ${esc(item.theme)}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(item.title)}"><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><span class="universe-symbol" aria-hidden="true">${esc(item.symbol||'✧')}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Explorar proyecto <i>↗</i></b></a>`;}).join('');
 const giftGrid=$('#giftGrid');
-if(giftGrid)giftGrid.innerHTML=gifts.map(item=>{const links=item.links.map(link=>'<a class="gift-link" href="'+esc(link.url)+'" '+(link.download?'download':'')+' '+(link.url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' ↗</a>').join(''),symbols={historia:'▥'};return '<article class="gift-card '+esc(item.theme)+(item.pending?' pending':'')+'"><span class="gift-label">'+esc(item.number)+' / '+esc(item.label)+'</span><div class="gift-symbol">'+(symbols[item.id]||'✳')+'</div>'+ '<h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><small class="gift-status">'+esc(item.status)+'</small><div class="gift-links">'+links+'</div>'+(item.pending?'<span class="gift-pending-note">PRÓXIMA INCORPORACIÓN</span>':'')+'</article>';}).join('');
+if(giftGrid)giftGrid.innerHTML=gifts.slice(0,5).map(item=>{const links=item.links.map(link=>'<a class="gift-link" href="'+esc(link.url)+'" '+(link.download?'download':'')+' '+(link.url.startsWith('https://')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' ↗</a>').join('');return '<article class="gift-card '+esc(item.theme)+'"><span class="gift-label">'+esc(item.number)+' / '+esc(item.label)+'</span><div class="gift-symbol" aria-hidden="true">▤</div><h3>'+esc(item.title)+'</h3><small class="gift-credit">'+esc(item.credit)+'</small><p>'+esc(item.description)+'</p><small class="gift-status">'+esc(item.status)+'</small><div class="gift-links">'+links+'</div></article>';}).join('');
 const servicesGrid=$('#servicesGrid');
 if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card"><span class="service-number">${esc(item.number)}</span><span class="service-icon">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
 
