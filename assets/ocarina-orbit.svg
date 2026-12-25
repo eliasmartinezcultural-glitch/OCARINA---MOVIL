@@ -1,47 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+<title id="title">Territorio conectado</title><desc id="desc">Chacras y canales de riego al pie de mesetas patagónicas, conectados mediante trazos azules de tecnología digital.</desc>
 <defs>
- <radialGradient id="a"><stop stop-color="#56D9E8" stop-opacity=".25"/><stop offset="1" stop-color="#56D9E8" stop-opacity="0"/></radialGradient>
- <linearGradient id="b" x1="110" y1="100" x2="530" y2="550"><stop stop-color="#65E6C2"/><stop offset=".52" stop-color="#56D9E8"/><stop offset="1" stop-color="#A6A0FF"/></linearGradient>
- <linearGradient id="c" x1="110" y1="430" x2="530" y2="180"><stop stop-color="#56D9E8" stop-opacity="0"/><stop offset=".5" stop-color="#56D9E8" stop-opacity=".8"/><stop offset="1" stop-color="#65E6C2" stop-opacity="0"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b7049" stop-opacity=".15"/><stop offset="1" stop-color="#0b4f9d" stop-opacity=".28"/></linearGradient>
+ <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b88758"/><stop offset="1" stop-color="#4b3020"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#176bd4"/><stop offset="1" stop-color="#62b5ff"/></linearGradient>
+ <pattern id="rows" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0V24" stroke="#e0b98d" stroke-opacity=".35" stroke-width="5"/></pattern>
+ <pattern id="asanoha" width="52" height="46" patternUnits="userSpaceOnUse"><path d="M26 0L52 23 26 46 0 23Z M26 0V46 M0 23H52 M13 11.5L39 34.5 M39 11.5L13 34.5" fill="none" stroke="#79bfff" stroke-opacity=".16" stroke-width="1"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="320" cy="320" r="300" fill="url(#a)"/>
-<g stroke="#8CCFFF" stroke-opacity=".15" stroke-width="1">
- <circle cx="320" cy="320" r="260"/><circle cx="320" cy="320" r="220"/><circle cx="320" cy="320" r="180"/><circle cx="320" cy="320" r="140"/>
- <path d="M20 320h600M320 20v600M108 108l424 424M532 108 108 532"/>
+<circle cx="490" cy="230" r="190" fill="url(#sky)" stroke="#55aaff" stroke-opacity=".22"/>
+<path d="M34 344L120 255 180 291 260 205 329 278 400 225 468 291 542 230 688 348V500H34Z" fill="#6d5038" opacity=".85"/>
+<path d="M34 375L124 302 195 332 275 270 340 324 418 276 496 333 570 285 688 378V540H34Z" fill="#9b7049" opacity=".65"/>
+<path d="M0 394Q140 350 255 389T500 380T720 396V620H0Z" fill="url(#earth)"/>
+<path d="M0 394Q140 350 255 389T500 380T720 396V620H0Z" fill="url(#rows)" opacity=".55"/>
+<path d="M20 465Q180 410 330 465T700 450" fill="none" stroke="#d8b48c" stroke-width="3" opacity=".7"/>
+<path d="M-10 510Q155 454 300 510T720 490" fill="none" stroke="#d8b48c" stroke-width="2" opacity=".5"/>
+<path d="M25 430Q160 390 300 435T700 420" fill="none" stroke="url(#water)" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M40 430Q170 390 300 435T690 420" fill="none" stroke="#c1e2ff" stroke-width="1.5" opacity=".9"/>
+<g fill="#2a1c13" stroke="#d0a477" stroke-width="2"><path d="M130 350l35-30 35 30v34h-70z"/><path d="M120 351l45-39 45 39" fill="none"/><path d="M215 370l27-24 28 24v27h-55z"/><path d="M208 370l34-31 35 31" fill="none"/></g>
+<g fill="#4b8c55" stroke="#b6d58e" stroke-width="2"><circle cx="95" cy="360" r="13"/><circle cx="105" cy="350" r="12"/><circle cx="115" cy="361" r="12"/><circle cx="590" cy="370" r="16"/><circle cx="605" cy="356" r="15"/><circle cx="619" cy="371" r="14"/></g>
+<g fill="none" stroke="#55aaff" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)">
+ <path d="M165 312L260 170 400 132 520 88 620 120"/><path d="M260 170L350 245 490 230 620 120"/><path d="M400 132L490 230 590 320"/>
+ <path d="M350 245L300 360 430 420 590 320"/>
 </g>
-<g stroke="url(#b)" stroke-width="2" stroke-linecap="round" opacity=".8">
- <path d="M82 390c76-132 134-191 220-191s144 59 256 191" opacity=".55"/>
- <path d="M70 430c96-150 155-220 250-220s160 70 250 220" opacity=".35"/>
- <path d="M100 470c88-120 145-174 220-174s138 54 220 174" opacity=".3"/>
-</g>
-<g stroke="url(#c)" stroke-width="2" stroke-linecap="round">
- <ellipse cx="320" cy="320" rx="238" ry="105" transform="rotate(-31 320 320)"/>
- <ellipse cx="320" cy="320" rx="238" ry="105" transform="rotate(31 320 320)" opacity=".55"/>
-</g>
-<circle cx="320" cy="320" r="91" fill="#0B263A" stroke="url(#b)" stroke-width="2"/>
-<circle cx="320" cy="320" r="76" stroke="#8CCFFF" stroke-opacity=".3" stroke-dasharray="3 8"/>
-<path d="M320 262c-28 0-51 23-51 51 0 36 51 82 51 82s51-46 51-82c0-28-23-51-51-51Z" stroke="#65E6C2" stroke-width="2" opacity=".85"/>
-<circle cx="320" cy="313" r="18" stroke="#56D9E8" stroke-width="2"/>
-<g fill="#E8FBFF" filter="url(#glow)">
- <circle cx="137" cy="220" r="4"/><circle cx="498" cy="174" r="3"/><circle cx="474" cy="450" r="4"/><circle cx="170" cy="487" r="2.5"/>
-</g>
-<g stroke="#65E6C2" stroke-width="2" stroke-linecap="round">
- <path d="M136 220l-18-11m18 11 7-20M498 174l17-13m-17 13-2-20M474 450l20 7m-20-7-5 19"/>
-</g>
-<g fill="#A8BBC8" font-family="system-ui,sans-serif" font-size="11" letter-spacing="3">
- <text x="320" y="82" text-anchor="middle">TERRITORIO / MEMORIA / IMAGEN</text>
- <text x="320" y="576" text-anchor="middle">OCARINA · PRODUCCIÓN INDEPENDIENTE</text>
-</g>
-<g stroke="#56D9E8" stroke-width="2" stroke-linecap="round" opacity=".8">
- <path d="M320 105v19m0 392v19M105 320h19m392 0h19"/>
-</g>
-<circle cx="320" cy="320" r="260" stroke="#56D9E8" stroke-opacity=".35" stroke-dasharray="1 13">
- <animateTransform attributeName="transform" type="rotate" from="0 320 320" to="360 320 320" dur="90s" repeatCount="indefinite"/>
-</circle>
-<g>
- <circle cx="320" cy="60" r="5" fill="#65E6C2" filter="url(#glow)">
-  <animate attributeName="opacity" values=".35;1;.35" dur="3.8s" repeatCount="indefinite"/>
- </circle>
-</g>
+<g fill="#d8ecff" stroke="#258cff" stroke-width="3" filter="url(#glow)"><circle cx="260" cy="170" r="7"/><circle cx="400" cy="132" r="7"/><circle cx="520" cy="88" r="7"/><circle cx="620" cy="120" r="7"/><circle cx="490" cy="230" r="7"/><circle cx="590" cy="320" r="7"/></g>
+<g transform="translate(460 310)" opacity=".72"><path d="M0 0L90 0 90 80 0 80Z" fill="url(#asanoha)"/></g>
+<g fill="#8dc7ff" font-family="system-ui,sans-serif" font-size="12" letter-spacing="3"><text x="455" y="55">TERRITORIO / RED</text><text x="32" y="580" fill="#e5c6a2">CHACRAS · AGUA · MEMORIA</text></g>
 </svg>
