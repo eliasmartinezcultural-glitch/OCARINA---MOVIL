@@ -1,3 +1,11 @@
+## Versión 4.29 — Ley Mundial de Diseño y Terruño + Tecnología
+- Se establece la Ley Mundial de Diseño y Evolución como documento rector permanente.
+- Se refuerza el sistema visual: materialidad de tierra y arcilla, azul tecnológico con uso funcional, jerarquía editorial y espacios de lectura.
+- Se amplía la adaptación mobile-first, tablet y escritorio con umbrales específicos, controles táctiles, áreas seguras y estados de interacción.
+- Se formalizan criterios de accesibilidad, contraste, movimiento reducido, zoom, rendimiento y responsabilidad histórica.
+- Se incorpora una puerta de no retroceso y un protocolo obligatorio de verificación antes de publicar.
+- Se sincronizan versión visible, motor, manifiesto, caché y pruebas automáticas.
+
 ## Versión 4.28
 - Se reemplaza la estética futurista genérica por una identidad visual Terruño + Tecnología.
 - Se incorporan gamas de tierra, arena, arcilla y marrones junto con azules eléctricos y profundos.
