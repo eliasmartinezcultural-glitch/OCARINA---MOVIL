@@ -18,7 +18,8 @@ const html=read('index.html'),app=read('app.js'),css=read('styles.css'),sw=read(
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js');
 const booklet=read('regalo-historia.html'),web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html');
-assert.ok(html.includes('data-build="4.26"')&&html.includes('id="topVersion"')&&html.includes('V 4.26'));\nassert.ok(html.includes('proceso de incorporación')&&html.includes('BIBLIOTECA DIGITAL'));
+assert.ok(html.includes('data-build="4.26"')&&html.includes('id="topVersion"')&&html.includes('V 4.26'));
+assert.ok(html.includes('Una obra digital propia, terminada y disponible para leer')&&html.includes('BIBLIOTECA DIGITAL'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
 assert.ok(html.includes('Rosa Benita')&&html.includes('Creado por')&&html.includes('Elías Martínez'));
