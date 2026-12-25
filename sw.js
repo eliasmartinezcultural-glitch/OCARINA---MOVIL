@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='ocarina-movil-v427';
-const SHELL=['./','./index.html','./styles.css','./core.js','./projects.js','./app.js','./modules/navigation.js','./modules/radio.js','./modules/tools.js','./manifest.webmanifest','./assets/icon.svg','./assets/rosa-benita-bustos.jpg','./assets/ocarina-orbit.svg','./webgrafia.html','./webgrafia.js'];
+const CACHE='ocarina-movil-v428';
+const SHELL=['./','./index.html','./styles.css','./identity-rural-tech.css','./core.js','./projects.js','./app.js','./modules/navigation.js','./modules/radio.js','./modules/tools.js','./manifest.webmanifest','./assets/icon.svg','./assets/rosa-benita-bustos.jpg','./assets/ocarina-orbit.svg','./webgrafia.html','./webgrafia.js'];
 const SUPPORT=['./privacidad.html','./404.html'];
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(SHELL.map(async path=>{const response=await fetch(path,{cache:'reload'});if(!response.ok)throw new Error('No se pudo actualizar el recurso esencial: '+path);await cache.put(path,response);}));await Promise.allSettled(SUPPORT.map(async path=>{try{const response=await fetch(path,{cache:'reload'});if(response.ok)await cache.put(path,response);}catch(error){console.info('Recurso opcional no disponible para offline:',path);}}));await self.skipWaiting();})());});
