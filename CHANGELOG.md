@@ -1,3 +1,12 @@
+## Versión 4.27
+- Se rehace la sección Regalos bajo el criterio de documentos originales completos: no se producen textos, cuadernos ni archivos para completar la colección.
+- Se incorporan cinco documentos identificados por autoría, institución responsable y fecha: Carta Orgánica Municipal; investigación de Finessi y Groch; Estudio de Impacto Ambiental del Parque Deportivo y Cultural; bases del concurso del Parque; y cartografía histórica municipal.
+- Cada tarjeta conduce a la fuente original; Ocarina no suplanta autores ni republica copias.
+- Se retira el cuaderno de divulgación escrito por Ocarina de la biblioteca y de la experiencia pública.
+- La cartografía 1999–2000 queda identificada expresamente como archivo histórico, no como mapa vigente.
+- Se incorporan créditos visibles y validaciones automáticas para un máximo de cinco documentos, con fuente y autoría identificadas.
+- Se sincroniza la versión 4.27 en catálogo, portada, manifiesto, caché y pruebas.
+
 ## Versión 4.26
 - Se sincroniza la identificación pública de versión 4.26 en portada, catálogo, núcleo, manifiesto y caché offline.
 - Se renueva la biblioteca con una presentación futurista y adaptable, manteniendo las acciones simples y accesibles.
