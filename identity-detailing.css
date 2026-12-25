@@ -1,0 +1,233 @@
+/* OCARINA MÓVIL 4.30 · Capa de detalle material
+   Texturas, microrelieves y ornamentos funcionales. No altera el contenido ni la navegación. */
+:root{
+ --detail-ink:#160f0a;
+ --detail-earth:#6f492e;
+ --detail-clay:#b77a4d;
+ --detail-copper-light:#d5a77d;
+ --detail-paper:#ead8c1;
+ --detail-blue:#70baff;
+ --detail-blue-deep:#0c315c;
+ --detail-hairline:rgba(230,195,157,.16);
+ --detail-glint:rgba(162,211,255,.24);
+}
+/* Una trama mineral casi imperceptible: grano, estratos y polvo de luz. */
+body{position:relative}
+body:before{
+ content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.12;
+ background-image:
+  radial-gradient(circle at 17% 23%,rgba(255,226,190,.26) 0 .55px,transparent .9px),
+  radial-gradient(circle at 73% 61%,rgba(8,25,42,.45) 0 .65px,transparent 1px),
+  radial-gradient(circle at 42% 82%,rgba(255,255,255,.16) 0 .5px,transparent .9px);
+ background-size:19px 23px,27px 31px,37px 41px;
+ mix-blend-mode:soft-light;
+}
+html{scroll-padding-top:82px}
+.topbar{
+ position:sticky;
+ background:
+  linear-gradient(90deg,rgba(197,139,91,.055),transparent 24%,rgba(54,137,215,.055) 78%,transparent),
+  rgba(35,24,16,.96);
+}
+.topbar:after{
+ content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(197,139,91,.55) 18%,rgba(112,186,255,.42) 78%,transparent);
+}
+.brand-symbol{filter:drop-shadow(0 2px 0 rgba(0,0,0,.28))}
+.version-chip{letter-spacing:.12em;text-shadow:0 0 14px rgba(112,186,255,.22)}
+/* Portada: estratos de meseta y canales, con una retícula que se desvanece. */
+.hero{
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 77% 48%,rgba(37,140,255,.18),transparent 30%),
+  radial-gradient(ellipse at 14% 100%,rgba(173,111,65,.22),transparent 42%),
+  repeating-linear-gradient(171deg,transparent 0 37px,rgba(231,190,148,.035) 38px,transparent 39px 76px),
+  linear-gradient(115deg,#392719 0%,#24180f 51%,#14243a 100%);
+}
+.hero-grid{
+ opacity:.18;
+ background-image:
+  linear-gradient(rgba(137,187,228,.13) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(137,187,228,.13) 1px,transparent 1px),
+  radial-gradient(ellipse at 52% 54%,transparent 0 38%,rgba(91,157,216,.11) 38.2%,transparent 38.6% 50%,rgba(91,157,216,.07) 50.2%,transparent 50.6%);
+ background-size:48px 48px,48px 48px,100% 100%;
+ mask-image:linear-gradient(90deg,transparent 0%,black 32%,black 90%,transparent 100%);
+}
+.hero-copy{position:relative;z-index:2}
+.hero .eyebrow{letter-spacing:.19em}
+.hero h1{text-shadow:0 3px 26px rgba(0,0,0,.2)}
+.hero-description{max-width:450px;text-wrap:pretty}
+.hero-art{filter:drop-shadow(0 28px 42px rgba(0,0,0,.3)) saturate(.9)}
+.hero-foot{
+ border-top:1px solid rgba(218,174,129,.18);
+ padding-top:13px;
+}
+.hero-live{letter-spacing:.16em}
+.primary-action{
+ position:relative;overflow:hidden;
+}
+.primary-action:after{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+ border:1px solid rgba(255,255,255,.2);
+}
+.primary-action span{margin-left:12px}
+/* Separadores inspirados en curvas de nivel y acequias. */
+.section-pad{position:relative}
+.section-heading{position:relative}
+.section-heading:after{
+ content:"";display:block;position:absolute;left:0;bottom:-14px;width:min(180px,38vw);height:1px;
+ background:linear-gradient(90deg,var(--detail-clay),rgba(112,186,255,.48),transparent);
+}
+.section-heading h2{letter-spacing:-.035em}
+.section-heading h2 em{font-style:normal}
+.section-intro{max-width:390px;text-wrap:pretty}
+.tools-section,.gift-section,.discover-section,.history-section,.dedication-section,.contact-section{isolation:isolate}
+.tools-section:before,.gift-section:before,.discover-section:before{
+ height:1px;opacity:.8;
+ background:linear-gradient(90deg,transparent,rgba(192,139,91,.62) 24%,rgba(91,166,230,.52) 74%,transparent);
+}
+.tools-section:after,.gift-section:after,.discover-section:after{
+ opacity:.34;
+ background-image:
+  repeating-radial-gradient(ellipse at 12% 35%,transparent 0 34px,rgba(211,165,119,.075) 35px,transparent 36px 69px),
+  repeating-linear-gradient(164deg,transparent 0 54px,rgba(105,167,218,.04) 55px,transparent 56px 110px);
+}
+/* Tarjetas: borde doble, luz rasante y esquina grabada. */
+.tool-card,.gift-card,.universe-card,.work-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-blend-mode:normal,soft-light,normal;
+}
+.tool-card:before,.gift-card:before,.universe-card:before,.work-card:before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:
+  linear-gradient(135deg,rgba(255,239,218,.075),transparent 23% 76%,rgba(93,163,226,.07)),
+  repeating-linear-gradient(174deg,transparent 0 42px,rgba(241,207,171,.018) 43px,transparent 44px 84px);
+}
+.tool-card:after,.gift-card:after,.universe-card:after,.work-card:after{
+ content:"";position:absolute;top:0;right:0;width:42px;height:42px;pointer-events:none;
+ border-top:1px solid rgba(112,186,255,.32);border-right:1px solid rgba(112,186,255,.32);
+ border-top-right-radius:inherit;opacity:.7;
+}
+.tool-card,.gift-card,.universe-card,.work-card{
+ box-shadow:inset 0 1px 0 rgba(255,238,218,.08),0 16px 36px rgba(9,6,3,.22);
+}
+.tool-card:hover,.gift-card:hover,.universe-card:hover,.work-card:hover{
+ transform:translateY(-3px);
+ box-shadow:inset 0 1px 0 rgba(255,238,218,.12),0 22px 46px rgba(9,6,3,.3),0 0 0 1px rgba(112,186,255,.08);
+}
+.tool-icon,.universe-symbol,.gift-symbol{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.14);
+}
+.tool-title,.gift-card h3,.universe-card h3{letter-spacing:-.015em}
+.tool-copy,.gift-card p,.universe-card p,.work-copy p{max-width:48ch;text-wrap:pretty}
+/* La biblioteca se siente como papel de archivo cuidado, no como panel de software. */
+.gift-section{
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(189,132,82,.16),transparent 33%),
+  radial-gradient(ellipse at 94% 88%,rgba(35,125,207,.12),transparent 36%),
+  repeating-linear-gradient(0deg,transparent 0 5px,rgba(239,210,177,.012) 6px,transparent 7px 12px),
+  linear-gradient(155deg,#302116 0%,#24180f 56%,#1c1720 100%);
+}
+.gift-card{border-color:rgba(217,177,136,.31)}
+.gift-card-top{border-bottom:1px solid rgba(219,177,132,.14)}
+.gift-label,.gift-status{letter-spacing:.13em}
+.gift-link{position:relative;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.gift-link:hover{transform:translateY(-1px);background:rgba(37,140,255,.3);border-color:rgba(143,199,255,.6)}
+.gift-note{border-top:1px solid rgba(205,163,119,.15);padding-top:14px}
+/* Memoria: relieve topográfico y geometría de encuentro, sin ornamento literal. */
+.history-section{
+ background:
+  radial-gradient(ellipse at 16% 50%,rgba(173,111,65,.16),transparent 42%),
+  radial-gradient(ellipse at 87% 50%,rgba(25,107,190,.13),transparent 40%),
+  linear-gradient(180deg,rgba(31,21,14,.35),rgba(9,35,67,.22),rgba(31,21,14,.35));
+}
+.history-card,.dedication-card{
+ position:relative;overflow:hidden;
+}
+.history-card:before,.dedication-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.46;
+ background:
+  repeating-radial-gradient(ellipse at 100% 0%,transparent 0 31px,rgba(226,184,142,.055) 32px,transparent 33px 64px),
+  linear-gradient(125deg,transparent 0 68%,rgba(87,158,220,.045));
+}
+.history-card>div,.dedication-card>*{position:relative}
+.history-mark{
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 50% 50%,rgba(37,140,255,.17),transparent 55%),
+  repeating-radial-gradient(circle at 50% 50%,transparent 0 15px,rgba(149,197,238,.12) 16px,transparent 17px 30px);
+}
+.history-question{border-top:1px solid rgba(219,177,132,.2)}
+/* Producciones y puertas: ritmo editorial, no una colección de cajas idénticas. */
+.subheading{border-bottom:1px solid rgba(216,177,139,.18);padding-bottom:12px}
+.subheading h3{letter-spacing:.035em}
+.official-link,.reference-link{border:1px solid rgba(207,165,123,.2);background:linear-gradient(105deg,rgba(92,61,39,.52),rgba(16,43,72,.24))}
+.official-link:hover,.reference-link:hover{border-color:rgba(112,186,255,.44)}
+.work-image{overflow:hidden;background:linear-gradient(135deg,#5b3b25,#122f50)}
+.work-image img{transition:transform .5s ease,filter .5s ease}
+.work-card:hover .work-image img{transform:scale(1.025);filter:saturate(1.05)}
+/* Dedicatoria: papel cálido, retrato protegido y firma con aire. */
+.dedication-section{
+ background:radial-gradient(ellipse at 50% 50%,rgba(157,103,62,.13),transparent 70%);
+}
+.dedication-card{
+ background:
+  radial-gradient(ellipse at 100% 0,rgba(37,140,255,.12),transparent 45%),
+  repeating-linear-gradient(0deg,transparent 0 7px,rgba(240,212,181,.018) 8px,transparent 9px 16px),
+  linear-gradient(145deg,rgba(82,56,37,.98),rgba(39,27,19,.99));
+}
+.dedication-portrait{outline:1px solid rgba(230,193,154,.25);outline-offset:4px}
+.dedication-rule{background:linear-gradient(90deg,rgba(197,139,91,.8),rgba(112,186,255,.56),transparent)}
+.dedication-message{max-width:68ch;text-wrap:pretty}
+.dedication-signature{display:inline-block;border-top:1px solid rgba(216,177,139,.25);padding-top:14px;margin-top:12px}
+/* Radio: pequeño objeto técnico con terminación sobria. */
+.radio-dock-pro{
+ border:1px solid rgba(112,186,255,.34);
+ background:
+  linear-gradient(115deg,rgba(91,60,39,.32),transparent 48%,rgba(19,63,105,.24)),
+  rgba(39,29,22,.97);
+}
+.radio-pro-top{border-bottom:1px solid rgba(218,177,135,.15)}
+.radio-pro-tools{border-top-color:rgba(218,177,135,.2)}
+.radio-play-button{box-shadow:0 4px 14px rgba(37,140,255,.24),inset 0 1px rgba(255,255,255,.24)}
+.radio-visualizer i{filter:drop-shadow(0 0 3px rgba(82,166,255,.4))}
+.radio-reopen{backdrop-filter:blur(16px);background:rgba(39,29,22,.96)}
+/* Navegación, enlaces y estados: precisión táctil sin brillo excesivo. */
+.bottom-nav{backdrop-filter:blur(18px);box-shadow:0 -8px 28px rgba(0,0,0,.16)}
+.nav-item{position:relative}
+.nav-item.active:after{
+ content:"";position:absolute;top:5px;left:calc(50% - 11px);width:22px;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,var(--detail-clay),var(--detail-blue));
+}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #b8dcff;outline-offset:4px;
+ box-shadow:0 0 0 6px rgba(37,140,255,.12);
+}
+a:not([class]),.history-link,.social-row a,.footer-links a{ text-decoration-color:rgba(143,199,255,.48);text-underline-offset:4px }
+footer{background:linear-gradient(180deg,transparent,rgba(8,6,4,.18));}
+.footer-brand{letter-spacing:.2em}
+@media(min-width:760px){
+ .hero{background-attachment:scroll}
+ .tool-card,.gift-card,.universe-card,.work-card{min-height:210px}
+ .history-card{padding:clamp(34px,4vw,54px)}
+ .dedication-card{padding:clamp(36px,5vw,58px)}
+}
+@media(max-width:559px){
+ body:before{opacity:.075}
+ .hero-grid{background-size:34px 34px,34px 34px,100% 100%;opacity:.14}
+ .hero-foot{gap:9px}
+ .section-heading:after{bottom:-11px}
+ .tool-card,.gift-card,.universe-card,.work-card{border-radius:17px}
+ .gift-card{padding:18px}
+ .history-card,.dedication-card{border-radius:20px}
+ .radio-dock-pro{box-shadow:0 16px 42px rgba(0,0,0,.52),0 0 22px rgba(37,140,255,.08)}
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card,.gift-card,.universe-card,.work-card,.work-image img,.gift-link{transition:none!important}
+ .tool-card:hover,.gift-card:hover,.universe-card:hover,.work-card:hover,.gift-link:hover{transform:none}
+}
+@media(prefers-contrast:more){
+ body:before{display:none}
+ .tool-card:before,.gift-card:before,.universe-card:before,.work-card:before{display:none}
+ .section-heading:after{opacity:1}
+}
