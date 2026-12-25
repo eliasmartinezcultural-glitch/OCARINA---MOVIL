@@ -69,3 +69,8 @@ Antes de dar por publicada una versión, deben pasar las validaciones del reposi
 ## Ley Mundial de Diseño y Evolución
 
 La identidad y los criterios obligatorios de interfaz están definidos en [DESIGN-LAW.md](./DESIGN-LAW.md). Ninguna mejora debe contradecir esa ley ni degradar capacidades aprobadas. Antes de publicar, ejecutar las validaciones y revisar la experiencia en móvil, tablet y escritorio.
+
+
+### Capa de detalle visual 4.30
+
+`identity-detailing.css` aporta microtexturas y terminaciones visuales. Se carga después de la identidad base, se incluye en el paquete offline y debe respetar siempre la [Ley Mundial de Diseño](./DESIGN-LAW.md).
