@@ -1,4 +1,4 @@
-/* Módulo de herramientas voluntarias · Ocarina Móvil 4.12 */
+/* Módulo de herramientas voluntarias · Ocarina Móvil 4.27 */
 (()=>{'use strict';
 const core=window.OcarinaCore;if(!core)return;
 const $=(selector,root=document)=>root.querySelector(selector);
@@ -21,7 +21,6 @@ locateButton?.addEventListener('click',()=>{
  },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
 });
 function textContentSafe(node,value){node.textContent=value;}
-$('#printBooklet')?.addEventListener('click',()=>window.print());
 const historyToggle=$('#historyAnswerToggle'),historyAnswer=$('#historyAnswer');
 historyToggle?.addEventListener('click',()=>{
  const opening=historyAnswer?.hidden??true;
