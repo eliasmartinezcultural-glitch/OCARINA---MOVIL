@@ -1,5 +1,5 @@
 /* Catálogo editorial público. */
-window.OCARINA_VERSION="4.12";
+window.OCARINA_VERSION="4.26";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
@@ -32,5 +32,6 @@ window.OCARINA_LINKS=[
 window.OCARINA_GIFTS=[
 {id:"agenda",number:"01",label:"PARA GUARDAR",title:"Guía de contactos",description:"Una lista sencilla de contactos públicos y servicios locales. Revisá los datos antes de utilizarlos.",theme:"mint",status:"Regalo gratuito",links:[{label:"Guardar en mi teléfono",url:"./agenda-contactos-chanar.vcf",download:true},{label:"Abrir planilla",url:"./agenda-contactos-chanar.csv",download:true}]},
 {id:"historia",number:"02",label:"LECTURA CHAÑARENSE",title:"El Chañar: tierra, agua y memoria",description:"Un texto introductorio y gratuito sobre algunos momentos de la historia local, con fuentes para seguir investigando.",theme:"blue",status:"Lectura gratuita · imprimible",links:[{label:"Leer el cuaderno",url:"./regalo-historia.html"}]},
-{id:"postal",number:"03",label:"PARA COMPARTIR",title:"Una postal del Chañar",description:"Una postal digital sencilla de San Patricio del Chañar, para guardar o compartir.",theme:"violet",status:"Postal digital gratuita",links:[{label:"Guardar postal",url:"./postal-chanar.svg",download:true},{label:"Ver postal",url:"./postal-chanar.svg"}]}
+{id:"postal",number:"03",label:"PARA COMPARTIR",title:"Una postal del Chañar",description:"Una postal digital sencilla de San Patricio del Chañar, para guardar o compartir.",theme:"violet",status:"Postal digital gratuita",links:[{label:"Guardar postal",url:"./postal-chanar.svg",download:true},{label:"Ver postal",url:"./postal-chanar.svg"}]},
+{id:"chanar-colores",number:"04",label:"CUADERNO EDUCATIVO",title:"Chañar en Colores",description:"Un cuaderno de 20 páginas para descubrir el territorio, la historia, el agua, las chacras y la memoria comunitaria. Archivo original revisado; falta completar su publicación dentro de Ocarina Móvil.",theme:"cyan",status:"Archivo verificado · publicación pendiente",pending:true,links:[]}
 ];
