@@ -1,3 +1,10 @@
+## 4.31 · Exploración inteligente y acabado editorial
+- Se incorpora un buscador local para encontrar proyectos y producciones por palabras clave, con filtros reversibles y estado accesible.
+- La portada suma un segundo acceso claro a los recursos gratuitos.
+- Se refuerza la jerarquía editorial, la identidad material y la adaptación móvil sin alterar el lenguaje Terruño + Tecnología.
+- El buscador funciona en el dispositivo: no envía consultas ni almacena términos.
+- Se actualizan la ley de diseño, el manifiesto, la caché offline y las validaciones.
+
 ## Versión 4.30 — Texturas y terminaciones Terruño + Tecnología
 - Se incorpora una capa visual independiente de microtexturas minerales, curvas de nivel y estratos inspirados en el paisaje.
 - Se refinan portada, separadores, tarjetas, biblioteca, memoria territorial, dedicatoria, radio y navegación con relieves y detalles de baja intensidad.
