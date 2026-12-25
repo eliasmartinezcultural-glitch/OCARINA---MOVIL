@@ -10,7 +10,7 @@
   "orientation": "any",
   "background_color": "#091c2b",
   "theme_color": "#091c2b",
-  "version": "4.26",
+  "version": "4.27",
   "shortcuts": [
     {
       "name": "Proyectos Ocarina",
@@ -21,7 +21,7 @@
       "url": "./#puentes"
     },
     {
-      "name": "Biblioteca y regalos",
+      "name": "Documentos del Chañar",
       "url": "./#regalos"
     },
     {
