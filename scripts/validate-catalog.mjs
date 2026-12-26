@@ -42,7 +42,7 @@ assert.ok(html.includes('radioMute')&&html.includes('radioRetry')&&html.includes
 assert.ok(radioModule.includes('navigator.mediaSession')&&radioModule.includes('ocarina-radio-volume')&&radioModule.includes('ocarina-radio-muted'),'Faltan integración multimedia o preferencias persistentes de radio.');
 assert.ok(radioModule.includes("setAction('play'")&&radioModule.includes("setAction('pause'")&&radioModule.includes('mediaState(')&&radioModule.includes('MediaMetadata'),'Faltan controles y metadatos multimedia para pantalla bloqueada.');
 assert.ok(html.includes('id="servicesGrid"')&&html.includes('¿En qué podemos ayudarte?')&&app.includes('services.map(')&&html.includes('Consultar por un servicio'),'La página debe explicar los servicios y ofrecer un contacto claro.');
-assert.ok(navigation.includes('aria-current')&&navigation.includes("['curiosidades','dedicatoria']"),'La navegación debe comunicar la sección activa y mapear secciones intermedias.');
+assert.ok(navigation.includes('aria-current')&&navigation.includes("'mapa-secciones','curiosidades','fuentes','dedicatoria','semillas'"),'La navegación debe comunicar la sección activa y mapear secciones intermedias.');
 assert.ok(radioModule.includes('reopen?.focus()')&&radioModule.includes('play?.focus()')&&radioModule.includes("event.key==='Escape'"),'La radio debe gestionar el foco al ocultarse, reabrirse y cerrar el modo de escucha.');
 assert.ok(!html.includes('id="giftGrid" aria-live')&&!html.includes('id="universeGrid" aria-live'),'Las colecciones extensas no deben anunciarse completas como regiones vivas.');
 assert.ok(html.includes('aria-describedby="discoveryStatus"'),'El buscador debe estar asociado a su estado de resultados.');
