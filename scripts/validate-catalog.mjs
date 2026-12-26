@@ -16,7 +16,7 @@ for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),identity=read('identity-rural-tech.css'),professional=read('identity-professional.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const curiosityGame=read('modules/curiosity-game.js');
-const curiosityVisual=read('identity-curiosity-territory.css'),territoryArt=read('assets/curiosity-territory.svg'),craftFinish=read('identity-craft-finish.css'),simpleImprovements=read('identity-simple-improvements.css');
+const curiosityVisual=read('identity-curiosity-territory.css'),territoryArt=read('assets/curiosity-territory.svg'),craftFinish=read('identity-craft-finish.css'),simpleImprovements=read('identity-simple-improvements.css'),detailing=read('identity-detailing.css');
 assert.doesNotThrow(()=>new vm.Script(curiosityGame),'El módulo de curiosidades debe tener sintaxis válida.');
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js'),discovery=read('modules/discovery.js'),accessibility=read('modules/accessibility.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
