@@ -1,4 +1,4 @@
-/* 4.45 · Tema claro Pastel — Terruño + Tecnología.
+/* 4.46 · Tema claro Pastel — Terruño + Tecnología.
    La vista Estándar conserva intacta la paleta oscura previa.
    Esta capa cambia únicamente colores, superficies y estados visuales. */
 .theme-tools{display:flex;align-items:center;gap:6px;margin-left:12px;padding-left:12px;border-left:1px solid rgba(213,174,132,.22)}
@@ -129,3 +129,28 @@ html[data-theme="light"] ::selection{background:#b8d0d5;color:#263638}
 @media(max-width:559px){html[data-theme="light"] .hero:before{border-color:rgba(144,116,83,.2)}}
 @media(prefers-reduced-motion:reduce){html[data-theme="light"] *{scroll-behavior:auto}}
 @media(prefers-contrast:more){html[data-theme="light"] body{color:#172528;background:#fff}html[data-theme="light"] .section-intro,html[data-theme="light"] .tool-copy,html[data-theme="light"] .gift-card p,html[data-theme="light"] .universe-card p,html[data-theme="light"] .work-copy p,html[data-theme="light"] .dedication-message{color:#303b3c}html[data-theme="light"] .tool-card,html[data-theme="light"] .gift-card,html[data-theme="light"] .universe-card,html[data-theme="light"] .work-card{border:2px solid #596b70}}
+
+/* 4.46 · Integración de los rincones que completan la experiencia. */
+html[data-theme="light"] .curiosity-game-section{
+ background:
+  radial-gradient(ellipse at 8% 15%,rgba(194,151,111,.2),transparent 35%),
+  radial-gradient(ellipse at 92% 80%,rgba(112,157,177,.2),transparent 40%),
+  repeating-linear-gradient(166deg,transparent 0 66px,rgba(135,115,91,.045) 67px,transparent 68px 134px),
+  linear-gradient(160deg,#e8ddce 0%,#f1e9dc 52%,#dce7e7 100%);
+}
+html[data-theme="light"] .curiosity-game-section:before{border-color:rgba(133,113,88,.2)}
+html[data-theme="light"] .curiosity-game-section:after{opacity:.24}
+html[data-theme="light"] .curiosity-game-section .curiosity-game-button{background:linear-gradient(105deg,#c5d4a0 0%,#dce8b8 54%,#b8d0b4 100%);color:#35413a;border-color:rgba(113,139,100,.45);box-shadow:0 5px 0 #91a27b,0 10px 22px rgba(73,88,65,.13),inset 0 1px #fff}
+html[data-theme="light"] .hero-copy{text-shadow:none}
+html[data-theme="light"] .hero-art{filter:saturate(.72) brightness(1.08) drop-shadow(0 20px 38px rgba(73,91,91,.16))}
+html[data-theme="light"] .signal-dot,html[data-theme="light"] .radio-dot{background:#668fa4;box-shadow:0 0 0 5px rgba(102,143,164,.14),0 0 12px rgba(102,143,164,.3)}
+html[data-theme="light"] .radio-dock{background:rgba(255,250,241,.98);color:#354143;border-color:rgba(105,139,153,.35);box-shadow:0 16px 38px rgba(73,61,47,.17)}
+html[data-theme="light"] .radio-dock-pro.is-focus-mode{background:radial-gradient(ellipse at 50% 18%,rgba(120,163,180,.22),transparent 44%),linear-gradient(145deg,#f7f0e5,#e6e5dc)}
+html[data-theme="light"] .radio-visualizer i{background:linear-gradient(180deg,#7da4b3,#b98c6a);filter:none}
+html[data-theme="light"] .radio-focus-toggle{color:#557f9d}
+html[data-theme="light"] .radio-live strong{color:#6d8f79}
+html[data-theme="light"] .footer-version{color:#896a4e}
+@media(max-width:620px){
+ html[data-theme="light"] .radio-dock-pro.is-focus-mode{border:0}
+ html[data-theme="light"] .curiosity-game-section{background-size:auto,auto,auto,auto}
+}
