@@ -87,4 +87,4 @@ assert.ok(html.includes('1969')&&html.includes('1971')&&html.includes('Dique Bal
 assert.ok(html.includes('rel="noopener noreferrer"')&&html.includes('history-source-note'),'Los enlaces externos deben estar protegidos y las curiosidades atribuidas.');
 assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js'),'La caché nueva debe incluir los recursos de accesibilidad.');
 assert.ok(!sw.includes('ocarina-movil-v432'),'No debe quedar una referencia a la caché anterior.');
-assert.ok(security.includes('No incluir claves API')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
+assert.ok(security.includes('credenciales')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
