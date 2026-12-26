@@ -1,3 +1,13 @@
+## 4.48 · Experiencia móvil prioritaria
+- Se establece una capa mobile-first para teléfonos pequeños y grandes, con composición vertical, tarjetas legibles y controles táctiles amplios.
+- Se simplifica la navegación inferior a cinco destinos principales; Fuentes permanece accesible desde el pie institucional.
+- Se ajustan cabecera, herramientas de lectura, selector de tema, portada, guías, documentos, proyectos, contacto y pie para evitar desbordes horizontales.
+- Se reorganizan las tarjetas de herramientas y proyectos para que no queden comprimidas en pantallas angostas.
+- Se compacta el reproductor flotante en teléfonos, conserva el modo de escucha ampliado y respeta las áreas seguras de iOS y Android.
+- Se mejora el comportamiento de campos de texto en móviles y se mantiene contraste, foco visible y movimiento reducido en ambos temas.
+- Se actualiza el color del navegador al tono real del tema Estándar y se renueva la caché offline para evitar servir hojas antiguas.
+- Se sincronizan portada, núcleo, catálogo, manifiesto, privacidad, validaciones y Ley Mundial de Diseño.
+
 ## 4.47 · Guías útiles para vivir y conocer el Chañar
 - Se organizan dos recorridos claros: “Soy vecino o vecina” y “Estoy de visita”.
 - La guía para residentes conecta con Chañar HUB, trámites municipales y Carta Orgánica; evita duplicar el directorio de servicios.

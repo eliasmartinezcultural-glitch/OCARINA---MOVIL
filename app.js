@@ -9,7 +9,7 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'4.47');
+const appVersion=String(window.OCARINA_VERSION||'4.48');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
@@ -23,7 +23,7 @@ function applyTheme(theme,save=false){
  document.documentElement.style.colorScheme=selected;
  document.body.dataset.theme=selected;
  themeButtons.forEach(button=>{const active=button.dataset.themeChoice===selected;button.setAttribute('aria-pressed',String(active));});
- if(themeMeta)themeMeta.content=selected==='light'?'#f4eee3':'#24180f';
+ if(themeMeta)themeMeta.content=selected==='light'?'#f4eee3':'#071827';
  if(save)core.storage.set('ocarina-theme',selected);
 }
 applyTheme(core.storage.get('ocarina-theme','dark'));
@@ -45,7 +45,7 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();ins
 installBtn?.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;if(result.outcome==='accepted')notify('Ocarina Móvil se está instalando.');return;}notify(/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari: Compartir → Agregar a pantalla de inicio.':'Abrí el menú del navegador y elegí Instalar o Agregar a pantalla de inicio.');});
 window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.hidden=true;notify('Ocarina Móvil quedó instalada.');});
 
-const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. La agenda, la historia y las herramientas guardadas siguen disponibles. Radio y mapas externos necesitan internet.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
+const network=$('#networkStatus');function networkState(){if(!network)return;const offline=!navigator.onLine;network.hidden=!offline;network.textContent=offline?'Estás sin conexión. Los contenidos principales siguen disponibles. Radio y mapas externos necesitan internet.':'';}window.addEventListener('online',networkState);window.addEventListener('offline',networkState);networkState();
 
 if(core.modules?.register)core.modules.register('app',{version:appVersion,ready:true});
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){

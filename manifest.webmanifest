@@ -8,9 +8,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#24180f",
-  "theme_color": "#24180f",
-  "version": "4.47",
+  "background_color": "#071827",
+  "theme_color": "#071827",
+  "version": "4.48",
   "shortcuts": [
     {
       "name": "Proyectos Ocarina",

@@ -42,5 +42,5 @@ const diagnosticsApi={
 };
 root.addEventListener?.('error',event=>diagnosticsApi.capture(event.error||event.message,'window-error'));
 root.addEventListener?.('unhandledrejection',event=>diagnosticsApi.capture(event.reason,'unhandled-rejection'));
-root.OcarinaCore=Object.freeze({version:'4.47',storage,events,modules,network,lifecycle,diagnostics:diagnosticsApi,capabilities:Object.freeze({serviceWorker:'serviceWorker'in (root.navigator||{}),geolocation:Boolean(root.navigator?.geolocation),share:Boolean(root.navigator?.share),mediaSession:Boolean(root.navigator?.mediaSession),intersectionObserver:'IntersectionObserver'in root}),ready:true});
+root.OcarinaCore=Object.freeze({version:'4.48',storage,events,modules,network,lifecycle,diagnostics:diagnosticsApi,capabilities:Object.freeze({serviceWorker:'serviceWorker'in (root.navigator||{}),geolocation:Boolean(root.navigator?.geolocation),share:Boolean(root.navigator?.share),mediaSession:Boolean(root.navigator?.mediaSession),intersectionObserver:'IntersectionObserver'in root}),ready:true});
 })();

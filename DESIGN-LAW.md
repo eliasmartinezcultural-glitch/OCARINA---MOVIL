@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.14 · Actualizada para Ocarina Móvil 4.47**
+**Documento rector · Versión 1.15 · Actualizada para Ocarina Móvil 4.48**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -280,3 +280,19 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Las guías no deben competir con la portada ni desplazar las herramientas existentes: ubicación voluntaria, radio, documentos, curiosidades y explorador de proyectos.
 
 **Criterio de aprobación:** una persona encuentra el recurso correcto en uno o dos toques, entiende quién publica la información y no confunde una referencia institucional con un dato actualizado en tiempo real.
+
+
+## 21. Diseño prioritario para celulares — versión 1.15
+- Ocarina Móvil se diseña primero para pantallas de teléfono. La versión de escritorio es una adaptación posterior, nunca la referencia que se reduce.
+- El contenido debe fluir en una sola columna en pantallas angostas. No se permiten tarjetas, formularios, reproductores ni rótulos comprimidos que exijan zoom o desplazamiento horizontal.
+- El ancho mínimo de prueba es 320 CSS px. La interfaz debe conservar lectura, navegación, botones y jerarquía sin cortes en 320, 360, 375, 390, 414 y 430 px.
+- La navegación inferior prioriza cinco destinos y distribuye el ancho disponible en partes iguales. Fuentes y páginas auxiliares permanecen accesibles desde el pie o sus enlaces contextuales.
+- Los objetivos táctiles principales miden al menos 48 × 48 CSS px, tienen separación suficiente y no dependen de hover. Los campos de texto usan tamaño legible para evitar zoom automático en iOS.
+- La cabecera no puede desbordarse. En pantallas estrechas se oculta información secundaria de versión antes de comprimir el nombre o las acciones.
+- La portada debe ajustarse a la altura disponible sin ocultar el título ni las acciones principales. Los textos largos se parten de forma natural.
+- La radio flotante nunca tapa la navegación ni los controles de página. Debe respetar safe areas, altura útil, teclado, modo de escucha y posibilidad de ocultarla.
+- Los fondos fijos, efectos de desenfoque, animaciones y texturas no deben penalizar teléfonos modestos ni bloquear el desplazamiento. Se respetan movimiento reducido y contraste alto.
+- Todos los cambios se prueban en Estándar y Pastel, orientación vertical y horizontal, conexión lenta y modo sin conexión. La caché se versiona cuando cambia una hoja esencial.
+- La adaptación móvil se verifica con pruebas automáticas y revisión visual en dispositivos reales cuando estén disponibles. Una prueba de escritorio no equivale a certificar el comportamiento en todos los teléfonos.
+
+**Criterio de aprobación:** a 320 CSS px se puede recorrer la página completa, leer y accionar todos los controles, cambiar de tema, escuchar u ocultar la radio y abrir cada recurso sin zoom ni desplazamiento horizontal.
