@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.8 · Actualizada para Ocarina Móvil 4.39**
+**Documento rector · Versión 1.10 · Actualizada para Ocarina Móvil 4.41**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -237,3 +237,15 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - La versión del núcleo, el catálogo, la portada, la caché offline y las pruebas deben permanecer sincronizadas.
 - Las mejoras no deben agregar pasos, pantallas, registros de cuenta ni recopilación de datos. La complejidad técnica permanece detrás de una experiencia pública directa.
 - Cada cambio se valida con pruebas automáticas y verificación de publicación; no se declara probado en un teléfono físico si no se realizó esa comprobación.
+
+
+## 23. Cierre editorial, institucional y comercial — versión 1.10
+- La autoría y la responsabilidad del proyecto deben quedar visibles sin convertir el pie de página en una biografía: “Un desarrollo de Universo Ocarina · Elías Martínez”.
+- La identidad pública debe diferenciar con claridad Ocarina Producciones, Universo Ocarina y Ocarina Móvil: el producto digital no se presenta como una empresa distinta ni atribuye autorías ajenas.
+- El contacto comercial debe llevar a un canal real y comprobado. No se inventan teléfonos, correos, domicilios, matrículas, personerías jurídicas ni compromisos de atención.
+- Compartir debe utilizar siempre la URL canónica de la página principal, sin fragmentos de navegación ni parámetros circunstanciales.
+- La webgrafía debe explicar su criterio de selección, conservar autoría y procedencia de cada recurso, y aclarar que la inclusión de una fuente no implica adhesión institucional o política.
+- La página de privacidad debe reflejar las funciones reales: preferencias locales, caché del navegador, ubicación voluntaria y servicios externos. No afirmar ausencia absoluta de tratamiento por terceros.
+- Las páginas auxiliares deben compartir identidad, navegación de retorno, créditos y metadatos esenciales con la portada.
+- Las versiones visibles, núcleo, catálogo, manifiesto, caché, pruebas y changelog deben coincidir exactamente.
+- El cierre de una versión exige validar enlaces internos, destinos de contacto, metadatos, accesibilidad básica, sintaxis y publicación pública. Las referencias externas deben conservar su atribución y no presentarse como verificadas en tiempo real.

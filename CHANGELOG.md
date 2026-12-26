@@ -1,3 +1,13 @@
+## 4.41 · Cierre editorial, créditos y contacto profesional
+- Se unifican los créditos públicos: “Un desarrollo de Universo Ocarina · Elías Martínez”.
+- Se completa el pie institucional con procedencia territorial, accesos a privacidad, referencias, redes y contacto.
+- El botón nativo de compartir utiliza la URL canónica de Ocarina Móvil, evitando compartir anclas internas.
+- Se consolida el acceso profesional a WhatsApp y se conservan los enlaces de redes y canales existentes.
+- Se actualiza la página de privacidad para describir preferencias locales, caché, ubicación voluntaria y servicios externos de forma fiel al funcionamiento real.
+- Se mejora la presentación editorial de la webgrafía, su criterio de selección y la atribución de las fuentes.
+- Se sincronizan versión, núcleo, catálogo, portada, manifiesto, caché y validaciones.
+- La Ley Mundial de Diseño pasa a 1.10.
+
 ## 4.40 · Interacción precisa y privacidad transparente
 - Se unifica la versión del núcleo compartido con la versión pública 4.40.
 - Se amplían los objetivos táctiles de controles clave y la lectura de los rótulos funcionales del reproductor.
