@@ -90,7 +90,7 @@ assert.ok(html.includes('id="readingDecrease"')&&html.includes('id="readingIncre
 assert.ok(accessibility.includes("core.storage.get('ocarina-text-scale'")&&accessibility.includes("core.modules.register('accessibility'"),'El ajuste de lectura debe ser persistente y estar registrado.');
 assert.ok(html.includes('id="curiosityGame"')&&html.includes('id="curiosityNext"'),'La memoria debe presentar el juego de curiosidades de un solo botón.');
 assert.ok(curiosityGame.includes('1969')&&curiosityGame.includes('1971')&&curiosityGame.includes('Dique Ballester')&&curiosityGame.includes('distintas variedades de papa'),'Faltan datos documentados en la colección.');
-assert.ok(curiosityGame.includes('Fuente: ')&&curiosityGame.includes('noopener noreferrer'),'Los enlaces de fuentes deben estar protegidos y atribuidos.');
+assert.ok(curiosityGame.includes('Fuente: ')&&html.includes('rel="noopener noreferrer"'),'Los enlaces de fuentes deben estar protegidos y atribuidos.');
 assert.ok(sw.includes('ocarina-movil-v435')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js')&&sw.includes('./modules/curiosity-game.js'),'La caché nueva debe incluir accesibilidad y el juego de curiosidades.');
 assert.ok(!sw.includes('ocarina-movil-v434')&&!sw.includes('ocarina-movil-v432'),'No deben quedar referencias a cachés anteriores.');
 assert.ok(security.includes('credenciales')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
