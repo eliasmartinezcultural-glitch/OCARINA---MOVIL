@@ -9,12 +9,25 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'4.40');
+const appVersion=String(window.OCARINA_VERSION||'4.45');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
 if(topVersion){topVersion.textContent='V '+appVersion;topVersion.setAttribute('aria-label','Versión '+appVersion);}
 document.documentElement.dataset.appVersion=appVersion;
+const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
+const themeMeta=$('meta[name="theme-color"]');
+function applyTheme(theme,save=false){
+ const selected=theme==='light'?'light':'dark';
+ document.documentElement.dataset.theme=selected;
+ document.documentElement.style.colorScheme=selected;
+ document.body.dataset.theme=selected;
+ themeButtons.forEach(button=>{const active=button.dataset.themeChoice===selected;button.setAttribute('aria-pressed',String(active));});
+ if(themeMeta)themeMeta.content=selected==='light'?'#f4eee3':'#24180f';
+ if(save)core.storage.set('ocarina-theme',selected);
+}
+applyTheme(core.storage.get('ocarina-theme','dark'));
+themeButtons.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
 const workGrid=$('#workGrid');
 if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
 workGrid?.querySelectorAll('.work-image img').forEach(image=>image.addEventListener('error',()=>{image.hidden=true;image.closest('.work-image')?.classList.add('image-unavailable');},{once:true}));
