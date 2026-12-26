@@ -296,3 +296,7 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - La adaptación móvil se verifica con pruebas automáticas y revisión visual en dispositivos reales cuando estén disponibles. Una prueba de escritorio no equivale a certificar el comportamiento en todos los teléfonos.
 
 **Criterio de aprobación:** a 320 CSS px se puede recorrer la página completa, leer y accionar todos los controles, cambiar de tema, escuchar u ocultar la radio y abrir cada recurso sin zoom ni desplazamiento horizontal.
+
+- Las iniciativas solidarias deben explicarse con transparencia, lenguaje amable y sin presión. La colaboración es voluntaria y nunca puede condicionar el acceso a Ocarina Móvil ni a sus contenidos.
+- No presentar Semillas Ocarina como ONG, fundación, fondo formal ni entidad con beneficios fiscales si esa condición no está constituida y verificada. No prometer destinos específicos de aportes que no estén documentados.
+- El alias de colaboración debe identificar claramente su titular y ofrecer una acción accesible para copiarlo. La sección debe mantener la misma calidad en Estándar y Pastel.
