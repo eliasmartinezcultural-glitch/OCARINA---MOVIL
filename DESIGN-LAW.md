@@ -300,3 +300,19 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Las iniciativas solidarias deben explicarse con transparencia, lenguaje amable y sin presión. La colaboración es voluntaria y nunca puede condicionar el acceso a Ocarina Móvil ni a sus contenidos.
 - No presentar Semillas Ocarina como ONG, fundación, fondo formal ni entidad con beneficios fiscales si esa condición no está constituida y verificada. No prometer destinos específicos de aportes que no estén documentados.
 - El alias de colaboración debe identificar claramente su titular y ofrecer una acción accesible para copiarlo. La sección debe mantener la misma calidad en Estándar y Pastel.
+
+
+## 27. Orientación global, jerarquía editorial y legibilidad — versión 1.16
+- Toda sección importante debe poder encontrarse desde un índice visible al comienzo del recorrido. No se deja un recurso valioso únicamente en el pie de página o escondido dentro de otra categoría.
+- El índice explica en lenguaje cotidiano qué contiene cada destino y qué sucede al abrirlo. Las rutas principales se resuelven con un toque y las secundarias con un enlace contextual claro.
+- La barra inferior conserva cinco destinos prioritarios para no saturar pantallas pequeñas. El índice global complementa esa barra; no la duplica ni la reemplaza.
+- La Webgrafía tiene un acceso propio y una explicación editorial breve. Debe conservarse visible también en el pie y en las páginas auxiliares.
+- El orden general sigue una progresión comprensible: portada, índice, recursos cotidianos, biblioteca, descubrimiento, proyectos y producciones, fuentes, memoria, iniciativa comunitaria y contacto.
+- Cada sección debe tener título descriptivo, propósito reconocible, jerarquía tipográfica consistente y un acceso o acción cuyo resultado sea evidente.
+- Estándar oscuro y Pastel claro comparten estructura y contenidos. Ningún texto puede heredar un color de baja visibilidad al cambiar de tema.
+- Texto corriente: objetivo de 16 px en escritorio y móvil; descripciones y metadatos funcionales no deben caer por debajo de 13–14 px. Rótulos decorativos pueden ser menores solo si no transmiten información necesaria.
+- En Pastel, los textos de la dedicatoria, las firmas, las notas y los enlaces deben usar tinta oscura de contraste suficiente sobre superficies claras. En Estándar, se conserva la lectura clara sobre superficies oscuras.
+- El control A−/A+ debe afectar también al índice, fuentes, dedicatoria, guías y secciones comunitarias.
+- Los temas se prueban en la portada, todas las secciones, Webgrafía, Privacidad, estados interactivos, foco de teclado, zoom de texto, alto contraste y pantallas desde 320 CSS px.
+- La navegación activa debe reflejar de forma coherente las secciones secundarias sin agregar destinos innecesarios a la barra inferior.
+- La hoja global debe estar en la caché offline, en las pruebas y en el registro de versión. No se declara la versión terminada sin validar la estructura y la publicación pública.
