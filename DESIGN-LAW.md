@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.3 · Actualizada para Ocarina Móvil 4.33**
+**Documento rector · Versión 1.4 · Actualizada para Ocarina Móvil 4.34**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -149,3 +149,28 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - La página pública debe mantener un lenguaje cálido, humano y directo; toda complejidad técnica permanece fuera de la experiencia pública.
 
 **Criterio de aprobación:** si una persona encuentra antes lo que necesita, comprende mejor la propuesta y percibe más cuidado sin tener que aprender una interfaz nueva, la mejora cumple su propósito.
+
+
+## 15. Accesibilidad cotidiana y personas con poca experiencia digital
+- El texto corriente tendrá como objetivo 16–18 px en móvil y 16–18 px en escritorio; textos auxiliares no bajarán de 13 px salvo metadatos imprescindibles.
+- Los controles principales tendrán un área táctil mínima de 48 × 48 px; los controles pequeños deberán ampliarse en móvil.
+- Se ofrecerá un ajuste visible de tamaño de texto, sencillo, reversible y persistente en el dispositivo. No bloqueará el zoom del navegador.
+- Los nombres de botones describirán la acción; se evitarán iconos sin explicación y etiquetas técnicas.
+- Las preguntas desplegables usarán controles nativos accesibles, mostrarán una señal clara de apertura y podrán utilizarse con teclado y lector de pantalla.
+- No se dependerá de memoria, gestos ocultos ni instrucciones previas para navegar.
+- Los textos explicarán una idea por párrafo, usarán palabras habituales y evitarán abreviaturas técnicas.
+- Las mejoras de accesibilidad no deben infantilizar el lenguaje ni reducir la identidad editorial.
+
+## 16. Seguridad, mantenimiento y versiones estables
+- Cada versión pública debe tener una versión coherente en HTML, motor, catálogo, manifiesto, caché, documentación y pruebas.
+- El Service Worker usará una caché nueva por versión; solo precargará recursos del mismo origen y solo almacenará respuestas exitosas.
+- Las páginas de navegación se actualizarán primero desde la red y usarán una copia local únicamente si no hay conexión. Los recursos estáticos podrán servirse desde la caché versionada.
+- Una instalación incompleta de una nueva versión no debe desplazar la versión activa. El Service Worker anterior permanece como respaldo hasta que el nuevo complete su instalación.
+- Los cambios deben pasar revisión de sintaxis, catálogo, accesibilidad estructural, enlaces externos, manifiesto y paquete offline antes de publicarse.
+- No incluir claves API, contraseñas, tokens, datos personales ni secretos en HTML, JavaScript, repositorios públicos o archivos descargables.
+- Los enlaces externos que abran otra pestaña deben usar rel="noopener noreferrer".
+- El Service Worker solo interceptará solicitudes GET del mismo origen; nunca interceptará formularios ni tráfico de terceros.
+- No agregar rastreadores, analítica personal ni permisos de cámara/micrófono. La ubicación seguirá siendo voluntaria y solicitada por acción explícita.
+- Documentar limitaciones de GitHub Pages: las cabeceras HTTP de seguridad no se configuran desde un archivo del repositorio; no prometer CSP, HSTS o X-Frame-Options sin un servidor que permita configurarlas.
+- Mantener instrucciones de actualización y reversión. Si una versión falla, revertir al último commit estable y publicar una nueva versión corregida; nunca borrar la referencia estable.
+- Una versión solo se declara estable cuando los workflows pasan y la página pública responde con los recursos nuevos. La revisión visual en teléfono real sigue siendo obligatoria antes de afirmar accesibilidad completa.

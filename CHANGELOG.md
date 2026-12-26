@@ -1,3 +1,13 @@
+## 4.34 · Memoria clara, lectura accesible y mantenimiento estable
+- La sección histórica se convierte en cuatro curiosidades breves, desplegables y atribuidas a fuentes municipales.
+- Se explica con ejemplos documentados el sentido de “De muchos pueblos, un pueblo”.
+- Se cuenta el papel del agua, las primeras cosechas de papa y la producción comunitaria actual.
+- Se suma un ajuste simple de tamaño de texto, persistente en el dispositivo, con botones A− y A+.
+- Se elevan tamaños base de lectura, etiquetas, navegación y zonas táctiles.
+- Se corrige y versiona la caché offline como ocarina-movil-v434; se incorpora el módulo de accesibilidad al paquete esencial.
+- Se refuerzan controles de seguridad y validaciones automáticas, se documentan límites reales de GitHub Pages y el procedimiento de versiones estables.
+- La Ley Mundial de Diseño y Evolución sube a 1.4.
+
 ## 4.33 · Edición integral de acabado profesional
 - Se incorpora una capa visual profesional independiente, con mayor precisión tipográfica, jerarquía, ritmo, superficies y estados de interacción.
 - Se refinan portada, secciones, tarjetas, biblioteca, memoria territorial, dedicatoria, contacto, navegación inferior y reproductor.

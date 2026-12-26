@@ -24,6 +24,7 @@ jobs:
       - name: Revisar sintaxis
         run: |
           node --check app.js
+          node --check modules/accessibility.js
           node --check modules/radio.js
           node --check modules/discovery.js
           node --check projects.js
@@ -43,4 +44,6 @@ jobs:
           test -s 404.html
           test -s assets/icon.svg
           test -s assets/rosa-benita-bustos.jpg
+          test -s SECURITY.md
+          test -s .github/dependabot.yml
           echo "Estructura pública completa."
