@@ -83,7 +83,7 @@ assert.ok(html.includes('solo se comparten con OpenStreetMap si abrís el mapa')
 assert.ok(sw.includes('ocarina-movil-v444'),'La caché debe tener una clave nueva para la versión 4.44.');
 
 assert.ok(html.includes('Un desarrollo de')&&html.includes('Universo Ocarina')&&html.includes('footerYear')&&html.includes('footer-version'),'El pie institucional debe mostrar autoría, origen y versión.');
-assert.ok(html.includes('Contacto por WhatsApp')&&html.includes('Compartir por WhatsApp'),'Deben estar disponibles contacto y difusión por WhatsApp.');
+assert.ok(html.includes('Contacto por WhatsApp')&&html.includes('Compartir esta página por WhatsApp'),'Deben estar disponibles contacto y difusión por WhatsApp.');
 assert.ok(app.includes("document.querySelector('link[rel=\"canonical\"]')")&&app.includes("url:canonicalUrl")&&app.includes("writeText(canonicalUrl)"),'Compartir debe utilizar el enlace canónico sin anclas.');
 assert.ok(privacy.includes('V 4.44')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
 assert.ok(web.includes('no implica adhesión institucional ni política')&&web.includes('Una selección editorial'),'La webgrafía debe explicar su criterio y su atribución.');
