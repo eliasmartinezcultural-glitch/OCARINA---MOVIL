@@ -1,0 +1,170 @@
+/* Ocarina Móvil 4.53 · Paleta viva Terruño + Tecnología
+   Familias cromáticas: arcilla, greda, vid, jarilla, agua, cielo, índigo y cobre.
+   La diversidad vive en superficies y acentos; la lectura conserva contraste AA. */
+:root{
+ --palette-terracotta:#c66f4d;--palette-clay:#a95338;--palette-ochre:#d5a34e;
+ --palette-vine:#76945d;--palette-sage:#9db18a;--palette-river:#4e91a2;
+ --palette-sky:#79b9d8;--palette-indigo:#526c9d;--palette-copper:#cf9566;
+ --palette-paper:#ead8bd;--palette-ink:#f7eee1;
+ --palette-glow:rgba(121,185,216,.18);
+}
+html:not([data-theme="light"]) body{
+ background:
+ radial-gradient(ellipse at 4% 9%,rgba(198,111,77,.13),transparent 30rem),
+ radial-gradient(ellipse at 94% 24%,rgba(78,145,162,.15),transparent 34rem),
+ radial-gradient(ellipse at 72% 78%,rgba(118,148,93,.10),transparent 32rem),
+ linear-gradient(180deg,#24180f 0%,#302116 35%,#202b2a 68%,#1d1b1a 100%);
+}
+html:not([data-theme="light"]) .topbar{
+ background:linear-gradient(100deg,rgba(42,27,20,.96),rgba(25,43,48,.96),rgba(37,31,24,.96));
+ border-bottom-color:rgba(207,149,102,.34)
+}
+html:not([data-theme="light"]) .brand-symbol{color:#83c4e4;text-shadow:0 0 22px rgba(121,185,216,.35)}
+html:not([data-theme="light"]) .version-chip{color:#f0c48c;border-color:rgba(213,163,78,.48);background:rgba(213,163,78,.12)}
+html:not([data-theme="light"]) .reading-tools{
+ background:linear-gradient(100deg,#39291f,#263a3c 48%,#343023);
+ border-bottom-color:rgba(207,149,102,.28)
+}
+html:not([data-theme="light"]) .hero{
+ background:
+ radial-gradient(ellipse at 82% 38%,rgba(78,145,162,.30),transparent 34%),
+ radial-gradient(ellipse at 8% 88%,rgba(198,111,77,.24),transparent 38%),
+ radial-gradient(ellipse at 48% 4%,rgba(213,163,78,.13),transparent 42%),
+ linear-gradient(116deg,#4a2c20 0%,#2b2019 43%,#172f3a 100%)
+}
+html:not([data-theme="light"]) .hero h1 em,
+html:not([data-theme="light"]) .section-heading h2 em,
+html:not([data-theme="light"]) .history-card h2 em,
+html:not([data-theme="light"]) .contact-section h2 em{
+ color:#9dd1e8;text-shadow:0 5px 28px rgba(121,185,216,.18)
+}
+html:not([data-theme="light"]) .hero .eyebrow,
+html:not([data-theme="light"]) .section-heading .eyebrow{color:#e6bd83}
+html:not([data-theme="light"]) .hero-live{color:#a8c98d}
+html:not([data-theme="light"]) .primary-action,
+html:not([data-theme="light"]) .contact-action{
+ background:linear-gradient(110deg,#d5a34e 0%,#c66f4d 48%,#5b9eb3 100%);
+ border-color:rgba(242,213,169,.55);color:#211a15;
+ box-shadow:0 10px 30px rgba(198,111,77,.2),0 5px 20px rgba(78,145,162,.13)
+}
+html:not([data-theme="light"]) .tools-section{
+ background:radial-gradient(ellipse at 5% 12%,rgba(118,148,93,.15),transparent 35%),linear-gradient(145deg,#2c281e,#25332f 58%,#202a35)
+}
+html:not([data-theme="light"]) .gift-section{
+ background:radial-gradient(ellipse at 8% 10%,rgba(213,163,78,.18),transparent 32%),radial-gradient(ellipse at 96% 78%,rgba(78,145,162,.18),transparent 35%),linear-gradient(145deg,#3b291e,#29251f 48%,#1e3034)
+}
+html:not([data-theme="light"]) .discover-section{
+ background:radial-gradient(ellipse at 90% 8%,rgba(82,108,157,.22),transparent 34%),linear-gradient(155deg,#252a31,#26352f 55%,#2b241f)
+}
+html:not([data-theme="light"]) .tool-card,
+html:not([data-theme="light"]) .gift-card,
+html:not([data-theme="light"]) .universe-card,
+html:not([data-theme="light"]) .work-card{
+ border-color:rgba(207,149,102,.36);
+ background:linear-gradient(145deg,rgba(91,62,43,.97),rgba(39,47,43,.98) 58%,rgba(34,48,59,.98));
+ box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,238,214,.06)
+}
+html:not([data-theme="light"]) .tool-card:nth-child(4n+2),
+html:not([data-theme="light"]) .gift-card:nth-child(4n+2),
+html:not([data-theme="light"]) .universe-card:nth-child(4n+2){background:linear-gradient(145deg,#344b43,#293b43 60%,#382c24)}
+html:not([data-theme="light"]) .tool-card:nth-child(4n+3),
+html:not([data-theme="light"]) .gift-card:nth-child(4n+3),
+html:not([data-theme="light"]) .universe-card:nth-child(4n+3){background:linear-gradient(145deg,#55402c,#3c342b 58%,#303d3b)}
+html:not([data-theme="light"]) .tool-icon,.universe-symbol{
+ border-color:rgba(121,185,216,.4);background:linear-gradient(145deg,rgba(78,145,162,.25),rgba(213,163,78,.13));color:#b9def0
+}
+html:not([data-theme="light"]) .tool-copy,
+html:not([data-theme="light"]) .gift-card p,
+html:not([data-theme="light"]) .universe-card p,
+html:not([data-theme="light"]) .work-copy p{color:#e3d2bd}
+html:not([data-theme="light"]) .tool-card>b,
+html:not([data-theme="light"]) .gift-link,
+html:not([data-theme="light"]) .universe-card>b,
+html:not([data-theme="light"]) .work-copy>b,
+html:not([data-theme="light"]) .work-copy a{color:#a9d8ec}
+html:not([data-theme="light"]) .history-card,
+html:not([data-theme="light"]) .dedication-card{
+ background:radial-gradient(ellipse at 95% 5%,rgba(78,145,162,.22),transparent 40%),radial-gradient(ellipse at 5% 100%,rgba(198,111,77,.18),transparent 42%),linear-gradient(145deg,#59402c,#30251d 62%,#26343a);
+ border-color:rgba(213,163,78,.38)
+}
+html:not([data-theme="light"]) .contact-section{
+ background:radial-gradient(ellipse at 12% 8%,rgba(198,111,77,.17),transparent 36%),radial-gradient(ellipse at 88% 0,rgba(78,145,162,.18),transparent 42%),linear-gradient(180deg,transparent,#252d2a)
+}
+html:not([data-theme="light"]) .bottom-nav{
+ background:linear-gradient(100deg,rgba(43,30,23,.97),rgba(29,48,49,.97),rgba(39,32,25,.97));
+ border-color:rgba(207,149,102,.35)
+}
+html:not([data-theme="light"]) .radio-dock-pro{
+ background:linear-gradient(120deg,rgba(65,43,30,.97),rgba(31,53,57,.97));
+ border-color:rgba(121,185,216,.5)
+}
+html[data-theme="light"]{
+ --white:#303b38;--muted:#596b65;--line:rgba(112,91,66,.25);
+ --cyan:#416f89;--blue:#527d9a;--mint:#66845b;
+ --copper:#a65e42;--sand:#d6b58d;
+ --palette-terracotta:#b85f43;--palette-clay:#914a36;--palette-ochre:#a8792d;
+ --palette-vine:#58784d;--palette-sage:#718d68;--palette-river:#3f778a;
+ --palette-sky:#4e829f;--palette-indigo:#4d5f8b;--palette-copper:#a96d45;
+}
+html[data-theme="light"] body{
+ background:
+ radial-gradient(ellipse at 3% 8%,rgba(205,139,99,.25),transparent 31rem),
+ radial-gradient(ellipse at 94% 22%,rgba(115,158,166,.25),transparent 34rem),
+ radial-gradient(ellipse at 58% 82%,rgba(158,178,132,.19),transparent 32rem),
+ linear-gradient(180deg,#f6eee2 0%,#e9e0d1 42%,#e4e9e2 72%,#f3eadc 100%);
+ color:#303b38
+}
+html[data-theme="light"] .topbar{background:linear-gradient(100deg,rgba(247,239,226,.97),rgba(226,235,229,.97),rgba(241,226,209,.97));border-bottom-color:rgba(146,105,75,.28)}
+html[data-theme="light"] .reading-tools{background:linear-gradient(100deg,#e9d7c5,#dce8e3 52%,#e8dfca);border-bottom-color:rgba(146,105,75,.25)}
+html[data-theme="light"] .hero{
+ background:
+ radial-gradient(ellipse at 83% 36%,rgba(120,173,190,.48),transparent 35%),
+ radial-gradient(ellipse at 7% 88%,rgba(211,150,111,.43),transparent 39%),
+ radial-gradient(ellipse at 48% 0,rgba(220,184,112,.24),transparent 42%),
+ linear-gradient(116deg,#e7c9ad 0%,#f1e5d3 43%,#d7e5df 100%)
+}
+html[data-theme="light"] .hero h1 em,
+html[data-theme="light"] .section-heading h2 em,
+html[data-theme="light"] .history-card h2 em,
+html[data-theme="light"] .contact-section h2 em{
+ background:linear-gradient(100deg,#9c5a40 0%,#557f8d 55%,#6c8257 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+html[data-theme="light"] .hero .eyebrow,
+html[data-theme="light"] .section-heading .eyebrow{color:#72523e}
+html[data-theme="light"] .hero-description{color:#394d4b}
+html[data-theme="light"] .hero-live{color:#4e714a}
+html[data-theme="light"] .hero-actions .primary-action,
+html[data-theme="light"] .contact-action{
+ background:linear-gradient(110deg,#c98a55 0%,#b86b4b 48%,#5d91a1 100%);
+ color:#fffaf2;border-color:rgba(119,83,57,.35);
+ box-shadow:0 9px 24px rgba(147,92,61,.18)
+}
+html[data-theme="light"] .tools-section{background:radial-gradient(ellipse at 5% 10%,rgba(157,180,133,.30),transparent 35%),linear-gradient(145deg,#e6e7d9,#e1e8df 55%,#e9ddca)}
+html[data-theme="light"] .gift-section{background:radial-gradient(ellipse at 8% 10%,rgba(221,177,115,.30),transparent 34%),radial-gradient(ellipse at 96% 80%,rgba(111,158,174,.25),transparent 38%),linear-gradient(145deg,#eee0ca,#e9e5d9 55%,#dce8e2)}
+html[data-theme="light"] .discover-section{background:radial-gradient(ellipse at 90% 8%,rgba(132,151,190,.25),transparent 34%),linear-gradient(155deg,#e4e5e2,#e0e8e0 55%,#eee0d1)}
+html[data-theme="light"] .tool-card,
+html[data-theme="light"] .gift-card,
+html[data-theme="light"] .universe-card,
+html[data-theme="light"] .work-card{
+ background:linear-gradient(145deg,#fff8ed,#eee2d2 55%,#e3ebe5);
+ border-color:rgba(133,103,76,.32);
+ box-shadow:0 12px 28px rgba(79,67,50,.09),inset 0 1px #fffdf8
+}
+html[data-theme="light"] .tool-card:nth-child(4n+2),
+html[data-theme="light"] .gift-card:nth-child(4n+2),
+html[data-theme="light"] .universe-card:nth-child(4n+2){background:linear-gradient(145deg,#edf1e6,#e0e9e3 60%,#f0dfcf)}
+html[data-theme="light"] .tool-card:nth-child(4n+3),
+html[data-theme="light"] .gift-card:nth-child(4n+3),
+html[data-theme="light"] .universe-card:nth-child(4n+3){background:linear-gradient(145deg,#f3e2d2,#e9e5d8 58%,#dce8e8)}
+html[data-theme="light"] .tool-card h3,html[data-theme="light"] .gift-card h3,html[data-theme="light"] .universe-card h3,html[data-theme="light"] .work-copy h3{color:#303b38}
+html[data-theme="light"] .tool-copy,html[data-theme="light"] .gift-card p,html[data-theme="light"] .universe-card p,html[data-theme="light"] .work-copy p{color:#455650}
+html[data-theme="light"] .tool-card>b,html[data-theme="light"] .gift-link,html[data-theme="light"] .universe-card>b,html[data-theme="light"] .work-copy>b,html[data-theme="light"] .work-copy a{color:#365f78}
+html[data-theme="light"] .history-card,html[data-theme="light"] .dedication-card{background:radial-gradient(ellipse at 95% 5%,rgba(116,165,178,.25),transparent 40%),radial-gradient(ellipse at 5% 100%,rgba(204,140,101,.2),transparent 42%),linear-gradient(145deg,#fff5e7,#e9dfd0 62%,#dce8e4);border-color:rgba(137,103,74,.36)}
+html[data-theme="light"] .contact-section{background:radial-gradient(ellipse at 12% 8%,rgba(205,139,99,.22),transparent 36%),radial-gradient(ellipse at 88% 0,rgba(116,165,178,.22),transparent 42%),linear-gradient(180deg,transparent,#e8e6da)}
+html[data-theme="light"] .bottom-nav{background:linear-gradient(100deg,rgba(246,236,222,.98),rgba(224,235,228,.98),rgba(242,226,209,.98));border-color:rgba(146,105,75,.3)}
+html[data-theme="light"] .radio-dock-pro{background:linear-gradient(120deg,rgba(255,246,233,.98),rgba(225,237,231,.98));border-color:rgba(83,127,147,.4)}
+/* Los paneles de texto mantienen tinta oscura en superficies claras y marfil en oscuras. */
+html[data-theme="light"] :is(.tool-card,.gift-card,.universe-card,.work-card,.history-card,.dedication-card) :is(p,small,.tool-copy,.gift-credit,.gift-status){color:#455650}
+html:not([data-theme="light"]) :is(.tool-card,.gift-card,.universe-card,.work-card,.history-card,.dedication-card) :is(p,small,.tool-copy,.gift-credit,.gift-status){color:#e3d2bd}
+@media(prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
