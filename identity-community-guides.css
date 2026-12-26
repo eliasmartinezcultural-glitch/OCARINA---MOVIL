@@ -1,0 +1,40 @@
+/* Ocarina Móvil 4.47 · Guías cotidianas para residentes y visitantes.
+   Una capa visual liviana: papel, arcilla y azul de orientación. */
+.community-guides{margin:30px 0 0;padding:28px 0 4px;border-top:1px solid rgba(213,167,125,.22)}
+.community-guides-heading{max-width:720px;margin:0 0 18px}
+.community-guides-heading h3{margin:4px 0 8px;color:#f2e2cf;font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.025em}
+.community-guides-heading h3 em{color:#c99870;font-style:normal}
+.community-guides-heading>p:last-child{max-width:62ch;margin:0;color:#d2c1ad;font-size:14px;line-height:1.65}
+.community-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.community-guide{position:relative;display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid rgba(213,167,125,.28);border-radius:19px;background:linear-gradient(145deg,rgba(183,122,77,.15),rgba(18,39,55,.72)),repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,255,255,.012) 14px,transparent 15px 28px);box-shadow:inset 0 1px rgba(255,246,231,.08),0 12px 28px rgba(0,0,0,.13);overflow:hidden}
+.community-guide:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#c28b61,#86b8d7);opacity:.9}
+.community-guide-visitors:before{background:linear-gradient(180deg,#8cb6c5,#c28b61)}
+.community-guide-label{display:inline-flex;align-self:flex-start;margin:0 0 11px;padding:6px 9px;border:1px solid rgba(213,167,125,.32);border-radius:999px;color:#e5c39e;font-size:10px;font-weight:900;letter-spacing:.09em}
+.community-guide h4{margin:0 0 7px;color:#fff0df;font-size:clamp(19px,2.2vw,23px);line-height:1.25}
+.community-guide>p{margin:0 0 15px;color:#d7c6b3;font-size:13px;line-height:1.6}
+.community-guide-links{display:grid;gap:0;margin-top:auto}
+.community-guide-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 2px;border-top:1px solid rgba(213,167,125,.19);color:#f0dfcc;text-decoration:none}
+.community-guide-links a span{display:grid;gap:3px;min-width:0}
+.community-guide-links strong{font-size:14px;line-height:1.35}
+.community-guide-links small{color:#cdbba6;font-size:12px;line-height:1.45}
+.community-guide-links b{flex:0 0 32px;display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(137,190,222,.34);border-radius:10px;background:rgba(52,119,158,.16);color:#a9d4ef;font-size:15px}
+.community-guide-links a:hover strong,.community-guide-links a:focus-visible strong{color:#a9d4ef}
+.community-guide-links a:focus-visible{outline:2px solid #a9d4ef;outline-offset:3px;border-radius:7px}
+.community-guides-note{max-width:85ch;margin:13px 2px 0;color:#bfae9a;font-size:12px;line-height:1.6}
+html[data-theme="light"] .community-guides{border-top-color:rgba(126,103,78,.24)}
+html[data-theme="light"] .community-guides-heading h3{color:#354143}
+html[data-theme="light"] .community-guides-heading h3 em{color:#9b704f}
+html[data-theme="light"] .community-guides-heading>p:last-child{color:#647174}
+html[data-theme="light"] .community-guide{background:linear-gradient(145deg,rgba(255,251,244,.98),rgba(232,224,211,.98)),repeating-linear-gradient(0deg,transparent 0 13px,rgba(143,119,91,.025) 14px,transparent 15px 28px);border-color:rgba(151,124,93,.3);box-shadow:inset 0 1px #fff,0 12px 28px rgba(74,61,45,.08)}
+html[data-theme="light"] .community-guide-label{color:#82664c;border-color:rgba(151,124,93,.34)}
+html[data-theme="light"] .community-guide h4{color:#354143}
+html[data-theme="light"] .community-guide>p{color:#647174}
+html[data-theme="light"] .community-guide-links a{border-top-color:rgba(151,124,93,.22);color:#354143}
+html[data-theme="light"] .community-guide-links small{color:#657174}
+html[data-theme="light"] .community-guide-links b{color:#4f7489;border-color:rgba(96,139,159,.32);background:rgba(116,157,176,.13)}
+html[data-theme="light"] .community-guide-links a:hover strong,html[data-theme="light"] .community-guide-links a:focus-visible strong{color:#416f89}
+html[data-theme="light"] .community-guides-note{color:#6e7068}
+@media(max-width:680px){.community-guide-grid{grid-template-columns:1fr;gap:12px}.community-guide{padding:18px}.community-guides{margin-top:24px;padding-top:23px}}
+@media(max-width:360px){.community-guide{padding:16px}.community-guide-links strong{font-size:13px}.community-guide-links small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.community-guide-links a,.community-guide-links b{transition:none!important}}
+@media(prefers-contrast:more){.community-guide,.community-guide-links a{border-color:currentColor}.community-guide>p,.community-guide-links small,.community-guides-note{color:inherit}}

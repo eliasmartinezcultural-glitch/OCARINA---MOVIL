@@ -37,13 +37,14 @@
 <link rel="stylesheet" href="identity-interaction-quality.css">
 <link rel="stylesheet" href="identity-final-credits.css">
 <link rel="stylesheet" href="identity-pastel-theme.css">
+<link rel="stylesheet" href="identity-community-guides.css">
 </head>
-<body data-build="4.46">
+<body data-build="4.47">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="network-status" id="networkStatus" role="status" aria-live="polite" hidden></div>
 <header class="topbar">
 <a class="brand" href="#inicio" aria-label="Ocarina Móvil, inicio"><span class="brand-symbol">o<span>.</span></span><span class="brand-name">OCARINA<small>MÓVIL</small></span></a>
-<div class="top-actions"><span class="version-chip" id="topVersion" title="Versión actual">V 4.46</span><button class="install-button" id="installBtn" type="button">Instalar</button><button class="share-button" id="shareBtn" type="button" aria-label="Compartir Ocarina Móvil" title="Compartir Ocarina Móvil">↗</button></div>
+<div class="top-actions"><span class="version-chip" id="topVersion" title="Versión actual">V 4.47</span><button class="install-button" id="installBtn" type="button">Instalar</button><button class="share-button" id="shareBtn" type="button" aria-label="Compartir Ocarina Móvil" title="Compartir Ocarina Móvil">↗</button></div>
 </header>
 <div class="reading-tools" role="region" aria-label="Preferencias de visualización">
 <span class="reading-tools-label">Tamaño del texto</span>
@@ -66,7 +67,32 @@
 <button class="tool-card" id="showRadio" type="button"><span class="tool-icon">♫</span><span class="tool-title">Ocarina Radio</span><span class="tool-copy">Historias, personas y territorio.</span><b>Abrir reproductor <i>▶</i></b></button>
 <div class="tool-card"><span class="tool-icon">◎</span><span class="tool-title">¿Dónde estoy?</span><span class="tool-copy">Tu ubicación se solicita únicamente al tocar Ubicarme. Ocarina no envía ni guarda tus coordenadas; solo se comparten con OpenStreetMap si abrís el mapa.</span><button class="tool-link location-action" id="locateMe" type="button">Ubicarme <b>⌖</b></button><p class="location-result" id="locationResult" role="status" aria-live="polite">Se solicita tu permiso al tocar el botón.</p><a class="location-map" id="locationMapLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver en el mapa ↗</a></div>
 </div>
-</section><section class="gift-section section-pad" id="regalos"><div class="section-heading"><div><p class="eyebrow">BIBLIOTECA DIGITAL · VERSIÓN 4.46</p><h2>Documentos del <em>Chañar.</em></h2></div><p class="section-intro">Cinco documentos completos sobre San Patricio del Chañar, conservados en sus fuentes originales. Ocarina identifica autores, instituciones y fechas; no modifica ni fabrica los materiales.</p></div><div class="gift-grid" id="giftGrid" aria-label="Documentos disponibles"></div><p class="gift-note">✳ Materiales gratuitos, con procedencia y créditos.</p></section><section class="curiosity-game-section section-pad" id="curiosidades"><div class="section-heading"><div><p class="eyebrow">ARCADE CHAÑARENSE · HISTORIAS EN UN TOQUE</p><h2>Una curiosidad,<br><em>cada vez.</em></h2></div><p class="section-intro">Pequeños descubrimientos sobre nuestro pueblo, su gente, sus chacras y sus paisajes.</p></div><div class="curiosity-game" id="curiosityGame" aria-label="Juego de curiosidades de San Patricio del Chañar"><div class="curiosity-game-top"><div class="curiosity-game-brand"><span aria-hidden="true">✦</span> MODO DESCUBRIMIENTO</div><span class="curiosity-game-counter" id="curiosityCounter" aria-live="polite">55 curiosidades para descubrir</span></div><div class="curiosity-game-screen" aria-live="polite" aria-atomic="true"><span class="curiosity-game-category" id="curiosityCategory">San Patricio del Chañar</span><h3 id="curiosityTitle">Hay mucho por descubrir.</h3><p id="curiosityCopy">Cada toque abre una pequeña ventana a la historia, la naturaleza y la vida de nuestro pueblo.</p><a class="curiosity-game-source" id="curiositySource" href="https://sanpatricio.gob.ar/identidad" target="_blank" rel="noopener noreferrer" hidden>Fuente municipal ↗</a></div><div class="curiosity-game-actions"><button class="curiosity-game-button" id="curiosityNext" type="button"><span aria-hidden="true">▶</span> Descubrir curiosidad</button></div><p class="curiosity-game-foot">Una curiosidad por vez. Sin apuro, sin preguntas y sin repetir hasta recorrer toda la colección.</p></div></section>
+<div class="community-guides" id="communityGuides">
+ <div class="community-guides-heading"><p class="eyebrow">UNA GUÍA PARA CADA NECESIDAD</p><h3>Conocer y vivir <em>el Chañar.</em></h3><p>Dos caminos simples para encontrar información local sin repetir directorios ni llenar la página de botones.</p></div>
+ <div class="community-guide-grid">
+  <article class="community-guide community-guide-neighbors">
+   <span class="community-guide-label">PARA QUIENES VIVEN ACÁ</span><h4>Soy vecino o vecina</h4>
+   <p>Accesos prácticos a servicios, trámites y documentos que ayudan a resolver gestiones cotidianas.</p>
+   <div class="community-guide-links">
+    <a href="https://eliasmartinezcultural-glitch.github.io/chanar-hub/" target="_blank" rel="noopener noreferrer"><span><strong>Chañar HUB</strong><small>Contactos, servicios y lugares útiles.</small></span><b>↗</b></a>
+    <a href="https://www.sanpatricio.gob.ar/tramites" target="_blank" rel="noopener noreferrer"><span><strong>Trámites municipales</strong><small>Gestiones y consultas del municipio.</small></span><b>↗</b></a>
+    <a href="https://boficial.neuquen.gov.ar/Boletines/bo04021302862a.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Carta Orgánica Municipal</strong><small>Documento institucional de referencia.</small></span><b>↗</b></a>
+   </div>
+  </article>
+  <article class="community-guide community-guide-visitors">
+   <span class="community-guide-label">PARA QUIENES NOS VISITAN</span><h4>Estoy de visita</h4>
+   <p>Ideas para descubrir el paisaje, la producción, los espacios públicos y la identidad local.</p>
+   <div class="community-guide-links">
+    <a href="https://www.sanpatricio.gob.ar/quehacer" target="_blank" rel="noopener noreferrer"><span><strong>Qué hacer</strong><small>Bodegas, circuitos agroturísticos y naturaleza.</small></span><b>↗</b></a>
+    <a href="https://www.sanpatricio.gob.ar/nuestra" target="_blank" rel="noopener noreferrer"><span><strong>Conocer la ciudad</strong><small>Balneario, chacras, espacios culturales y miradores.</small></span><b>↗</b></a>
+    <a href="https://sanpatricio.gob.ar/llegar" target="_blank" rel="noopener noreferrer"><span><strong>Cómo llegar</strong><small>Ubicación y accesos a San Patricio del Chañar.</small></span><b>↗</b></a>
+    <a href="https://eliasmartinezcultural-glitch.github.io/OCARINA-WILD/" target="_blank" rel="noopener noreferrer"><span><strong>Ocarina Wild</strong><small>Fauna, flora y ambientes del territorio.</small></span><b>↗</b></a>
+   </div>
+  </article>
+ </div>
+ <p class="community-guides-note">Los enlaces municipales y los proyectos de Ocarina se abren en una nueva pestaña. Horarios, temporadas y disponibilidad pueden cambiar: confirmá la información con cada lugar antes de trasladarte.</p>
+</div>
+</section><section class="gift-section section-pad" id="regalos"><div class="section-heading"><div><p class="eyebrow">BIBLIOTECA DIGITAL · VERSIÓN 4.47</p><h2>Documentos del <em>Chañar.</em></h2></div><p class="section-intro">Cinco documentos completos sobre San Patricio del Chañar, conservados en sus fuentes originales. Ocarina identifica autores, instituciones y fechas; no modifica ni fabrica los materiales.</p></div><div class="gift-grid" id="giftGrid" aria-label="Documentos disponibles"></div><p class="gift-note">✳ Materiales gratuitos, con procedencia y créditos.</p></section><section class="curiosity-game-section section-pad" id="curiosidades"><div class="section-heading"><div><p class="eyebrow">ARCADE CHAÑARENSE · HISTORIAS EN UN TOQUE</p><h2>Una curiosidad,<br><em>cada vez.</em></h2></div><p class="section-intro">Pequeños descubrimientos sobre nuestro pueblo, su gente, sus chacras y sus paisajes.</p></div><div class="curiosity-game" id="curiosityGame" aria-label="Juego de curiosidades de San Patricio del Chañar"><div class="curiosity-game-top"><div class="curiosity-game-brand"><span aria-hidden="true">✦</span> MODO DESCUBRIMIENTO</div><span class="curiosity-game-counter" id="curiosityCounter" aria-live="polite">55 curiosidades para descubrir</span></div><div class="curiosity-game-screen" aria-live="polite" aria-atomic="true"><span class="curiosity-game-category" id="curiosityCategory">San Patricio del Chañar</span><h3 id="curiosityTitle">Hay mucho por descubrir.</h3><p id="curiosityCopy">Cada toque abre una pequeña ventana a la historia, la naturaleza y la vida de nuestro pueblo.</p><a class="curiosity-game-source" id="curiositySource" href="https://sanpatricio.gob.ar/identidad" target="_blank" rel="noopener noreferrer" hidden>Fuente municipal ↗</a></div><div class="curiosity-game-actions"><button class="curiosity-game-button" id="curiosityNext" type="button"><span aria-hidden="true">▶</span> Descubrir curiosidad</button></div><p class="curiosity-game-foot">Una curiosidad por vez. Sin apuro, sin preguntas y sin repetir hasta recorrer toda la colección.</p></div></section>
 <section class="discover-section section-pad" id="trabajo">
 <div class="section-heading"><div><p class="eyebrow">EL ECOSISTEMA OCARINA</p><h2>Ideas que toman <em>forma.</em></h2></div><p class="section-intro">Proyectos digitales, culturales y audiovisuales creados desde Ocarina. Cada espacio tiene su propio propósito.</p></div>
 <div class="discovery-tools" role="search" aria-label="Explorar contenidos de Ocarina">
@@ -108,7 +134,7 @@
 <a href="./privacidad.html">Privacidad</a>
 <a href="https://www.instagram.com/ocarina_producciones.spch/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
 </div>
-<div class="footer-bottom"><span>© <span id="footerYear">2026</span> Ocarina Producciones</span><span>San Patricio del Chañar · Neuquén</span><span class="footer-version">Ocarina Móvil · V 4.46</span></div>
+<div class="footer-bottom"><span>© <span id="footerYear">2026</span> Ocarina Producciones</span><span>San Patricio del Chañar · Neuquén</span><span class="footer-version">Ocarina Móvil · V 4.47</span></div>
 <span id="appVersion" hidden></span>
 </footer>
 <script src="core.js" defer></script><script src="modules/accessibility.js" defer></script><script src="projects.js" defer></script><script src="modules/navigation.js" defer></script><script src="modules/radio.js" defer></script><script src="modules/tools.js" defer></script><script src="app.js" defer></script><script src="modules/discovery.js" defer></script>

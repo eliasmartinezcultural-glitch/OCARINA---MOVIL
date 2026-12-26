@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.13 · Actualizada para Ocarina Móvil 4.46**
+**Documento rector · Versión 1.14 · Actualizada para Ocarina Móvil 4.47**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -267,3 +267,16 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - La selección persistida debe aplicarse antes del primer pintado y actualizar también el color de interfaz del navegador. El tema por defecto continúa siendo Estándar oscuro.
 - Las capas decorativas, ilustraciones y visualizadores pueden adaptar filtros y matices, pero no deben cambiar la composición ni la legibilidad.
 - Cada nueva sección o estado interactivo debe probarse en ambos temas, incluido móvil, foco de teclado, contraste alto y movimiento reducido.
+
+
+## 20. Guías cotidianas para residentes y visitantes — versión 1.14
+- La portada ofrece dos recorridos claros: “Soy vecino o vecina” y “Estoy de visita”. La persona debe reconocer en segundos cuál le corresponde.
+- La guía para residentes enlaza Chañar HUB como directorio principal, el portal municipal de trámites y la Carta Orgánica. No replica teléfonos, horarios ni fichas de servicios que ya administra otro proyecto.
+- La guía para visitantes enlaza páginas oficiales municipales sobre actividades, espacios de la ciudad y cómo llegar; Ocarina Wild aporta el recorrido de naturaleza.
+- Cada enlace explica su destino antes del toque. No se publican horarios, precios, turnos, teléfonos ni disponibilidad sin verificación vigente.
+- Los datos municipales pueden cambiar. La interfaz debe advertir que se confirme la información con cada institución o prestador antes de trasladarse.
+- No se crea una agenda de eventos ni un mapa con puntos no verificados. Esas funciones requieren fuentes y mantenimiento editorial propios.
+- La nueva capa visual debe funcionar en Estándar y Pastel, conservar contraste AA, foco visible, objetivos táctiles de 48 px, lectura móvil y movimiento reducido.
+- Las guías no deben competir con la portada ni desplazar las herramientas existentes: ubicación voluntaria, radio, documentos, curiosidades y explorador de proyectos.
+
+**Criterio de aprobación:** una persona encuentra el recurso correcto en uno o dos toques, entiende quién publica la información y no confunde una referencia institucional con un dato actualizado en tiempo real.

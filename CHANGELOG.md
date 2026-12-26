@@ -1,3 +1,12 @@
+## 4.47 · Guías útiles para vivir y conocer el Chañar
+- Se organizan dos recorridos claros: “Soy vecino o vecina” y “Estoy de visita”.
+- La guía para residentes conecta con Chañar HUB, trámites municipales y Carta Orgánica; evita duplicar el directorio de servicios.
+- La guía para visitantes reúne información municipal sobre actividades, espacios de la ciudad y cómo llegar, además de Ocarina Wild.
+- Cada enlace identifica qué ofrece y abre su fuente; se aclara que horarios, temporadas y disponibilidad deben confirmarse antes de trasladarse.
+- Se conserva la ubicación voluntaria, los dos temas visuales y la navegación existente; no se agregan cuentas ni recolección de datos.
+- Se actualizan portada, núcleo, catálogo, manifiesto, caché offline, privacidad, validaciones y Ley Mundial de Diseño.
+- La publicación pública queda pendiente de una ejecución exitosa de GitHub Pages.
+
 ## 4.46 · Tema Pastel integrado de punta a punta
 - Se completan los fondos y detalles de la sección de curiosidades y del reproductor en modo de escucha ampliado.
 - El arte principal se adapta a la paleta clara sin cambiar la composición de la vista Estándar.
