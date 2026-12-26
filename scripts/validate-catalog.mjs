@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'4.34');
+assert.equal(data.OCARINA_VERSION,'4.35');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,5,'La biblioteca debe tener cinco documentos como máximo y los cinco seleccionados en esta edición.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
@@ -15,10 +15,12 @@ const expectedProjects={librito:'LIBRITO',wild:'OCARINA-WILD','chanar-hub':'chan
 for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA_UNIVERSES.find(x=>x.id===id);assert.equal(item.url,'https://eliasmartinezcultural-glitch.github.io/'+path+'/','Destino público inesperado: '+id);}
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),identity=read('identity-rural-tech.css'),professional=read('identity-professional.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
+const curiosityGame=read('modules/curiosity-game.js');
+assert.doesNotThrow(()=>new vm.Script(curiosityGame),'El módulo de curiosidades debe tener sintaxis válida.');
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js'),discovery=read('modules/discovery.js'),accessibility=read('modules/accessibility.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html'),security=read('SECURITY.md');
-assert.ok(html.includes('data-build="4.34"')&&html.includes('id="topVersion"')&&html.includes('V 4.34'));
+assert.ok(html.includes('data-build="4.35"')&&html.includes('id="topVersion"')&&html.includes('V 4.35'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -35,13 +37,13 @@ assert.ok(html.includes('playsinline')&&html.includes('identity-radio-experience
 assert.ok(html.includes('Proyectos y espacios digitales')&&html.includes('Producciones audiovisuales'),'La presentación del ecosistema debe separar proyectos y producciones.');
 assert.ok(html.includes('assets/ocarina-orbit.svg')&&read('assets/ocarina-orbit.svg').includes('CHACRAS · AGUA · MEMORIA'),'Falta ilustración territorial original.');
 assert.ok(html.includes('identity-rural-tech.css')&&identity.includes('--soil:#8a5b36')&&identity.includes('--electric:#258cff'),'Falta la identidad Terruño + Tecnología.');
-assert.ok(html.includes('De muchos pueblos,')&&html.includes('colonia japonesa')&&identity.includes('.hero-art'),'Falta el relato territorial o su tratamiento visual.');
+assert.ok(identity.includes('.hero-art')&&curiosityGame.includes('San Patricio del Chañar'),'Falta la identidad territorial o la colección local.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
 assert.ok(html.includes('assets/rosa-benita-bustos.jpg')&&read('assets/rosa-benita-bustos.jpg').length>1000,'Falta retrato de Rosa.');
 assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('\n')));
 
 assert.ok(!/partido político|policía|policial/i.test(webjs));
-for(const id of ['puentes','regalos','historia','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
+for(const id of ['puentes','regalos','curiosidades','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
 for(const id of ['locateMe','locationResult','showRadio','radioDock','radioReopen','workGrid','universeGrid','giftGrid'])assert.ok(html.includes('id="'+id+'"'));
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'IDs HTML duplicados.');
 assert.equal([...html.matchAll(/<section\b/g)].length,7,'Se esperan siete secciones principales.');
@@ -51,7 +53,7 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes('printBooklet'));
 assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
-assert.equal(manifest.version,'4.34');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
+assert.equal(manifest.version,'4.35');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 
 assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"')&&html.indexOf('src="app.js"')<html.indexOf('src="modules/discovery.js"'),'El módulo de descubrimiento debe cargarse después de la aplicación.');
@@ -62,29 +64,32 @@ assert.ok(html.includes('id="discoverySearch"')&&html.includes('data-discovery-f
 assert.ok(discovery.includes("core.modules.register('discovery'")&&discovery.includes('aria-pressed')&&discovery.includes('normalize('),'El buscador debe ser accesible, tolerar acentos y estar conectado al núcleo.');
 assert.ok(!app.includes('const audio=$')&&!app.includes("const nav=[...document.querySelectorAll('.nav-item')")&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
 assert.ok(!html.includes("agenda-contactos-chanar")&&!html.includes("Agenda de contactos"),"No deben quedar enlaces a la agenda retirada.");
-console.log("Ocarina Móvil 4.34 validado: documentos originales, créditos, límite de cinco y experiencia pública.");
+assert.ok(curiosityGame.includes('function shuffle()')&&curiosityGame.includes('position>=deck.length'),'La colección debe mezclarse y no repetir hasta completar la vuelta.');
+assert.ok((curiosityGame.match(/\"id\":\"chanar-/g)||[]).length>=50,'La colección debe contener al menos 50 curiosidades.');
+assert.ok(curiosityGame.includes('Fuente: ')&&curiosityGame.includes('curiosity-game-button'),'Faltan atribución de fuentes o botón principal.');
+console.log("Ocarina Móvil 4.35 validado: colección de curiosidades, fuentes atribuidas y experiencia pública.");
 
 const designLaw=read('DESIGN-LAW.md');
 assert.ok(designLaw.includes('Ley Mundial de Diseño y Evolución')&&designLaw.includes('Ley de no retroceso'),'Falta la ley mundial de diseño.');
 assert.ok(designLaw.includes('320 px')&&designLaw.includes('zoom del 200 %')&&designLaw.includes('WCAG AA'),'La ley debe establecer criterios verificables de pantalla y accesibilidad.');
 assert.ok(identity.includes('--soil-deep')&&identity.includes('@media(min-width:1100px)')&&identity.includes('prefers-contrast:more')&&identity.includes('prefers-reduced-motion:reduce'),'Falta el sistema visual reforzado o sus adaptaciones accesibles.');
-assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.34'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
+assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.35'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
 
 const detailing=read('identity-detailing.css');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
 assert.ok(detailing.includes('repeating-radial-gradient')&&detailing.includes('prefers-reduced-motion:reduce')&&detailing.includes('prefers-contrast:more'),'La capa de detalle debe incluir texturas y respetar accesibilidad.');
-assert.ok(html.includes('data-build="4.34"')&&html.includes('V 4.34'),'La versión 4.34 debe ser visible y coherente.');
+assert.ok(html.includes('data-build="4.35"')&&html.includes('V 4.35'),'La versión 4.35 debe ser visible y coherente.');
 
 assert.ok(html.includes('identity-professional.css')&&sw.includes('./identity-professional.css'),'La capa profesional debe estar enlazada y disponible offline.');
-assert.ok(professional.includes('OCARINA MÓVIL 4.34')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
+assert.ok(professional.includes('Sistema de acabado profesional')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
 assert.ok(professional.includes('.bottom-nav')&&professional.includes('.dedication-card')&&professional.includes('.radio-dock-pro'),'El acabado debe cubrir navegación, dedicatoria y radio.');
 
 assert.ok(html.includes('identity-accessibility.css')&&sw.includes('./identity-accessibility.css'),'La hoja de accesibilidad debe cargarse y estar disponible offline.');
 assert.ok(html.includes('id="readingDecrease"')&&html.includes('id="readingIncrease"')&&html.includes('id="readingStatus"'),'Faltan controles accesibles de tamaño de texto.');
 assert.ok(accessibility.includes("core.storage.get('ocarina-text-scale'")&&accessibility.includes("core.modules.register('accessibility'"),'El ajuste de lectura debe ser persistente y estar registrado.');
-assert.ok(html.includes('class="history-curiosity"')&&[...html.matchAll(/class="history-curiosity"/g)].length===4,'La memoria debe presentar cuatro curiosidades breves.');
-assert.ok(html.includes('1969')&&html.includes('1971')&&html.includes('Dique Ballester')&&html.includes('distintas variedades de papa'),'Faltan datos documentados en las curiosidades.');
-assert.ok(html.includes('rel="noopener noreferrer"')&&html.includes('history-source-note'),'Los enlaces externos deben estar protegidos y las curiosidades atribuidas.');
+assert.ok(html.includes('id="curiosityGame"')&&html.includes('id="curiosityNext"'),'La memoria debe presentar el juego de curiosidades de un solo botón.');
+assert.ok(curiosityGame.includes('1969')&&curiosityGame.includes('1971')&&curiosityGame.includes('Dique Ballester')&&curiosityGame.includes('distintas variedades de papa'),'Faltan datos documentados en la colección.');
+assert.ok(curiosityGame.includes('Fuente: ')&&curiosityGame.includes('noopener noreferrer'),'Los enlaces de fuentes deben estar protegidos y atribuidos.');
 assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js'),'La caché nueva debe incluir los recursos de accesibilidad.');
-assert.ok(!sw.includes('ocarina-movil-v432'),'No debe quedar una referencia a la caché anterior.');
+assert.ok(!sw.includes('ocarina-movil-v434')&&!sw.includes('ocarina-movil-v432'),'No deben quedar referencias a cachés anteriores.');
 assert.ok(security.includes('credenciales')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');

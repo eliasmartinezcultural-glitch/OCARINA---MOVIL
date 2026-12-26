@@ -174,3 +174,12 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Documentar limitaciones de GitHub Pages: las cabeceras HTTP de seguridad no se configuran desde un archivo del repositorio; no prometer CSP, HSTS o X-Frame-Options sin un servidor que permita configurarlas.
 - Mantener instrucciones de actualización y reversión. Si una versión falla, revertir al último commit estable y publicar una nueva versión corregida; nunca borrar la referencia estable.
 - Una versión solo se declara estable cuando los workflows pasan y la página pública responde con los recursos nuevos. La revisión visual en teléfono real sigue siendo obligatoria antes de afirmar accesibilidad completa.
+
+
+## 17. Curiosidades en formato de descubrimiento
+- La colección puede ser extensa, pero la interfaz pública muestra un único dato por vez y una sola acción principal.
+- Cada toque revela una curiosidad diferente; no se repite ninguna hasta recorrer la colección completa. Al comenzar una nueva vuelta se vuelve a mezclar el orden y se evita repetir inmediatamente la última curiosidad.
+- Los datos deben ser breves, valiosos, comprensibles y atribuibles a una fuente identificable. No se completan vacíos con leyendas inventadas ni se presentan recuerdos orales como hechos comprobados.
+- El panel de juego puede tener una paleta propia, claramente diferenciada de Terruño + Tecnología, siempre con contraste alto, lectura amplia, foco visible y controles táctiles de al menos 48 px.
+- No añadir registro, puntajes, preguntas, formularios ni controles secundarios si la propuesta es descubrir un dato con un toque.
+- La colección funciona localmente y también debe estar incluida en la caché offline versionada.

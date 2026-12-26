@@ -22,4 +22,5 @@ locateButton?.addEventListener('click',()=>{
 });
 function textContentSafe(node,value){node.textContent=value;}
 core.modules.register('tools',{hasGeolocation:Boolean(navigator.geolocation),locate:()=>locateButton?.click()});
+const curiosityScript=document.createElement('script');curiosityScript.src='./modules/curiosity-game.js';curiosityScript.dataset.curiosityGame='true';document.body.appendChild(curiosityScript);
 })();

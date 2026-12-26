@@ -1,3 +1,11 @@
+## 4.35 · Arcade de curiosidades del Chañar
+- La sección histórica se transforma en una experiencia de descubrimiento: un botón muestra una curiosidad por toque.
+- Se incorpora una colección inicial de 55 datos breves sobre historia, agua, chacras, producción, naturaleza y espacios comunitarios.
+- Cada dato identifica su fuente municipal o provincial; el orden se mezcla y no se repiten curiosidades hasta recorrer toda la colección.
+- Se crea una identidad visual arcade independiente, con colores propios, relieve, textura de pantalla y animación breve accesible.
+- La colección y sus recursos quedan disponibles sin conexión y se incorporan a la validación automática.
+- Se actualizan la versión pública, el núcleo, el manifiesto, la caché y la Ley Mundial de Diseño.
+
 ## 4.34 · Memoria clara, lectura accesible y mantenimiento estable
 - La sección histórica se convierte en cuatro curiosidades breves, desplegables y atribuidas a fuentes municipales.
 - Se explica con ejemplos documentados el sentido de “De muchos pueblos, un pueblo”.
