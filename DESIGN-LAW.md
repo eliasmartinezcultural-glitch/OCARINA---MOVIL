@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.7 · Actualizada para Ocarina Móvil 4.38**
+**Documento rector · Versión 1.8 · Actualizada para Ocarina Móvil 4.39**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -215,3 +215,14 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Los controles que ocultan o muestran paneles deben trasladar el foco de teclado a un destino visible y permitir cerrar modos de escucha con Escape.
 - El buscador debe indicar a qué región pertenece y dónde se anuncian sus resultados. Los estados vacíos deben ser comprensibles y permitir corregir la búsqueda.
 - Cada mejora se verifica con controles de enlaces internos, IDs únicos, sintaxis, accesibilidad estructural, caché offline y publicación pública.
+
+
+## 21. Lectura real en tarjetas y estados alternativos — versión 1.8
+- Los textos que explican proyectos, producciones, documentos, servicios, resultados y acciones deben conservar un tamaño cómodo; no se reducirá la lectura para hacer entrar más tarjetas en pantalla.
+- Los textos descriptivos de tarjetas tendrán como referencia 14–16 px; las acciones y metadatos funcionales no bajarán de 13 px. Los números decorativos y sellos pueden ser menores si no contienen información imprescindible.
+- El ajuste A−/A+ debe afectar también a descripciones de proyectos, videos, documentos y servicios, no solo a los párrafos de portada.
+- Las tarjetas podrán crecer en altura cuando el texto lo requiera. No se truncarán descripciones esenciales para mantener una grilla rígida.
+- Las vistas previas externas deben reservar espacio antes de cargar y ofrecer un estado visual alternativo si el proveedor no entrega la imagen.
+- Los avisos de ubicación explicarán antes de solicitar permiso que la acción es voluntaria y que las coordenadas no se envían ni se almacenan.
+- El alcance del buscador debe describirse con precisión: nunca debe prometer que busca en secciones o contenidos que no indexa.
+- Cada ajuste tipográfico se revisa en pantallas pequeñas, con ampliación de texto y contraste alto, sin reducir el tamaño de los controles.

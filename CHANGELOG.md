@@ -1,3 +1,11 @@
+## 4.39 · Lectura cómoda y contenido resiliente
+- Se elevan los tamaños de lectura en tarjetas de proyectos, videos, documentos, acciones, radio, buscador y pie de página.
+- El ajuste de tamaño de texto también amplía descripciones de proyectos, producciones, documentos y servicios.
+- Las miniaturas de YouTube reservan espacio y muestran una superficie alternativa cuando la imagen externa no carga.
+- Se aclara que el buscador recorre proyectos y producciones audiovisuales, no todo el sitio.
+- La herramienta de ubicación explica su tratamiento privado antes de pedir permiso.
+- Se amplía la Ley Mundial para impedir que el diseño vuelva a reducir textos esenciales.
+
 ## 4.38 · Claridad, navegación y contacto
 - Se incorpora una presentación breve y clara de los tres servicios de Ocarina, reutilizando el catálogo existente.
 - Se mejora el texto y el destino de la llamada principal a WhatsApp para facilitar consultas comerciales.

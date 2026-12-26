@@ -9,14 +9,15 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'4.38');
+const appVersion=String(window.OCARINA_VERSION||'4.39');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
 if(topVersion){topVersion.textContent='V '+appVersion;topVersion.setAttribute('aria-label','Versión '+appVersion);}
 document.documentElement.dataset.appVersion=appVersion;
 const workGrid=$('#workGrid');
-if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
+if(workGrid)workGrid.innerHTML=works.map(item=>{const video='https://www.youtube.com/watch?v='+encodeURIComponent(item.videoId);const thumb='https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/hqdefault.jpg';return `<a class="work-card" href="${video}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${esc(item.title)} en YouTube"><div class="work-image"><img src="${thumb}" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-mark">▶</span><span class="work-number">${esc(item.number)}</span></div><div class="work-copy"><span>${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Ver producción ↗</b></div></a>`;}).join('');
+workGrid?.querySelectorAll('.work-image img').forEach(image=>image.addEventListener('error',()=>{image.hidden=true;image.closest('.work-image')?.classList.add('image-unavailable');},{once:true}));
 const universeGrid=$('#universeGrid');
 if(universeGrid)universeGrid.innerHTML=universes.map(item=>{const external=/^https:\/\//i.test(item.url||'');return `<a class="universe-card ${esc(item.theme)}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(item.title)}"><span class="universe-number">${esc(item.number)} / ${esc(item.label)}</span><span class="universe-symbol" aria-hidden="true">${esc(item.symbol||'✧')}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><b>Explorar proyecto <i>↗</i></b></a>`;}).join('');
 const giftGrid=$('#giftGrid');

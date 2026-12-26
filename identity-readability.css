@@ -1,0 +1,40 @@
+/* OCARINA MÓVIL 4.39 · Lectura cómoda en toda la experiencia */
+:root{--readable-body:14px;--readable-action:14px}
+.eyebrow,.section-heading .eyebrow,.contact-section .eyebrow{font-size:12px}
+.work-copy>span,.universe-number,.gift-label,.gift-credit{font-size:13px}
+.work-copy h3,.gift-card h3{font-size:16px;line-height:1.4}
+.work-copy p,.universe-card p,.gift-card p{font-size:14px;line-height:1.65}
+.work-copy>b,.universe-card>b,.gift-link,.location-map,.subheading>a{font-size:14px}
+.gift-status,.gift-note,.service-card p{font-size:13px;line-height:1.6}
+.gift-link{min-height:48px}
+.location-result{font-size:13px;line-height:1.6}
+.official-link{font-size:14px}.official-link small{font-size:12px}.official-link strong{font-size:15px}
+.reference-link span,.reference-link small{font-size:13px}
+.contact-section>p:not(.eyebrow){font-size:16px;line-height:1.75}
+.contact-action{font-size:14px}.social-row a{font-size:13px}
+.discovery-label{font-size:13px}.discovery-search button{font-size:13px;min-height:44px}
+.discovery-filter{font-size:14px;min-height:44px;padding-inline:14px}
+.discovery-status,.discovery-empty{font-size:14px;line-height:1.6}
+.reading-tools .reading-status{font-size:13px}
+.radio-kicker,.radio-timer-control span,.volume-control{font-size:11px}
+.radio-live,.radio-live strong{font-size:12px}
+.radio-copy b{font-size:14px;line-height:1.4}
+.radio-copy small{font-size:13px;line-height:1.5}
+.radio-timer-control select{font-size:13px;min-height:42px}
+.radio-elapsed{font-size:13px}.radio-reopen{font-size:13px}
+.network-status,.toast{font-size:13px;line-height:1.5}
+footer p,.footer-links{font-size:13px;line-height:1.65}
+.bottom-nav .nav-item small{font-size:12px}
+.top-actions .install-button{font-size:12px}
+.hero-foot{font-size:10px;line-height:1.55}
+.service-card p{font-size:13px}
+.work-image.image-unavailable{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(139,197,255,.16),transparent 55%),linear-gradient(145deg,#4b3524,#142a3b)}
+.work-image.image-unavailable:after{content:"OCARINA · PRODUCCIÓN AUDIOVISUAL";position:absolute;inset:auto 12px 13px;text-align:center;color:#ead8c1;font-size:12px;font-weight:850;letter-spacing:.1em}
+.work-image img[hidden]{display:none}
+body[data-text-scale="1"] .work-copy p,body[data-text-scale="1"] .universe-card p,body[data-text-scale="1"] .gift-card p,body[data-text-scale="1"] .service-card p,body[data-text-scale="1"] .radio-copy small{font-size:calc(1em + 1px)}
+body[data-text-scale="2"] .work-copy p,body[data-text-scale="2"] .universe-card p,body[data-text-scale="2"] .gift-card p,body[data-text-scale="2"] .service-card p,body[data-text-scale="2"] .radio-copy small{font-size:calc(1em + 2px)}
+@media(max-width:560px){.discovery-filter{padding-inline:8px}.hero-foot{font-size:9px}.reading-tools .reading-status{font-size:13px}.gift-card p,.work-copy p,.universe-card p{font-size:14px}}
+@media(max-width:380px){.top-actions .install-button{font-size:12px;padding-inline:10px}.bottom-nav .nav-item small{font-size:12px}.hero-foot{font-size:9px}}
+@media(max-width:350px){.discovery-filter{font-size:13px}.reading-tools .reading-status{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.work-image.image-unavailable:after{transition:none}}
+@media(prefers-contrast:more){.work-image.image-unavailable{border:1px solid #fff}.work-image.image-unavailable:after{color:#fff}.location-result,.gift-card p,.work-copy p,.universe-card p,.radio-copy small{color:#fff}}
