@@ -1,3 +1,11 @@
+## 4.42 · WhatsApp claro: compartir y consultar
+- Se separan claramente dos acciones: compartir la página con otras personas y consultar directamente a Ocarina.
+- Se actualiza el enlace de difusión de WhatsApp con una presentación más clara de Ocarina Móvil y su URL pública.
+- Se corrigen todos los destinos de consulta al número confirmado 2996728355, usando el formato internacional de WhatsApp Argentina (+54 9 299 6728355).
+- Los mensajes prearmados contextualizan el contacto desde Ocarina Móvil y orientan consultas de servicios, consultas generales y sugerencias editoriales.
+- El botón nativo de compartir presenta un texto más descriptivo para las opciones de compartir del dispositivo.
+- La Ley Mundial de Diseño pasa a 1.11; versión, manifiesto, núcleo, catálogo y caché quedan sincronizados.
+
 ## 4.41 · Cierre editorial, créditos y contacto profesional
 - Se unifican los créditos públicos: “Un desarrollo de Universo Ocarina · Elías Martínez”.
 - Se completa el pie institucional con procedencia territorial, accesos a privacidad, referencias, redes y contacto.

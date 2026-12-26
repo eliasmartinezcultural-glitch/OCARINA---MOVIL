@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.10 · Actualizada para Ocarina Móvil 4.41**
+**Documento rector · Versión 1.11 · Actualizada para Ocarina Móvil 4.42**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -249,3 +249,14 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Las páginas auxiliares deben compartir identidad, navegación de retorno, créditos y metadatos esenciales con la portada.
 - Las versiones visibles, núcleo, catálogo, manifiesto, caché, pruebas y changelog deben coincidir exactamente.
 - El cierre de una versión exige validar enlaces internos, destinos de contacto, metadatos, accesibilidad básica, sintaxis y publicación pública. Las referencias externas deben conservar su atribución y no presentarse como verificadas en tiempo real.
+
+
+## 24. WhatsApp: difusión y consultas sin confusión — versión 1.11
+- Compartir la página y contactar comercialmente son acciones distintas y deben tener rótulos, mensajes y destinos diferentes.
+- El enlace de difusión usa el endpoint de compartir de WhatsApp sin destinatario, incluye una presentación breve y la URL pública canónica.
+- Las consultas directas se dirigen al número confirmado por el titular: 2996728355. En formato internacional para WhatsApp Argentina se utiliza 5492996728355.
+- Los mensajes prearmados deben explicar el origen del contacto y orientar la consulta sin asumir que el usuario ya contrató un servicio.
+- Todos los accesos a WhatsApp deben usar HTTPS, abrir en pestaña externa y declarar rel="noopener noreferrer".
+- No mostrar el número como texto público salvo decisión expresa; priorizar enlaces de acción claros.
+- La llamada comercial debe distinguir producción audiovisual, fotografía y comunicación, y permitir que la persona formule una consulta general.
+- El botón nativo de compartir debe conservar el enlace canónico y un texto útil; el acceso explícito de WhatsApp debe seguir disponible aunque el dispositivo no tenga Web Share API.
