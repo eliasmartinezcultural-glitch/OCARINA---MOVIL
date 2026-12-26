@@ -21,12 +21,5 @@ locateButton?.addEventListener('click',()=>{
  },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
 });
 function textContentSafe(node,value){node.textContent=value;}
-const historyToggle=$('#historyAnswerToggle'),historyAnswer=$('#historyAnswer');
-historyToggle?.addEventListener('click',()=>{
- const opening=historyAnswer?.hidden??true;
- if(historyAnswer)historyAnswer.hidden=!opening;
- historyToggle.setAttribute('aria-expanded',String(opening));
- historyToggle.innerHTML=opening?'Ocultar respuesta <b>−</b>':'Ver respuesta <b>＋</b>';
-});
 core.modules.register('tools',{hasGeolocation:Boolean(navigator.geolocation),locate:()=>locateButton?.click()});
 })();
