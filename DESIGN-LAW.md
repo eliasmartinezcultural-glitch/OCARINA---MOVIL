@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.13 · Actualizada para Ocarina Móvil 4.45**
+**Documento rector · Versión 1.13 · Actualizada para Ocarina Móvil 4.46**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
