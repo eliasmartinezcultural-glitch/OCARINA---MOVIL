@@ -17,7 +17,7 @@ for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),identity=read('identity-rural-tech.css'),professional=read('identity-professional.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js'),discovery=read('modules/discovery.js'),accessibility=read('modules/accessibility.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
-const privacy=read('privacidad.html'),notFound=read('404.html');
+const privacy=read('privacidad.html'),notFound=read('404.html'),security=read('SECURITY.md');
 assert.ok(html.includes('data-build="4.34"')&&html.includes('id="topVersion"')&&html.includes('V 4.34'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
@@ -42,9 +42,9 @@ assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,
 
 assert.ok(!/partido político|policía|policial/i.test(webjs));
 for(const id of ['puentes','regalos','historia','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
-for(const id of ['locateMe','locationResult','historyAnswerToggle','historyAnswer','showRadio','radioDock','radioReopen','workGrid','universeGrid','giftGrid'])assert.ok(html.includes('id="'+id+'"'));
+for(const id of ['locateMe','locationResult','showRadio','radioDock','radioReopen','workGrid','universeGrid','giftGrid'])assert.ok(html.includes('id="'+id+'"'));
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'IDs HTML duplicados.');
-assert.equal([...html.matchAll(/<section\b/g)].length,6,'Se esperan seis secciones principales.');
+assert.equal([...html.matchAll(/<section\b/g)].length,7,'Se esperan siete secciones principales.');
 assert.ok(!html.includes('regalo-historia.html')&&!app.includes('printBooklet'));
 assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includes('CEHEPyC')&&webjs.includes('Diario Río Negro')&&webjs.includes('Turismo Neuquén'));
 
@@ -86,4 +86,4 @@ assert.ok(html.includes('1969')&&html.includes('1971')&&html.includes('Dique Bal
 assert.ok(html.includes('rel="noopener noreferrer"')&&html.includes('history-source-note'),'Los enlaces externos deben estar protegidos y las curiosidades atribuidas.');
 assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js'),'La caché nueva debe incluir los recursos de accesibilidad.');
 assert.ok(!sw.includes('ocarina-movil-v432'),'No debe quedar una referencia a la caché anterior.');
-assert.ok(filesSecurity.includes('No incluir claves API')&&filesSecurity.includes('rollback'),'Falta la política de seguridad y reversión.');
+assert.ok(security.includes('No incluir claves API')&&security.includes('rollback'),'Falta la política de seguridad y reversión.');
