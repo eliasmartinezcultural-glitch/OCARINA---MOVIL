@@ -79,6 +79,7 @@ assert.ok(html.includes('identity-professional.css')&&sw.includes('./identity-pr
 assert.ok(professional.includes('OCARINA MÓVIL 4.34')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
 assert.ok(professional.includes('.bottom-nav')&&professional.includes('.dedication-card')&&professional.includes('.radio-dock-pro'),'El acabado debe cubrir navegación, dedicatoria y radio.');
 
+assert.ok(html.includes('identity-accessibility.css')&&sw.includes('./identity-accessibility.css'),'La hoja de accesibilidad debe cargarse y estar disponible offline.');
 assert.ok(html.includes('id="readingDecrease"')&&html.includes('id="readingIncrease"')&&html.includes('id="readingStatus"'),'Faltan controles accesibles de tamaño de texto.');
 assert.ok(accessibility.includes("core.storage.get('ocarina-text-scale'")&&accessibility.includes("core.modules.register('accessibility'"),'El ajuste de lectura debe ser persistente y estar registrado.');
 assert.ok(html.includes('class="history-curiosity"')&&[...html.matchAll(/class="history-curiosity"/g)].length===4,'La memoria debe presentar cuatro curiosidades breves.');
@@ -86,4 +87,4 @@ assert.ok(html.includes('1969')&&html.includes('1971')&&html.includes('Dique Bal
 assert.ok(html.includes('rel="noopener noreferrer"')&&html.includes('history-source-note'),'Los enlaces externos deben estar protegidos y las curiosidades atribuidas.');
 assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js'),'La caché nueva debe incluir los recursos de accesibilidad.');
 assert.ok(!sw.includes('ocarina-movil-v432'),'No debe quedar una referencia a la caché anterior.');
-assert.ok(security.includes('No incluir claves API')&&security.includes('rollback'),'Falta la política de seguridad y reversión.');
+assert.ok(security.includes('No incluir claves API')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
