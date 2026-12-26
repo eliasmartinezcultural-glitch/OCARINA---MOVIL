@@ -38,6 +38,13 @@ if(giftGrid)giftGrid.innerHTML=gifts.slice(0,5).map(item=>{const links=item.link
 const servicesGrid=$('#servicesGrid');
 if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card" role="listitem"><span class="service-number">${esc(item.number)}</span><span class="service-icon" aria-hidden="true">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
 
+const semillasCopyButton=$('#copySemillasAlias');
+semillasCopyButton?.addEventListener('click',async()=>{
+ const alias=$('#semillasAlias')?.textContent?.trim()||'ocarina.guitarra';
+ try{await navigator.clipboard.writeText(alias);notify('Alias copiado. Gracias por querer ser semilla.');}
+ catch(error){const field=document.createElement('textarea');field.value=alias;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();let copied=false;try{copied=document.execCommand('copy');}catch(copyError){}field.remove();notify(copied?'Alias copiado. Gracias por querer ser semilla.':'No se pudo copiar automáticamente. Alias: '+alias);}
+});
+
 $('#shareBtn')?.addEventListener('click',async()=>{const canonicalUrl=document.querySelector('link[rel="canonical"]')?.href||'https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/';const message='Te comparto Ocarina Móvil, una puerta digital a San Patricio del Chañar. Encontrá historias, recursos útiles, proyectos y producciones de Ocarina.\n\nConocelo acá: '+canonicalUrl;const data={title:'Ocarina Móvil · Ocarina Producciones',text:message,url:canonicalUrl};try{if(navigator.share){await navigator.share(data);return;}const whatsappUrl='https://wa.me/?text='+encodeURIComponent(message);window.open(whatsappUrl,'_blank','noopener,noreferrer');}catch(error){if(error.name!=='AbortError'){try{await navigator.clipboard.writeText(message);notify('Mensaje y enlace copiados. Ya podés pegarlos en WhatsApp.');}catch(copyError){notify('No se pudo abrir WhatsApp. Copiá el enlace desde el pie de página.');}}}});
 
 let installPrompt=null;const installBtn=$('#installBtn');
