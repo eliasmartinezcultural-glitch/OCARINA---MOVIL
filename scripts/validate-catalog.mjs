@@ -41,7 +41,8 @@ assert.ok(html.includes('identity-rural-tech.css')&&identity.includes('--soil:#8
 assert.ok(identity.includes('.hero-art')&&curiosityGame.includes('San Patricio del Chañar'),'Falta la identidad territorial o la colección local.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
 assert.ok(html.includes('assets/rosa-benita-bustos.jpg')&&read('assets/rosa-benita-bustos.jpg').length>1000,'Falta retrato de Rosa.');
-assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('\n')));
+assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('
+')));
 
 assert.ok(!/partido político|policía|policial/i.test(webjs));
 for(const id of ['puentes','regalos','curiosidades','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
@@ -80,7 +81,8 @@ assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.37'),'La versión visi
 
 const detailing=read('identity-detailing.css');
 assert.ok(html.includes('identity-curiosity-territory.css')&&sw.includes('./identity-curiosity-territory.css'),'La capa visual territorial debe estar enlazada y disponible offline.');
-assert.ok(html.includes('identity-craft-finish.css')&&sw.includes('./identity-craft-finish.css'),'La capa artesanal debe estar enlazada y disponible offline.');\nassert.ok(craftFinish.includes('.dedication-card')&&craftFinish.includes('.bottom-nav')&&craftFinish.includes('prefers-reduced-motion:reduce')&&craftFinish.includes('prefers-contrast:more'),'El acabado transversal debe cubrir superficies principales y respetar accesibilidad.');
+assert.ok(html.includes('identity-craft-finish.css')&&sw.includes('./identity-craft-finish.css'),'La capa artesanal debe estar enlazada y disponible offline.');
+assert.ok(craftFinish.includes('.dedication-card')&&craftFinish.includes('.bottom-nav')&&craftFinish.includes('prefers-reduced-motion:reduce')&&craftFinish.includes('prefers-contrast:more'),'El acabado transversal debe cubrir superficies principales y respetar accesibilidad.');
 assert.ok(curiosityVisual.includes('curiosity-game-section')&&curiosityVisual.includes('prefers-reduced-motion:reduce')&&curiosityVisual.includes('prefers-contrast:more'),'La capa territorial debe tener tratamiento responsive y accesible.');
 assert.ok(territoryArt.includes('Curvas de nivel')&&territoryArt.includes('Surcos de chacra')&&territoryArt.includes('Geometría de ondas')&&sw.includes('./assets/curiosity-territory.svg'),'La ilustración debe reunir paisaje, agricultura, memoria ornamental y caché offline.');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
