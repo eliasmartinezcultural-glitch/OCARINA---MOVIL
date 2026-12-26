@@ -70,7 +70,7 @@ html:not([data-theme="light"]) .universe-card:nth-child(4n+2){background:linear-
 html:not([data-theme="light"]) .tool-card:nth-child(4n+3),
 html:not([data-theme="light"]) .gift-card:nth-child(4n+3),
 html:not([data-theme="light"]) .universe-card:nth-child(4n+3){background:linear-gradient(145deg,#55402c,#3c342b 58%,#303d3b)}
-html:not([data-theme="light"]) .tool-icon,.universe-symbol{
+html:not([data-theme="light"]) .tool-icon,html:not([data-theme="light"]) .universe-symbol{
  border-color:rgba(121,185,216,.4);background:linear-gradient(145deg,rgba(78,145,162,.25),rgba(213,163,78,.13));color:#b9def0
 }
 html:not([data-theme="light"]) .tool-copy,
