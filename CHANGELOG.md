@@ -1,3 +1,12 @@
+## 4.52 · Lectura clara y recorrido ordenado
+- Se incorpora un índice visible con ocho accesos directos a las secciones principales.
+- La Webgrafía obtiene una sección propia, visible y explicada; deja de quedar escondida al final del explorador de proyectos.
+- Se refuerza la legibilidad de títulos, descripciones, enlaces, botones y metadatos en Estándar oscuro y Pastel claro.
+- Se corrige específicamente el contraste y la jerarquía tipográfica de la dedicatoria a Rosa Benita Bustos.
+- Se mantiene la navegación inferior de cinco destinos y se actualiza el indicador de sección activa para los nuevos apartados.
+- Webgrafía y Privacidad pueden utilizar el tema elegido en Ocarina Móvil, conservando la preferencia local.
+- Se incorpora una ley transversal de orden, orientación, lectura y contraste; nueva hoja incluida en la caché offline.
+
 ## 4.51 · Ocarina Radio, simple y completa
 - Se reduce la vista inicial del reproductor a identidad, estado, reproducción/pausa y ocultar.
 - Los controles secundarios se agrupan en «Más opciones»: volumen, silencio, reconexión, temporizador, modo de escucha y acceso externo a Zeno.
