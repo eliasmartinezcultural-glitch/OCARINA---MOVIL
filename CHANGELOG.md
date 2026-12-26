@@ -1,3 +1,9 @@
+## 4.53 · Paleta viva Terruño + Tecnología
+- Se amplía la identidad cromática con familias de arcilla, greda, cobre, oro de cosecha, jarilla, agua, cielo e índigo.
+- Estándar oscuro gana profundidad y matices cálidos, vegetales y acuáticos; Pastel incorpora superficies luminosas con más variedad sin perder serenidad.
+- Se colorean de forma coordinada portada, fondos de secciones, tarjetas, botones, navegación, reproductor, dedicatoria y páginas auxiliares.
+- Se mantienen estructura, textos, funciones, jerarquía y contraste; nueva capa liviana incluida en la caché offline.
+
 ## 4.52 · Lectura clara y recorrido ordenado
 - Se incorpora un índice visible con ocho accesos directos a las secciones principales.
 - La Webgrafía obtiene una sección propia, visible y explicada; deja de quedar escondida al final del explorador de proyectos.
