@@ -41,8 +41,7 @@ assert.ok(html.includes('identity-rural-tech.css')&&identity.includes('--soil:#8
 assert.ok(identity.includes('.hero-art')&&curiosityGame.includes('San Patricio del Chañar'),'Falta la identidad territorial o la colección local.');
 assert.ok(css.includes('@keyframes orbit-float')&&css.includes('@media(max-width:350px)')&&css.includes('prefers-reduced-motion:reduce'),'Faltan capas de diseño móvil o accesibilidad de movimiento.');
 assert.ok(html.includes('assets/rosa-benita-bustos.jpg')&&read('assets/rosa-benita-bustos.jpg').length>1000,'Falta retrato de Rosa.');
-assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('
-')));
+assert.ok(!/Entre Paca y Moscatel|entre-paca|ENTRE-PACA-Y-MOSCATEL/i.test([html,app,read('projects.js'),web].join('\n')));
 
 assert.ok(!/partido político|policía|policial/i.test(webjs));
 for(const id of ['puentes','regalos','curiosidades','trabajo','dedicatoria','contacto'])assert.ok(html.includes('id="'+id+'"'));
