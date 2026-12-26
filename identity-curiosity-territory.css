@@ -1,0 +1,129 @@
+/* OCARINA MÓVIL 4.36 · Paisaje, memoria y oficios
+   Ornamentación territorial para el espacio de curiosidades.
+   Capa decorativa: no modifica contenido, controles ni comportamiento. */
+.curiosity-game-section{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:
+  radial-gradient(ellipse at 9% 18%,rgba(178,119,72,.17),transparent 34%),
+  radial-gradient(ellipse at 92% 78%,rgba(36,111,171,.15),transparent 38%),
+  repeating-linear-gradient(166deg,transparent 0 66px,rgba(214,178,139,.025) 67px,transparent 68px 134px),
+  linear-gradient(160deg,#21180f 0%,#282035 53%,#14283a 100%);
+}
+.curiosity-game-section:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+ background-image:
+  repeating-radial-gradient(ellipse at 8% 20%,transparent 0 42px,rgba(224,188,147,.11) 43px,transparent 44px 86px),
+  repeating-linear-gradient(90deg,transparent 0 79px,rgba(123,178,219,.07) 80px,transparent 81px 160px);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 82%,transparent 100%);
+}
+.curiosity-game-section .section-heading:before{
+ content:"";display:block;width:46px;height:3px;margin:0 0 15px;
+ background:linear-gradient(90deg,#bd8257 0 36%,#7daed5 36% 72%,#a84f48 72%);
+ border-radius:4px;box-shadow:0 0 18px rgba(125,174,213,.18);
+}
+.curiosity-game-section .section-heading:after{
+ background:linear-gradient(90deg,#bd8257,rgba(125,174,213,.52),rgba(168,79,72,.3),transparent);
+}
+.curiosity-game-section .section-intro{color:#e0d0bd}
+.curiosity-game-section .eyebrow{color:#e4b38d;letter-spacing:.17em}
+.curiosity-game-section .section-heading h2 em{color:#a9d3f2}
+.curiosity-game-section .curiosity-game{
+ border:1px solid rgba(203,157,116,.68);
+ outline:1px solid rgba(118,165,203,.19);
+ outline-offset:5px;
+ background-color:#1b1830;
+ background-image:
+  linear-gradient(115deg,rgba(35,24,45,.96) 0%,rgba(31,26,49,.88) 58%,rgba(25,37,55,.76) 100%),
+  url('./assets/curiosity-territory.svg');
+ background-repeat:no-repeat;
+ background-position:center, right center;
+ background-size:cover, min(100%,900px) auto;
+ box-shadow:0 24px 54px rgba(0,0,0,.36),inset 0 1px rgba(255,241,221,.15),inset 0 0 0 5px rgba(189,130,87,.055);
+}
+.curiosity-game-section .curiosity-game:before{
+ content:"";position:absolute;inset:9px;z-index:0;pointer-events:none;border:1px solid rgba(216,184,151,.13);border-radius:17px;
+ background:
+  linear-gradient(90deg,rgba(189,130,87,.13),transparent 19% 81%,rgba(104,157,202,.1)),
+  repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.012) 8px,transparent 9px 15px);
+}
+.curiosity-game-section .curiosity-game:after{
+ content:"";position:absolute;top:20px;right:20px;z-index:2;width:26px;height:26px;pointer-events:none;
+ border:1px solid rgba(210,105,91,.72);border-radius:50%;
+ box-shadow:inset 0 0 0 4px rgba(210,105,91,.08),0 0 0 4px rgba(210,105,91,.08),0 0 18px rgba(210,105,91,.15);
+}
+.curiosity-game-section .curiosity-game-top{
+ position:relative;z-index:1;padding:0 0 15px;margin-bottom:18px;
+ border-bottom:1px solid rgba(205,166,129,.23);
+}
+.curiosity-game-section .curiosity-game-brand{color:#e7c29e;letter-spacing:.14em}
+.curiosity-game-section .curiosity-game-brand span{
+ border:1px solid rgba(189,130,87,.65);border-radius:50%;
+ background:linear-gradient(145deg,rgba(189,130,87,.22),rgba(35,106,160,.18));
+ color:#f0c49d;box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 0 3px rgba(189,130,87,.06);
+}
+.curiosity-game-section .curiosity-game-counter{
+ border-color:rgba(115,168,211,.48);
+ background:linear-gradient(110deg,rgba(25,73,111,.36),rgba(116,70,52,.23));
+ color:#d5eaff;
+}
+.curiosity-game-section .curiosity-game-screen{
+ position:relative;z-index:1;overflow:hidden;
+ border:1px solid rgba(130,178,216,.62);
+ background:
+  linear-gradient(125deg,rgba(13,37,60,.94),rgba(29,30,57,.91) 68%,rgba(48,32,54,.92)),
+  repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.025) 6px,transparent 7px 12px);
+ box-shadow:inset 0 0 0 4px rgba(189,130,87,.07),inset 0 18px 36px rgba(0,0,0,.12),0 10px 25px rgba(0,0,0,.16);
+}
+.curiosity-game-section .curiosity-game-screen:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+ background:
+  repeating-radial-gradient(ellipse at 100% 0%,transparent 0 26px,rgba(117,169,211,.15) 27px,transparent 28px 54px),
+  linear-gradient(110deg,rgba(190,133,88,.12),transparent 33% 70%,rgba(173,89,79,.1));
+}
+.curiosity-game-section .curiosity-game-category{
+ position:relative;z-index:1;
+ border-radius:4px 10px 4px 10px;
+ background:linear-gradient(100deg,#e2c29e,#c58c64);
+ color:#2b1d17;
+ box-shadow:inset 0 1px rgba(255,255,255,.38),0 2px 8px rgba(0,0,0,.18);
+}
+.curiosity-game-section .curiosity-game-screen h3,
+.curiosity-game-section .curiosity-game-screen p,
+.curiosity-game-section .curiosity-game-source{position:relative;z-index:1}
+.curiosity-game-section .curiosity-game-screen h3{color:#fff3e3;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.curiosity-game-section .curiosity-game-screen p{color:#e7e8ed}
+.curiosity-game-section .curiosity-game-source{color:#a9d7ff;text-decoration-color:rgba(169,215,255,.55)}
+.curiosity-game-section .curiosity-game-actions{position:relative;z-index:1}
+.curiosity-game-section .curiosity-game-button{
+ border:1px solid rgba(255,239,211,.56);
+ background:linear-gradient(105deg,#d8e98c 0%,#d9ff9b 54%,#b4d8a0 100%);
+ color:#202b25;
+ box-shadow:0 6px 0 #738c57,0 12px 28px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.6);
+}
+.curiosity-game-section .curiosity-game-button:hover{
+ box-shadow:0 8px 0 #738c57,0 15px 32px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.7);
+}
+.curiosity-game-section .curiosity-game-button:active{box-shadow:0 2px 0 #738c57,0 6px 16px rgba(0,0,0,.24)}
+.curiosity-game-section .curiosity-game-foot{
+ position:relative;z-index:1;padding-top:13px;
+ border-top:1px solid rgba(204,163,126,.2);
+ color:#d3c0ab;
+}
+@media(max-width:560px){
+ .curiosity-game-section .curiosity-game{background-position:center,right 35%;background-size:cover,auto 100%;outline-offset:3px}
+ .curiosity-game-section .curiosity-game:before{inset:6px;border-radius:14px}
+ .curiosity-game-section .curiosity-game:after{top:14px;right:14px;width:19px;height:19px}
+ .curiosity-game-section .curiosity-game-top{padding-right:26px}
+ .curiosity-game-section .curiosity-game-screen{background-position:center;background-size:cover}
+}
+@media(prefers-reduced-motion:reduce){
+ .curiosity-game-section .curiosity-game-button{transition:none}
+}
+@media(prefers-contrast:more){
+ .curiosity-game-section:before,.curiosity-game-section .curiosity-game:before,.curiosity-game-section .curiosity-game-screen:before{display:none}
+ .curiosity-game-section .curiosity-game{outline:2px solid #fff}
+ .curiosity-game-section .curiosity-game-screen{border:2px solid #fff}
+ .curiosity-game-section .curiosity-game-screen p,.curiosity-game-section .curiosity-game-foot{color:#fff}
+}

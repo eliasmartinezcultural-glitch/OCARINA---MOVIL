@@ -1,3 +1,10 @@
+## 4.36 · Paisaje, memoria y detalle cultural
+- Se incorpora una capa visual original para el espacio de curiosidades: curvas de nivel, canales de riego, surcos de chacra, papel texturado y retícula cartográfica.
+- Se suman ondas geométricas inspiradas de forma abstracta en artes gráficas japonesas, con acentos índigo y bermellón discretos y sin estereotipos.
+- Se conserva el lenguaje general Terruño + Tecnología y la identidad arcade diferenciada; la lectura y el botón siguen siendo protagonistas.
+- Se documenta en la Ley Mundial el tratamiento respetuoso de la memoria japonesa: ningún hecho histórico se inventa ni se representa sin fuentes.
+- Se sincronizan versión, catálogo, núcleo, manifiesto, caché offline y validaciones.
+
 ## 4.35 · Arcade de curiosidades del Chañar
 - La sección histórica se transforma en una experiencia de descubrimiento: un botón muestra una curiosidad por toque.
 - Se incorpora una colección inicial de 55 datos breves sobre historia, agua, chacras, producción, naturaleza y espacios comunitarios.

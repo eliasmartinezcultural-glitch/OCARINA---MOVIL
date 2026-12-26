@@ -183,3 +183,13 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - El panel de juego puede tener una paleta propia, claramente diferenciada de Terruño + Tecnología, siempre con contraste alto, lectura amplia, foco visible y controles táctiles de al menos 48 px.
 - No añadir registro, puntajes, preguntas, formularios ni controles secundarios si la propuesta es descubrir un dato con un toque.
 - La colección funciona localmente y también debe estar incluida en la caché offline versionada.
+
+
+## 18. Memoria territorial y ornamento cultural responsable — versión 1.5
+- La historia local puede inspirar capas visuales mediante cartografía, curvas de nivel, acequias, surcos, papel de archivo, madera, tierra y paisaje productivo. La ornamentación debe acompañar el contenido y no convertirse en una reconstrucción histórica ficticia.
+- La memoria de la colonia japonesa se trata con respeto y especificidad: pueden utilizarse geometrías artesanales y patrones gráficos tradicionales de manera abstracta y discreta, sin caricaturas, exotización, símbolos religiosos o arquitectónicos usados como atajos, ni mezclar tradiciones distintas como decoración genérica.
+- Los recursos cromáticos índigo y bermellón pueden aparecer como acentos editoriales secundarios; la paleta general continúa siendo Terruño + Tecnología y la zona arcade conserva su identidad diferenciada sin romper la armonía del sitio.
+- Las ilustraciones ornamentales deben ser originales, vectoriales, ligeras, decorativas y accesibles. No deben incluir texto histórico inventado ni atribuir símbolos a familias o comunidades sin fuente.
+- La capa visual no reemplaza investigación: fechas, nombres, testimonios y hechos sobre la comunidad japonesa solo se publican con fuentes identificables o testimonios contextualizados y autorizados.
+- El arte decorativo no puede competir con el dato, el botón ni el enlace a la fuente. Debe respetar contraste, lectura de 16–18 px, foco visible, 48 × 48 px de área táctil, movimiento reducido y contraste alto.
+- Cada ilustración y hoja de estilo nueva se incluye en el Service Worker, la validación automática y el registro de versión. No se declara publicada hasta completar validación y despliegue.

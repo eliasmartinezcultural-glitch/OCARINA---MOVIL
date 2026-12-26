@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'4.35');
+assert.equal(data.OCARINA_VERSION,'4.36');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,5,'La biblioteca debe tener cinco documentos como máximo y los cinco seleccionados en esta edición.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
@@ -16,11 +16,12 @@ for(const [id,path] of Object.entries(expectedProjects)){const item=data.OCARINA
 
 const html=read('index.html'),app=read('app.js'),css=read('styles.css'),identity=read('identity-rural-tech.css'),professional=read('identity-professional.css'),sw=read('sw.js'),core=read('core.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const curiosityGame=read('modules/curiosity-game.js');
+const curiosityVisual=read('identity-curiosity-territory.css'),territoryArt=read('assets/curiosity-territory.svg');
 assert.doesNotThrow(()=>new vm.Script(curiosityGame),'El módulo de curiosidades debe tener sintaxis válida.');
 const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.js'),toolsModule=read('modules/tools.js'),discovery=read('modules/discovery.js'),accessibility=read('modules/accessibility.js');
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const privacy=read('privacidad.html'),notFound=read('404.html'),security=read('SECURITY.md');
-assert.ok(html.includes('data-build="4.35"')&&html.includes('id="topVersion"')&&html.includes('V 4.35'));
+assert.ok(html.includes('data-build="4.36"')&&html.includes('id="topVersion"')&&html.includes('V 4.36'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -53,7 +54,7 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes('printBooklet'));
 assert.ok(sw.includes('ocarina-movil-v435')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./modules/curiosity-game.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
-assert.equal(manifest.version,'4.35');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
+assert.equal(manifest.version,'4.36');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 
 assert.ok(html.indexOf('src="core.js"')<html.indexOf('src="modules/navigation.js"')&&html.indexOf('src="modules/navigation.js"')<html.indexOf('src="modules/radio.js"')&&html.indexOf('src="modules/radio.js"')<html.indexOf('src="modules/tools.js"')&&html.indexOf('src="modules/tools.js"')<html.indexOf('src="app.js"')&&html.indexOf('src="app.js"')<html.indexOf('src="modules/discovery.js"'),'El módulo de descubrimiento debe cargarse después de la aplicación.');
@@ -68,18 +69,22 @@ assert.ok(toolsModule.includes('modules/curiosity-game.js')&&toolsModule.include
 assert.ok(curiosityGame.includes('function shuffle()')&&curiosityGame.includes('position>=deck.length'),'La colección debe mezclarse y no repetir hasta completar la vuelta.');
 assert.ok((curiosityGame.match(/\"id\":\"chanar-/g)||[]).length>=50,'La colección debe contener al menos 50 curiosidades.');
 assert.ok(curiosityGame.includes('Fuente: ')&&curiosityGame.includes('curiosity-game-button'),'Faltan atribución de fuentes o botón principal.');
-console.log("Ocarina Móvil 4.35 validado: colección de curiosidades, fuentes atribuidas y experiencia pública.");
+console.log("Ocarina Móvil 4.36 validado: colección de curiosidades, fuentes atribuidas y experiencia pública.");
 
 const designLaw=read('DESIGN-LAW.md');
 assert.ok(designLaw.includes('Ley Mundial de Diseño y Evolución')&&designLaw.includes('Ley de no retroceso'),'Falta la ley mundial de diseño.');
 assert.ok(designLaw.includes('320 px')&&designLaw.includes('zoom del 200 %')&&designLaw.includes('WCAG AA'),'La ley debe establecer criterios verificables de pantalla y accesibilidad.');
+assert.ok(designLaw.includes('Memoria territorial y ornamento cultural responsable')&&designLaw.includes('sin caricaturas'),'La ley debe proteger el tratamiento respetuoso de la memoria cultural.');
 assert.ok(identity.includes('--soil-deep')&&identity.includes('@media(min-width:1100px)')&&identity.includes('prefers-contrast:more')&&identity.includes('prefers-reduced-motion:reduce'),'Falta el sistema visual reforzado o sus adaptaciones accesibles.');
-assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.35'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
+assert.ok(html.includes('BIBLIOTECA DIGITAL · VERSIÓN 4.36'),'La versión visible de la biblioteca debe coincidir con la versión publicada.');
 
 const detailing=read('identity-detailing.css');
+assert.ok(html.includes('identity-curiosity-territory.css')&&sw.includes('./identity-curiosity-territory.css'),'La capa visual territorial debe estar enlazada y disponible offline.');
+assert.ok(curiosityVisual.includes('curiosity-game-section')&&curiosityVisual.includes('prefers-reduced-motion:reduce')&&curiosityVisual.includes('prefers-contrast:more'),'La capa territorial debe tener tratamiento responsive y accesible.');
+assert.ok(territoryArt.includes('Curvas de nivel')&&territoryArt.includes('Surcos de chacra')&&territoryArt.includes('Geometría de ondas')&&sw.includes('./assets/curiosity-territory.svg'),'La ilustración debe reunir paisaje, agricultura, memoria ornamental y caché offline.');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
 assert.ok(detailing.includes('repeating-radial-gradient')&&detailing.includes('prefers-reduced-motion:reduce')&&detailing.includes('prefers-contrast:more'),'La capa de detalle debe incluir texturas y respetar accesibilidad.');
-assert.ok(html.includes('data-build="4.35"')&&html.includes('V 4.35'),'La versión 4.35 debe ser visible y coherente.');
+assert.ok(html.includes('data-build="4.36"')&&html.includes('V 4.36'),'La versión 4.36 debe ser visible y coherente.');
 
 assert.ok(html.includes('identity-professional.css')&&sw.includes('./identity-professional.css'),'La capa profesional debe estar enlazada y disponible offline.');
 assert.ok(professional.includes('Sistema de acabado profesional')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
