@@ -1,3 +1,9 @@
+## 4.43 · Acabado estético de autor
+- Se profundiza la identidad Terruño + Tecnología con una capa visual de papel, tierra estratificada, cobre y cartografía azul.
+- Se refinan portada, jerarquías tipográficas, superficies, tarjetas, biblioteca, curiosidades, dedicatoria, reproductor y navegación.
+- Se conservan intactas la estructura HTML, las funciones, los contenidos y la Ley Mundial de Diseño; el trabajo se limita a estilos y sincronización de versión/caché.
+- Se respetan movimiento reducido, contraste alto, foco visible y adaptación móvil.
+
 ## 4.42 · WhatsApp claro: compartir y consultar
 - Se separan claramente dos acciones: compartir la página con otras personas y consultar directamente a Ocarina.
 - Se actualiza el enlace de difusión de WhatsApp con una presentación más clara de Ocarina Móvil y su URL pública.

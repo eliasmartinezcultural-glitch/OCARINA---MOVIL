@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='ocarina-movil-v442';
+const CACHE='ocarina-movil-v443';
 const SHELL=['./','./index.html','./styles.css','./identity-rural-tech.css','./identity-detailing.css','./identity-radio-experience.css','./identity-professional.css','./identity-accessibility.css','./identity-curiosity-territory.css','./identity-craft-finish.css','./identity-simple-improvements.css','./identity-readability.css','./identity-interaction-quality.css','./identity-final-credits.css','./core.js','./projects.js','./app.js','./modules/accessibility.js','./modules/navigation.js','./modules/radio.js','./modules/tools.js','./modules/curiosity-game.js','./modules/discovery.js','./manifest.webmanifest','./assets/icon.svg','./assets/rosa-benita-bustos.jpg','./assets/ocarina-orbit.svg','./assets/curiosity-territory.svg','./webgrafia.html','./webgrafia.js'];
 const SUPPORT=['./privacidad.html','./404.html'];
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
