@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const core=window.OcarinaCore;if(!core)return;
 const $=selector=>document.querySelector(selector);
-const audio=$('#radioAudio'),play=$('#radioPlay'),state=$('#radioState'),message=$('#radioMessage'),volume=$('#radioVolume'),dock=$('#radioDock'),hide=$('#radioHide'),reopen=$('#radioReopen'),mute=$('#radioMute'),retry=$('#radioRetry'),elapsed=$('#radioElapsed'),sleep=$('#radioSleepTimer'),focus=$('#radioFocus');
+const audio=$('#radioAudio'),play=$('#radioPlay'),state=$('#radioState'),message=$('#radioMessage'),volume=$('#radioVolume'),dock=$('#radioDock'),hide=$('#radioHide'),reopen=$('#radioReopen'),mute=$('#radioMute'),retry=$('#radioRetry'),elapsed=$('#radioElapsed'),sleep=$('#radioSleepTimer'),focus=$('#radioFocus'),optionsToggle=$('#radioOptionsToggle'),optionsPanel=$('#radioOptions');
 let audioReady=false,startedAt=0,elapsedBefore=0,elapsedTimer=null,sleepTimer=null,sleepDeadline=0;
 const media=typeof navigator!=='undefined'&&'mediaSession'in navigator?navigator.mediaSession:null;
 const states={ready:['LISTO','Preparada para transmitir.','▶'],connecting:['CONECTANDO','Buscando señal de Ocarina Radio…','Ⅱ'],playing:['EN VIVO','La radio puede continuar mientras usás otras aplicaciones.','Ⅱ'],paused:['PAUSADA','La transmisión quedó en pausa.','▶'],error:['SIN SEÑAL','No pudimos conectar. Podés volver a intentar o abrir la señal externa.','▶']};
@@ -20,12 +20,12 @@ function save(){core.storage.set('ocarina-radio-volume',String(volume?.value??.8
 async function start(){if(!audio)return;if(!core.network.isOnline()){status('error');return;}initAudio();status('connecting');setMetadata();try{await audio.play();}catch(error){stopElapsed();status('error');}}
 function clearSleep(){clearTimeout(sleepTimer);sleepTimer=null;sleepDeadline=0;if(sleep) sleep.value='0';dock?.classList.remove('sleep-armed');}
 function armSleep(minutes){clearTimeout(sleepTimer);sleepDeadline=0;if(!minutes){clearSleep();if(message)message.textContent=audio?.paused?'Temporizador desactivado.':'La radio seguirá sonando hasta que la detengas.';return;}sleepDeadline=Date.now()+minutes*60000;sleepTimer=setTimeout(()=>{audio?.pause();clearSleep();if(message)message.textContent='Temporizador finalizado. La radio se detuvo.';},minutes*60000);dock?.classList.add('sleep-armed');if(message)message.textContent='La radio se detendrá en '+minutes+' minutos.';}
-play?.addEventListener('click',()=>audio?.paused?start():audio?.pause());
+function setOptions(open){if(!optionsToggle||!optionsPanel)return;optionsPanel.hidden=!open;optionsToggle.setAttribute('aria-expanded',String(open));optionsToggle.innerHTML=open?'<span aria-hidden="true">−</span> Menos opciones':'<span aria-hidden="true">＋</span> Más opciones';dock?.classList.toggle('has-options',open);}\noptionsToggle?.addEventListener('click',()=>setOptions(optionsPanel?.hidden));\nplay?.addEventListener('click',()=>audio?.paused?start():audio?.pause());
 volume?.addEventListener('input',()=>{if(!audio)return;audio.volume=Number(volume.value);if(audio.volume>0)audio.muted=false;paintMute();save();});
 mute?.addEventListener('click',()=>{if(!audio)return;audio.muted=!audio.muted;paintMute();save();});
 retry?.addEventListener('click',()=>{if(!audio)return;audio.pause();audioReady=false;audio.removeAttribute('src');audio.load();start();});
 sleep?.addEventListener('change',()=>armSleep(Number(sleep.value)));
-focus?.addEventListener('click',()=>{const active=dock?.classList.toggle('is-focus-mode')||false;focus?.setAttribute('aria-pressed',String(active));focus?.setAttribute('aria-label',active?'Salir del modo de escucha':'Activar modo de escucha');focus.textContent=active?'⤢':'⛶';});
+focus?.addEventListener('click',()=>{const active=dock?.classList.toggle('is-focus-mode')||false;if(active)setOptions(true);focus?.setAttribute('aria-pressed',String(active));focus?.setAttribute('aria-label',active?'Salir del modo de escucha':'Activar modo de escucha');focus.textContent=active?'⤢':'⛶';});
 audio?.addEventListener('playing',()=>{status('playing');startElapsed();setMetadata();});
 audio?.addEventListener('waiting',()=>status('connecting'));
 audio?.addEventListener('stalled',()=>status('connecting'));
@@ -38,7 +38,7 @@ hide?.addEventListener('click',()=>{if(dock?.classList.contains('is-focus-mode')
 reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');play?.focus();});
 $('#showRadio')?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');dock?.scrollIntoView({behavior:'smooth',block:'nearest'});play?.focus();});
 if(location.hash==='#radio'||location.hash==='#escuchar'){if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');}
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dock?.classList.contains('is-focus-mode')){dock.classList.remove('is-focus-mode');focus?.setAttribute('aria-pressed','false');if(focus){focus.textContent='⛶';focus.setAttribute('aria-label','Activar modo de escucha');}focus?.focus();}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dock?.classList.contains('is-focus-mode')){dock.classList.remove('is-focus-mode');focus?.setAttribute('aria-pressed','false');if(focus){focus.textContent='⛶';focus.setAttribute('aria-label','Activar modo de escucha');}focus?.focus();setOptions(false);}});
 status('ready');paintElapsed();
 core.lifecycle.onVisibilityChange(({hidden})=>{if(hidden&&!audio?.paused)stopElapsed();else if(!hidden&&!audio?.paused)startElapsed();});
 core.lifecycle.onPageHide(()=>{if(!audio?.paused)stopElapsed();});
