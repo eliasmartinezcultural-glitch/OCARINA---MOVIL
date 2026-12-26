@@ -1,5 +1,5 @@
 /* Catálogo editorial público. */
-window.OCARINA_VERSION="4.51";
+window.OCARINA_VERSION="4.52";
 window.OCARINA_SITE="https://eliasmartinezcultural-glitch.github.io/ocarina-produccionesok/";
 window.OCARINA_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 window.OCARINA_WORKS=[
