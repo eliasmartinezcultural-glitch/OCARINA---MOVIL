@@ -23,7 +23,7 @@ const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.j
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const finalCredits=read('identity-final-credits.css');
 const privacy=read('privacidad.html'),notFound=read('404.html'),security=read('SECURITY.md');
-assert.ok(html.includes('data-build="4.42"')&&html.includes('id="topVersion"')&&html.includes('V 4.41'));
+assert.ok(html.includes('data-build="4.42"')&&html.includes('id="topVersion"')&&html.includes('V 4.42'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -34,6 +34,7 @@ assert.ok(html.includes('wa.me/5492996728355?text=')&&html.includes('Consultar p
 assert.ok(!html.includes('wa.me/542996728355')&&!privacy.includes('wa.me/542996728355')&&!web.includes('wa.me/542996728355'),'No deben quedar destinos de WhatsApp sin el 9 internacional.');
 assert.ok(web.includes('wa.me/5492996728355?text=')&&privacy.includes('wa.me/5492996728355?text='),'Las páginas auxiliares deben usar el mismo WhatsApp de Ocarina.');
 assert.ok(app.includes('Te comparto Ocarina Móvil')&&app.includes('navigator.share'),'El compartir nativo debe presentar Ocarina de forma clara.');
+assert.ok(html.includes('%0A%0AConocelo%20ac%C3%A1%3A')&&html.includes('OCARINA---MOVIL%2F'),'El mensaje de WhatsApp debe tener párrafos legibles y el enlace canónico.');
 
 assert.ok(html.includes('Historias,<br><em>personas y territorio.</em>'),'La identidad principal no coincide.');
 assert.ok(!/Todo lo cercano|a mano\./i.test(html),'No debe permanecer el lema anterior.');
@@ -58,7 +59,7 @@ assert.ok(curiosityVisual.includes('curiosity-game-section')&&curiosityVisual.in
 assert.ok(territoryArt.includes('Curvas de nivel')&&territoryArt.includes('Surcos de chacra')&&territoryArt.includes('Geometría de ondas')&&sw.includes('./assets/curiosity-territory.svg'),'La ilustración debe reunir paisaje, agricultura, memoria ornamental y caché offline.');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
 assert.ok(detailing.includes('repeating-radial-gradient')&&detailing.includes('prefers-reduced-motion:reduce')&&detailing.includes('prefers-contrast:more'),'La capa de detalle debe incluir texturas y respetar accesibilidad.');
-assert.ok(html.includes('data-build="4.42"')&&html.includes('V 4.41'),'La versión 4.41 debe ser visible y coherente.');
+assert.ok(html.includes('data-build="4.42"')&&html.includes('V 4.42'),'La versión 4.42 debe ser visible y coherente.');
 
 assert.ok(html.includes('identity-professional.css')&&sw.includes('./identity-professional.css'),'La capa profesional debe estar enlazada y disponible offline.');
 assert.ok(professional.includes('Sistema de acabado profesional')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
@@ -79,12 +80,12 @@ assert.ok(interactionQuality.includes('--interaction-target:44px')&&interactionQ
 assert.ok(interactionQuality.includes('.radio-kicker')&&interactionQuality.includes('.radio-timer-control span')&&interactionQuality.includes('.volume-control span'),'Los rótulos funcionales del reproductor deben tener lectura cómoda.');
 assert.ok(core.includes("version:'4.42'")&&data.OCARINA_VERSION==='4.42'&&html.includes('data-build="4.42"'),'La versión debe estar sincronizada entre núcleo, catálogo y portada.');
 assert.ok(html.includes('solo se comparten con OpenStreetMap si abrís el mapa')&&toolsModule.includes('Solo se comparten con OpenStreetMap si abrís el mapa'),'La privacidad de ubicación debe explicar el paso voluntario hacia el proveedor cartográfico.');
-assert.ok(sw.includes('ocarina-movil-v442'),'La caché debe tener una clave nueva para la versión 4.41.');
+assert.ok(sw.includes('ocarina-movil-v442'),'La caché debe tener una clave nueva para la versión 4.42.');
 
 assert.ok(html.includes('Un desarrollo de')&&html.includes('Universo Ocarina')&&html.includes('footerYear')&&html.includes('footer-version'),'El pie institucional debe mostrar autoría, origen y versión.');
 assert.ok(html.includes('Contacto por WhatsApp')&&html.includes('Compartir por WhatsApp'),'Deben estar disponibles contacto y difusión por WhatsApp.');
 assert.ok(app.includes("document.querySelector('link[rel=\"canonical\"]')")&&app.includes("url:canonicalUrl")&&app.includes("writeText(canonicalUrl)"),'Compartir debe utilizar el enlace canónico sin anclas.');
-assert.ok(privacy.includes('V 4.41')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
+assert.ok(privacy.includes('V 4.42')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
 assert.ok(web.includes('no implica adhesión institucional ni política')&&web.includes('Una selección editorial'),'La webgrafía debe explicar su criterio y su atribución.');
 assert.ok(manifest.version==='4.42'&&sw.includes('ocarina-movil-v442')&&sw.includes('./identity-final-credits.css'),'Versión y caché deben estar sincronizadas.');
 assert.ok(finalCredits.includes('.site-footer')&&finalCredits.includes('.footer-actions')&&finalCredits.includes('prefers-reduced-motion:reduce'),'El cierre visual debe ser responsive y accesible.');
