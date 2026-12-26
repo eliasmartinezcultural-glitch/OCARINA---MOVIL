@@ -52,7 +52,7 @@ assert.ok(web.includes('sourceGrid')&&web.includes('sourceSearch')&&webjs.includ
 
 assert.ok(css.includes('.dedication-section')&&css.includes('.source-grid')&&css.includes('@media(orientation:landscape)')&&css.includes('prefers-contrast:more'));
 assert.ok(!app.includes("item.id==='postal'")&&!app.includes("agenda:'▤'")&&!toolsModule.includes('printBooklet'));
-assert.ok(sw.includes('ocarina-movil-v434')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
+assert.ok(sw.includes('ocarina-movil-v435')&&sw.includes('./core.js')&&!sw.includes('regalo-historia.html')&&sw.includes('./webgrafia.html')&&sw.includes('./webgrafia.js')&&sw.includes('./modules/curiosity-game.js'));assert.ok(!sw.includes('postal-chanar.svg')&&!sw.includes('agenda-contactos-chanar'));
 assert.equal(manifest.version,'4.35');assert.equal(manifest.orientation,'any');assert.equal(manifest.start_url,'./');
 assert.ok(privacy.includes('Ubicación voluntaria')&&privacy.includes('no las guarda ni las envía'));assert.ok(notFound.includes('not-found'));
 
@@ -64,6 +64,7 @@ assert.ok(html.includes('id="discoverySearch"')&&html.includes('data-discovery-f
 assert.ok(discovery.includes("core.modules.register('discovery'")&&discovery.includes('aria-pressed')&&discovery.includes('normalize('),'El buscador debe ser accesible, tolerar acentos y estar conectado al núcleo.');
 assert.ok(!app.includes('const audio=$')&&!app.includes("const nav=[...document.querySelectorAll('.nav-item')")&&!app.includes('Herramientas de Tender Puentes'),'La aplicación principal no debe volver a concentrar navegación, radio y herramientas.');
 assert.ok(!html.includes("agenda-contactos-chanar")&&!html.includes("Agenda de contactos"),"No deben quedar enlaces a la agenda retirada.");
+assert.ok(toolsModule.includes('modules/curiosity-game.js')&&toolsModule.includes('curiosityScript'),'El módulo de curiosidades debe cargarse desde la capa de herramientas.');
 assert.ok(curiosityGame.includes('function shuffle()')&&curiosityGame.includes('position>=deck.length'),'La colección debe mezclarse y no repetir hasta completar la vuelta.');
 assert.ok((curiosityGame.match(/\"id\":\"chanar-/g)||[]).length>=50,'La colección debe contener al menos 50 curiosidades.');
 assert.ok(curiosityGame.includes('Fuente: ')&&curiosityGame.includes('curiosity-game-button'),'Faltan atribución de fuentes o botón principal.');
