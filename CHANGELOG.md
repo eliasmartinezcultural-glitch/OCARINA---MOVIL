@@ -1,3 +1,11 @@
+## 4.49 · Compartir Ocarina Móvil con identidad propia
+- Se crea una imagen de presentación de marca para las vistas previas al compartir el enlace.
+- Se incorporan metadatos Open Graph completos: título, descripción, imagen, dimensiones, URL canónica y texto alternativo.
+- Se mejora la tarjeta para redes compatibles con vista previa grande.
+- El botón principal usa el menú nativo de compartir en celulares; en equipos sin esa función abre WhatsApp con un mensaje claro y el enlace público correcto.
+- Se actualiza la caché del service worker y se sincroniza la versión 4.49.
+- Nota: WhatsApp puede conservar temporalmente vistas previas antiguas y su compatibilidad con imágenes SVG depende de su rastreador; verificar la tarjeta real en WhatsApp una vez publicada.
+
 ## 4.48 · Experiencia móvil prioritaria
 - Se establece una capa mobile-first para teléfonos pequeños y grandes, con composición vertical, tarjetas legibles y controles táctiles amplios.
 - Se simplifica la navegación inferior a cinco destinos principales; Fuentes permanece accesible desde el pie institucional.
