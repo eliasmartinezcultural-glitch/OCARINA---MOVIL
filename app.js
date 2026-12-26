@@ -9,7 +9,7 @@ const universes=Array.isArray(window.OCARINA_UNIVERSES)?window.OCARINA_UNIVERSES
 const services=Array.isArray(window.OCARINA_SERVICES)?window.OCARINA_SERVICES:[];
 const gifts=Array.isArray(window.OCARINA_GIFTS)?window.OCARINA_GIFTS:[];
 const site=window.OCARINA_SITE||'';
-const appVersion=String(window.OCARINA_VERSION||'4.48');
+const appVersion=String(window.OCARINA_VERSION||'4.49');
 const versionLabel=$('#appVersion');
 const topVersion=$('#topVersion');
 if(versionLabel)versionLabel.textContent='OCARINA MÓVIL · VERSIÓN '+appVersion;
@@ -38,7 +38,7 @@ if(giftGrid)giftGrid.innerHTML=gifts.slice(0,5).map(item=>{const links=item.link
 const servicesGrid=$('#servicesGrid');
 if(servicesGrid)servicesGrid.innerHTML=services.map(item=>`<article class="service-card" role="listitem"><span class="service-number">${esc(item.number)}</span><span class="service-icon" aria-hidden="true">${esc(item.icon)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('');
 
-$('#shareBtn')?.addEventListener('click',async()=>{const canonicalUrl=document.querySelector('link[rel="canonical"]')?.href||'https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/';const data={title:'Ocarina Móvil · Ocarina Producciones',text:'Te comparto Ocarina Móvil, el espacio digital de Ocarina Producciones: historias, personas, territorio, proyectos y recursos de San Patricio del Chañar.',url:canonicalUrl};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(canonicalUrl);notify('Enlace copiado. Ya podés compartirlo.');}else notify('Usá la opción Compartir de tu navegador.');}catch(error){if(error.name!=='AbortError')notify('No se pudo compartir en este momento.');}});
+$('#shareBtn')?.addEventListener('click',async()=>{const canonicalUrl='https://eliasmartinezcultural-glitch.github.io/OCARINA---MOVIL/';const message='Te comparto Ocarina Móvil, una puerta digital a San Patricio del Chañar. Encontrá historias, recursos útiles, proyectos y producciones de Ocarina.\n\nConocelo acá: '+canonicalUrl;const data={title:'Ocarina Móvil · Ocarina Producciones',text:message,url:canonicalUrl};try{if(navigator.share){await navigator.share(data);return;}const whatsappUrl='https://wa.me/?text='+encodeURIComponent(message);window.open(whatsappUrl,'_blank','noopener,noreferrer');}catch(error){if(error.name!=='AbortError'){try{await navigator.clipboard.writeText(message);notify('Mensaje y enlace copiados. Ya podés pegarlos en WhatsApp.');}catch(copyError){notify('No se pudo abrir WhatsApp. Copiá el enlace desde el pie de página.');}}}});
 
 let installPrompt=null;const installBtn=$('#installBtn');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installBtn)installBtn.hidden=false;});
