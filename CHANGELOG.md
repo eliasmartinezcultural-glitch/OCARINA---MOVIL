@@ -1,4 +1,4 @@
-## 4.44 · Microdetalle editorial
+## 4.45 · Dos temas, una misma identidad\n- Se conserva la vista Estándar oscura sin cambios visuales y se incorpora la vista Pastel clara, basada en la misma identidad Terruño + Tecnología.\n- Se agrega un selector accesible Oscuro / Pastel que recuerda la elección en el dispositivo, sin cuentas ni transmisión de preferencias.\n- El tema claro adapta superficies, tipografía, tarjetas, juego, dedicatoria, contacto, navegación y reproductor con tonos de papel, arcilla y azul suave.\n- La nueva hoja se integra en la caché sin conexión; se respetan movimiento reducido y contraste alto.\n\n## 4.44 · Microdetalle editorial
 - Se incorpora una segunda pasada de acabado fino: trama cartográfica, líneas de registro, bordes de papel, relieves discretos, jerarquías tipográficas y remates de cobre/azul.
 - Se afinan tarjetas, documentos, juego de curiosidades, dedicatoria, contacto, reproductor y pie institucional.
 - Cambios exclusivamente CSS; no se modifica el HTML estructural, la lógica de módulos, los contenidos ni la Ley Mundial de Diseño.
