@@ -1,3 +1,10 @@
+## 4.50 · Semillas Ocarina
+- Se incorpora una sección breve y cálida para presentar Semillas Ocarina como iniciativa social y solidaria.
+- Se explica que la colaboración se comparte de boca en boca, sin campañas masivas ni compromisos.
+- Se presenta el alias ocarina.guitarra a nombre de Elías Martínez y un botón funcional para copiarlo.
+- Se deja explícito que todo aporte es voluntario y que no condiciona el acceso ni el disfrute de Ocarina Móvil.
+- Se crea una identidad visual propia, coherente con los temas Estándar y Pastel y optimizada para celulares.
+
 ## 4.49 · Compartir Ocarina Móvil con identidad propia
 - Se crea una imagen de presentación de marca para las vistas previas al compartir el enlace.
 - Se incorporan metadatos Open Graph completos: título, descripción, imagen, dimensiones, URL canónica y texto alternativo.
