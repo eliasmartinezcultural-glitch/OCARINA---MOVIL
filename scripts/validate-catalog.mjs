@@ -38,7 +38,7 @@ assert.ok(html.includes('%0A%0AConocelo%20ac%C3%A1%3A')&&html.includes('OCARINA-
 
 assert.ok(html.includes('Historias,<br><em>personas y territorio.</em>'),'La identidad principal no coincide.');
 assert.ok(!/Todo lo cercano|a mano\./i.test(html),'No debe permanecer el lema anterior.');
-assert.ok(html.includes('radioMute')&&html.includes('radioRetry')&&html.includes('radioElapsed')&&html.includes('radioVisualizer'),'Faltan controles del reproductor avanzado.');
+assert.ok(html.includes('radioMute')&&html.includes('radioRetry')&&html.includes('radioOptionsToggle'),'Los controles avanzados deben permanecer disponibles dentro de las opciones.');
 assert.ok(radioModule.includes('navigator.mediaSession')&&radioModule.includes('ocarina-radio-volume')&&radioModule.includes('ocarina-radio-muted'),'Faltan integración multimedia o preferencias persistentes de radio.');
 assert.ok(radioModule.includes("setAction('play'")&&radioModule.includes("setAction('pause'")&&radioModule.includes('mediaState(')&&radioModule.includes('MediaMetadata'),'Faltan controles y metadatos multimedia para pantalla bloqueada.');
 assert.ok(html.includes('id="servicesGrid"')&&html.includes('¿En qué podemos ayudarte?')&&app.includes('services.map(')&&html.includes('Consultar por un servicio'),'La página debe explicar los servicios y ofrecer un contacto claro.');
