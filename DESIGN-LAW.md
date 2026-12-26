@@ -194,7 +194,8 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - El arte decorativo no puede competir con el dato, el botón ni el enlace a la fuente. Debe respetar contraste, lectura de 16–18 px, foco visible, 48 × 48 px de área táctil, movimiento reducido y contraste alto.
 - Cada ilustración y hoja de estilo nueva se incluye en el Service Worker, la validación automática y el registro de versión. No se declara publicada hasta completar validación y despliegue.
 
-\n## 19. Acabado artesanal de precisión — versión 1.6
+
+## 19. Acabado artesanal de precisión — versión 1.6
 - La página completa puede sumar capas de papel, arcilla, cobre, relieve, grano, estratos y cartografía; la textura debe ser sutil y nunca competir con el contenido.
 - La materialidad se aplica de forma coherente entre portada, secciones, biblioteca, proyectos, dedicatoria, radio, navegación y pie; no se crean estilos aislados que rompan la identidad.
 - Los bordes dobles, filetes, esquinas grabadas, sombras y luces rasantes deben compartir una misma lógica visual y mantener contraste.
