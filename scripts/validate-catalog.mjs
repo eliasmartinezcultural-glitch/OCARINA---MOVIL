@@ -71,7 +71,7 @@ assert.ok(accessibility.includes("core.storage.get('ocarina-text-scale'")&&acces
 assert.ok(html.includes('id="curiosityGame"')&&html.includes('id="curiosityNext"'),'La memoria debe presentar el juego de curiosidades de un solo botón.');
 assert.ok(curiosityGame.includes('1969')&&curiosityGame.includes('1971')&&curiosityGame.includes('Dique Ballester')&&curiosityGame.includes('distintas variedades de papa'),'Faltan datos documentados en la colección.');
 assert.ok(curiosityGame.includes('Fuente: ')&&html.includes('rel="noopener noreferrer"'),'Los enlaces de fuentes deben estar protegidos y atribuidos.');
-assert.ok(sw.includes('ocarina-movil-v449')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js')&&sw.includes('./modules/curiosity-game.js'),'La caché nueva debe incluir accesibilidad y el juego de curiosidades.');
+assert.ok(sw.includes('ocarina-movil-v450')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js')&&sw.includes('./modules/curiosity-game.js'),'La caché nueva debe incluir accesibilidad y el juego de curiosidades.');
 assert.ok(!sw.includes('ocarina-movil-v434')&&!sw.includes('ocarina-movil-v432'),'No deben quedar referencias a cachés anteriores.');
 assert.ok(security.includes('credenciales')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
 
@@ -80,19 +80,19 @@ assert.ok(interactionQuality.includes('--interaction-target:44px')&&interactionQ
 assert.ok(interactionQuality.includes('.radio-kicker')&&interactionQuality.includes('.radio-timer-control span')&&interactionQuality.includes('.volume-control span'),'Los rótulos funcionales del reproductor deben tener lectura cómoda.');
 assert.ok(core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50'&&html.includes('data-build="4.50"'),'La versión debe estar sincronizada entre núcleo, catálogo y portada.');
 assert.ok(html.includes('solo se comparten con OpenStreetMap si abrís el mapa')&&toolsModule.includes('Solo se comparten con OpenStreetMap si abrís el mapa'),'La privacidad de ubicación debe explicar el paso voluntario hacia el proveedor cartográfico.');
-assert.ok(sw.includes('ocarina-movil-v449'),'La caché debe tener una clave nueva para la versión 4.50.');
+assert.ok(sw.includes('ocarina-movil-v450'),'La caché debe tener una clave nueva para la versión 4.50.');
 
 assert.ok(html.includes('Un desarrollo de')&&html.includes('Universo Ocarina')&&html.includes('footerYear')&&html.includes('footer-version'),'El pie institucional debe mostrar autoría, origen y versión.');
 assert.ok(html.includes('Contacto por WhatsApp')&&html.includes('Compartir esta página por WhatsApp'),'Deben estar disponibles contacto y difusión por WhatsApp.');
 assert.ok(app.includes("document.querySelector('link[rel=\"canonical\"]')")&&app.includes("url:canonicalUrl")&&app.includes("writeText(message)"),'Compartir debe utilizar el enlace canónico sin anclas.');
 assert.ok(privacy.includes('V 4.50')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
 assert.ok(web.includes('no implica adhesión institucional ni política')&&web.includes('Una selección editorial'),'La webgrafía debe explicar su criterio y su atribución.');
-assert.ok(manifest.version==='4.50'&&sw.includes('ocarina-movil-v449')&&sw.includes('./identity-final-credits.css'),'Versión y caché deben estar sincronizadas.');
+assert.ok(manifest.version==='4.50'&&sw.includes('ocarina-movil-v450')&&sw.includes('./identity-final-credits.css'),'Versión y caché deben estar sincronizadas.');
 assert.ok(finalCredits.includes('.site-footer')&&finalCredits.includes('.footer-actions')&&finalCredits.includes('prefers-reduced-motion:reduce'),'El cierre visual debe ser responsive y accesible.');
 assert.ok(html.includes('og:url')&&html.includes('twitter:description')&&web.includes('rel="canonical"')&&privacy.includes('rel="canonical"'),'Las páginas públicas deben tener metadatos y URL canónica.');
 
 assert.ok(finalCredits.includes('Capa estética de autor')&&finalCredits.includes('prefers-reduced-motion:reduce')&&finalCredits.includes('prefers-contrast:more'),'La capa estética 4.50 debe ser visual y respetar accesibilidad.');
-assert.ok(sw.includes('ocarina-movil-v449')&&manifest.version==='4.50'&&core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50','La versión 4.50 debe quedar sincronizada.');
+assert.ok(sw.includes('ocarina-movil-v450')&&manifest.version==='4.50'&&core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50','La versión 4.50 debe quedar sincronizada.');
 
 assert.ok(finalCredits.includes('Microdetalle editorial')&&finalCredits.includes('.hero-grid')&&finalCredits.includes('prefers-reduced-motion:reduce')&&finalCredits.includes('prefers-contrast:more'),'La capa 4.50 debe ser exclusivamente estética y respetar accesibilidad.');
 assert.ok(html.includes('identity-pastel-theme.css')&&sw.includes('./identity-pastel-theme.css'),'El tema Pastel debe estar enlazado y disponible offline.');
@@ -100,9 +100,9 @@ assert.ok(html.includes('data-theme-choice="dark"')&&html.includes('data-theme-c
 assert.ok(app.includes("core.storage.get('ocarina-theme','dark')")&&app.includes("core.storage.set('ocarina-theme',selected)")&&app.includes("setAttribute('aria-pressed',String(active))"),'La elección de tema debe persistir localmente y comunicar el estado accesible.');
 assert.ok(html.includes('localStorage.getItem("ocarina-theme")==="light"')&&html.indexOf('<meta name="theme-color"')<html.indexOf('localStorage.getItem("ocarina-theme")')&&pastelTheme.includes('html[data-theme="light"]'),'El tema guardado debe aplicarse antes de la primera presentación y actualizar la metadata.');
 assert.ok(pastelTheme.includes('prefers-reduced-motion:reduce')&&pastelTheme.includes('prefers-contrast:more')&&pastelTheme.includes('.radio-dock-pro')&&pastelTheme.includes('.bottom-nav'),'El tema Pastel debe cubrir la experiencia completa y respetar accesibilidad.');
-assert.ok(core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50'&&html.includes('data-build="4.50"')&&manifest.version==='4.50'&&sw.includes('ocarina-movil-v449'),'La versión 4.50 debe estar sincronizada en todos los componentes.');
+assert.ok(core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50'&&html.includes('data-build="4.50"')&&manifest.version==='4.50'&&sw.includes('ocarina-movil-v450'),'La versión 4.50 debe estar sincronizada en todos los componentes.');
 
-assert.ok(sw.includes('ocarina-movil-v449')&&manifest.version==='4.50'&&core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50'&&html.includes('data-build="4.50"'),'La versión 4.50 debe quedar sincronizada.');
+assert.ok(sw.includes('ocarina-movil-v450')&&manifest.version==='4.50'&&core.includes("version:'4.50'")&&data.OCARINA_VERSION==='4.50'&&html.includes('data-build="4.50"'),'La versión 4.50 debe quedar sincronizada.');
 
 assert.ok(pastelTheme.includes('.curiosity-game-section{')&&pastelTheme.includes('.radio-dock-pro.is-focus-mode')&&pastelTheme.includes('.radio-visualizer i'),'Los fondos de curiosidades y los modos ampliados de radio deben adaptarse al tema claro.');
 
