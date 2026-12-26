@@ -1,3 +1,10 @@
+## 4.51 · Ocarina Radio, simple y completa
+- Se reduce la vista inicial del reproductor a identidad, estado, reproducción/pausa y ocultar.
+- Los controles secundarios se agrupan en «Más opciones»: volumen, silencio, reconexión, temporizador, modo de escucha y acceso externo a Zeno.
+- Se conserva la transmisión de fondo, Media Session, preferencias de volumen, temporizador y posibilidad de ocultar/reabrir sin detener el audio.
+- Se unifica el acabado visual con Terruño + Tecnología en Estándar y Pastel, con prioridad móvil y controles accesibles.
+- Se conserva 4.50 como versión de referencia y se publica esta mejora como evolución independiente.
+
 ## 4.50 · Semillas Ocarina
 - Se incorpora una sección breve y cálida para presentar Semillas Ocarina como iniciativa social y solidaria.
 - Se explica que la colaboración se comparte de boca en boca, sin campañas masivas ni compromisos.
