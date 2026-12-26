@@ -316,3 +316,12 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Los temas se prueban en la portada, todas las secciones, Webgrafía, Privacidad, estados interactivos, foco de teclado, zoom de texto, alto contraste y pantallas desde 320 CSS px.
 - La navegación activa debe reflejar de forma coherente las secciones secundarias sin agregar destinos innecesarios a la barra inferior.
 - La hoja global debe estar en la caché offline, en las pruebas y en el registro de versión. No se declara la versión terminada sin validar la estructura y la publicación pública.
+
+
+## 28. Paleta viva Terruño + Tecnología — versión 4.53
+- La identidad cromática no se limita a dos o tres tonos: utiliza familias coordinadas de arcilla, greda, cobre, oro de cosecha, jarilla, vegetación, agua, cielo e índigo.
+- Estándar oscuro y Pastel claro deben expresar la misma identidad con luminosidad y contraste adecuados a cada tema.
+- Los colores se distribuyen por jerarquía: superficies amplias y fondos primero; tarjetas y componentes después; acentos y estados al final. No convertir toda la interfaz en una sucesión de colores saturados.
+- Las secciones pueden tener matices propios, pero comparten tinta, bordes, radios, sombras y lenguaje material.
+- En tema claro, texto y controles conservan contraste suficiente sobre cada superficie; en tema oscuro, los acentos no se confunden con texto secundario.
+- La paleta no modifica contenido, arquitectura ni comportamiento. Toda nueva hoja se incorpora a páginas auxiliares, validaciones y caché offline.
