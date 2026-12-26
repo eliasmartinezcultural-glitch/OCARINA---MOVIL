@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const context={window:{}};vm.runInNewContext(read('projects.js'),context);const data=context.window;
-assert.equal(data.OCARINA_VERSION,'4.43');
+assert.equal(data.OCARINA_VERSION,'4.44');
 for(const key of ['OCARINA_LINKS','OCARINA_WORKS','OCARINA_UNIVERSES','OCARINA_SERVICES','OCARINA_GIFTS'])assert.ok(Array.isArray(data[key]),key+' no es una lista.');
 assert.equal(data.OCARINA_GIFTS.length,5,'La biblioteca debe tener cinco documentos como máximo y los cinco seleccionados en esta edición.');
 assert.equal(data.OCARINA_UNIVERSES.length,6,'Deben existir seis proyectos principales.');
@@ -23,7 +23,7 @@ const navigation=read('modules/navigation.js'),radioModule=read('modules/radio.j
 const web=read('webgrafia.html'),webjs=read('webgrafia.js');
 const finalCredits=read('identity-final-credits.css');
 const privacy=read('privacidad.html'),notFound=read('404.html'),security=read('SECURITY.md');
-assert.ok(html.includes('data-build="4.43"')&&html.includes('id="topVersion"')&&html.includes('V 4.43'));
+assert.ok(html.includes('data-build="4.44"')&&html.includes('id="topVersion"')&&html.includes('V 4.44'));
 assert.ok(html.includes('Cinco documentos completos sobre San Patricio del Chañar')&&html.includes('BIBLIOTECA DIGITAL'));assert.ok(app.includes('gift-credit')&&app.includes('gifts.slice(0,5)'));
 assert.ok(html.includes('src="core.js"')&&core.includes('root.OcarinaCore=Object.freeze')&&core.includes('MAX_DIAGNOSTICS=40'),'Falta el núcleo compartido o su límite de diagnósticos.');
 assert.ok(core.includes('const modules=')&&radioModule.includes('core.storage.get')&&radioModule.includes('core.storage.set')&&radioModule.includes('core.lifecycle.onVisibilityChange'),'El motor o el módulo de radio no están integrados con el núcleo.');
@@ -59,7 +59,7 @@ assert.ok(curiosityVisual.includes('curiosity-game-section')&&curiosityVisual.in
 assert.ok(territoryArt.includes('Curvas de nivel')&&territoryArt.includes('Surcos de chacra')&&territoryArt.includes('Geometría de ondas')&&sw.includes('./assets/curiosity-territory.svg'),'La ilustración debe reunir paisaje, agricultura, memoria ornamental y caché offline.');
 assert.ok(html.includes('identity-detailing.css')&&sw.includes('./identity-detailing.css'),'La capa de detalle debe estar enlazada y disponible offline.');
 assert.ok(detailing.includes('repeating-radial-gradient')&&detailing.includes('prefers-reduced-motion:reduce')&&detailing.includes('prefers-contrast:more'),'La capa de detalle debe incluir texturas y respetar accesibilidad.');
-assert.ok(html.includes('data-build="4.43"')&&html.includes('V 4.43'),'La versión 4.43 debe ser visible y coherente.');
+assert.ok(html.includes('data-build="4.44"')&&html.includes('V 4.44'),'La versión 4.44 debe ser visible y coherente.');
 
 assert.ok(html.includes('identity-professional.css')&&sw.includes('./identity-professional.css'),'La capa profesional debe estar enlazada y disponible offline.');
 assert.ok(professional.includes('Sistema de acabado profesional')&&professional.includes('@media(max-width:380px)')&&professional.includes('prefers-reduced-motion:reduce')&&professional.includes('prefers-contrast:more'),'La capa profesional debe contemplar móvil y accesibilidad.');
@@ -71,25 +71,28 @@ assert.ok(accessibility.includes("core.storage.get('ocarina-text-scale'")&&acces
 assert.ok(html.includes('id="curiosityGame"')&&html.includes('id="curiosityNext"'),'La memoria debe presentar el juego de curiosidades de un solo botón.');
 assert.ok(curiosityGame.includes('1969')&&curiosityGame.includes('1971')&&curiosityGame.includes('Dique Ballester')&&curiosityGame.includes('distintas variedades de papa'),'Faltan datos documentados en la colección.');
 assert.ok(curiosityGame.includes('Fuente: ')&&html.includes('rel="noopener noreferrer"'),'Los enlaces de fuentes deben estar protegidos y atribuidos.');
-assert.ok(sw.includes('ocarina-movil-v442')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js')&&sw.includes('./modules/curiosity-game.js'),'La caché nueva debe incluir accesibilidad y el juego de curiosidades.');
+assert.ok(sw.includes('ocarina-movil-v444')&&sw.includes('./identity-accessibility.css')&&sw.includes('./modules/accessibility.js')&&sw.includes('./modules/curiosity-game.js'),'La caché nueva debe incluir accesibilidad y el juego de curiosidades.');
 assert.ok(!sw.includes('ocarina-movil-v434')&&!sw.includes('ocarina-movil-v432'),'No deben quedar referencias a cachés anteriores.');
 assert.ok(security.includes('credenciales')&&security.includes('revertir'),'Falta la política de seguridad y reversión.');
 
 assert.ok(html.includes('identity-interaction-quality.css')&&sw.includes('./identity-interaction-quality.css'),'La capa de interacción debe estar enlazada y disponible offline.');
 assert.ok(interactionQuality.includes('--interaction-target:44px')&&interactionQuality.includes('min-height:48px')&&interactionQuality.includes('prefers-reduced-motion:reduce')&&interactionQuality.includes('prefers-contrast:more'),'Los controles deben conservar áreas táctiles, movimiento reducido y contraste alto.');
 assert.ok(interactionQuality.includes('.radio-kicker')&&interactionQuality.includes('.radio-timer-control span')&&interactionQuality.includes('.volume-control span'),'Los rótulos funcionales del reproductor deben tener lectura cómoda.');
-assert.ok(core.includes("version:'4.43'")&&data.OCARINA_VERSION==='4.43'&&html.includes('data-build="4.43"'),'La versión debe estar sincronizada entre núcleo, catálogo y portada.');
+assert.ok(core.includes("version:'4.44'")&&data.OCARINA_VERSION==='4.44'&&html.includes('data-build="4.44"'),'La versión debe estar sincronizada entre núcleo, catálogo y portada.');
 assert.ok(html.includes('solo se comparten con OpenStreetMap si abrís el mapa')&&toolsModule.includes('Solo se comparten con OpenStreetMap si abrís el mapa'),'La privacidad de ubicación debe explicar el paso voluntario hacia el proveedor cartográfico.');
-assert.ok(sw.includes('ocarina-movil-v442'),'La caché debe tener una clave nueva para la versión 4.43.');
+assert.ok(sw.includes('ocarina-movil-v444'),'La caché debe tener una clave nueva para la versión 4.44.');
 
 assert.ok(html.includes('Un desarrollo de')&&html.includes('Universo Ocarina')&&html.includes('footerYear')&&html.includes('footer-version'),'El pie institucional debe mostrar autoría, origen y versión.');
 assert.ok(html.includes('Contacto por WhatsApp')&&html.includes('Compartir por WhatsApp'),'Deben estar disponibles contacto y difusión por WhatsApp.');
 assert.ok(app.includes("document.querySelector('link[rel=\"canonical\"]')")&&app.includes("url:canonicalUrl")&&app.includes("writeText(canonicalUrl)"),'Compartir debe utilizar el enlace canónico sin anclas.');
-assert.ok(privacy.includes('V 4.43')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
+assert.ok(privacy.includes('V 4.44')&&privacy.includes('tamaño de texto')&&privacy.includes('memoria caché')&&privacy.includes('OpenStreetMap'),'La política de privacidad debe describir las preferencias y funciones reales.');
 assert.ok(web.includes('no implica adhesión institucional ni política')&&web.includes('Una selección editorial'),'La webgrafía debe explicar su criterio y su atribución.');
-assert.ok(manifest.version==='4.43'&&sw.includes('ocarina-movil-v442')&&sw.includes('./identity-final-credits.css'),'Versión y caché deben estar sincronizadas.');
+assert.ok(manifest.version==='4.44'&&sw.includes('ocarina-movil-v444')&&sw.includes('./identity-final-credits.css'),'Versión y caché deben estar sincronizadas.');
 assert.ok(finalCredits.includes('.site-footer')&&finalCredits.includes('.footer-actions')&&finalCredits.includes('prefers-reduced-motion:reduce'),'El cierre visual debe ser responsive y accesible.');
 assert.ok(html.includes('og:url')&&html.includes('twitter:description')&&web.includes('rel="canonical"')&&privacy.includes('rel="canonical"'),'Las páginas públicas deben tener metadatos y URL canónica.');
 
-assert.ok(finalCredits.includes('Capa estética de autor')&&finalCredits.includes('prefers-reduced-motion:reduce')&&finalCredits.includes('prefers-contrast:more'),'La capa estética 4.43 debe ser visual y respetar accesibilidad.');
-assert.ok(sw.includes('ocarina-movil-v443')&&manifest.version==='4.43'&&core.includes("version:'4.43'")&&data.OCARINA_VERSION==='4.43','La versión 4.43 debe quedar sincronizada.');
+assert.ok(finalCredits.includes('Capa estética de autor')&&finalCredits.includes('prefers-reduced-motion:reduce')&&finalCredits.includes('prefers-contrast:more'),'La capa estética 4.44 debe ser visual y respetar accesibilidad.');
+assert.ok(sw.includes('ocarina-movil-v444')&&manifest.version==='4.44'&&core.includes("version:'4.44'")&&data.OCARINA_VERSION==='4.44','La versión 4.44 debe quedar sincronizada.');
+
+assert.ok(finalCredits.includes('Microdetalle editorial')&&finalCredits.includes('.hero-grid')&&finalCredits.includes('prefers-reduced-motion:reduce')&&finalCredits.includes('prefers-contrast:more'),'La capa 4.44 debe ser exclusivamente estética y respetar accesibilidad.');
+assert.ok(sw.includes('ocarina-movil-v444')&&manifest.version==='4.44'&&core.includes("version:'4.44'")&&data.OCARINA_VERSION==='4.44'&&html.includes('data-build="4.44"'),'La versión 4.44 debe quedar sincronizada.');

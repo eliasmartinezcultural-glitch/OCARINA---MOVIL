@@ -1,3 +1,9 @@
+## 4.44 · Microdetalle editorial
+- Se incorpora una segunda pasada de acabado fino: trama cartográfica, líneas de registro, bordes de papel, relieves discretos, jerarquías tipográficas y remates de cobre/azul.
+- Se afinan tarjetas, documentos, juego de curiosidades, dedicatoria, contacto, reproductor y pie institucional.
+- Cambios exclusivamente CSS; no se modifica el HTML estructural, la lógica de módulos, los contenidos ni la Ley Mundial de Diseño.
+- Se mantienen ajustes para pantallas pequeñas, movimiento reducido y contraste alto.
+
 ## 4.43 · Acabado estético de autor
 - Se profundiza la identidad Terruño + Tecnología con una capa visual de papel, tierra estratificada, cobre y cartografía azul.
 - Se refinan portada, jerarquías tipográficas, superficies, tarjetas, biblioteca, curiosidades, dedicatoria, reproductor y navegación.
