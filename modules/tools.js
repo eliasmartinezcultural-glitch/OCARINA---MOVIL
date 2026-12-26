@@ -11,7 +11,7 @@ locateButton?.addEventListener('click',()=>{
  if(locateButton)locateButton.disabled=true;
  navigator.geolocation.getCurrentPosition(position=>{
   const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=Math.round(position.coords.accuracy||0);
-  if(locationResult)locationResult.textContent='Tu ubicación aproximada: '+lat.toFixed(5)+', '+lon.toFixed(5)+' · precisión estimada '+accuracy+' m. Estas coordenadas se muestran aquí y no se envían ni guardan.';
+  if(locationResult)locationResult.textContent='Tu ubicación aproximada: '+lat.toFixed(5)+', '+lon.toFixed(5)+' · precisión estimada '+accuracy+' m. Ocarina no envía ni guarda estas coordenadas. Solo se comparten con OpenStreetMap si abrís el mapa.';
   if(locationMapLink){locationMapLink.href='https://www.openstreetmap.org/?mlat='+encodeURIComponent(lat)+'&mlon='+encodeURIComponent(lon)+'#map=17/'+lat+'/'+lon;locationMapLink.hidden=false;textContentSafe(locationMapLink,'Ver mapa (necesita internet) ↗');}
   if(locateButton)locateButton.disabled=false;
  },error=>{

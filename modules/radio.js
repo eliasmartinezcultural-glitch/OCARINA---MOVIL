@@ -1,4 +1,4 @@
-/* Radio Ocarina · reproducción de fondo, Media Session y temporizador */
+/* Radio Ocarina · reproducción de fondo, Media Session y temporizador · 4.40 */
 (()=>{'use strict';
 const core=window.OcarinaCore;if(!core)return;
 const $=selector=>document.querySelector(selector);

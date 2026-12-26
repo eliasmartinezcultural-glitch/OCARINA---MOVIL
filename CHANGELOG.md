@@ -1,3 +1,10 @@
+## 4.40 · Interacción precisa y privacidad transparente
+- Se unifica la versión del núcleo compartido con la versión pública 4.40.
+- Se amplían los objetivos táctiles de controles clave y la lectura de los rótulos funcionales del reproductor.
+- Se aclara cuándo las coordenadas permanecen en el dispositivo y cuándo se comparten al abrir el mapa externo.
+- Se amplía la Ley Mundial con reglas de interacción, privacidad explícita y coherencia entre núcleo, catálogo y caché.
+- Se incorpora una hoja transversal liviana para terminar de ajustar controles sin alterar la estructura de la página.
+
 ## 4.39 · Lectura cómoda y contenido resiliente
 - Se elevan los tamaños de lectura en tarjetas de proyectos, videos, documentos, acciones, radio, buscador y pie de página.
 - El ajuste de tamaño de texto también amplía descripciones de proyectos, producciones, documentos y servicios.

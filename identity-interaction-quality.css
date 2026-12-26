@@ -1,0 +1,29 @@
+/* OCARINA MÓVIL 4.40 · Precisión de interacción sin sumar complejidad */
+:root{--interaction-target:44px}
+.top-actions .install-button,.top-actions .share-button{min-height:var(--interaction-target)}
+.top-actions .share-button{min-width:var(--interaction-target);width:var(--interaction-target);height:var(--interaction-target)}
+.radio-tool-button,.radio-hide,.radio-external{min-width:var(--interaction-target);min-height:var(--interaction-target)}
+.radio-tool-button,.radio-hide{display:inline-grid;place-items:center}
+.radio-kicker,.radio-timer-control span,.volume-control span{font-size:13px;line-height:1.35}
+.radio-timer-control select{min-height:var(--interaction-target);font-size:14px}
+.volume-control input{min-height:var(--interaction-target);touch-action:pan-x}
+.bottom-nav .nav-item{min-height:48px}
+.location-action,.discovery-clear,.discovery-search button{min-height:var(--interaction-target)}
+:where(.install-button,.share-button,.radio-tool-button,.radio-hide,.radio-external,.radio-reopen,.bottom-nav .nav-item,.location-action,.discovery-filter):focus-visible{outline:3px solid #a9d7ff;outline-offset:3px;z-index:2}
+:where(button,a,input,select){scroll-margin-block:90px}
+button:disabled{cursor:not-allowed;opacity:.58}
+@media(hover:hover) and (pointer:fine){
+ .radio-tool-button:hover,.radio-hide:hover,.radio-external:hover,.share-button:hover{filter:brightness(1.18)}
+ .bottom-nav .nav-item:hover{background:rgba(213,167,125,.08)}
+}
+@media(max-width:390px){
+ .radio-pro-tools{gap:6px}
+ .radio-kicker,.radio-timer-control span,.volume-control span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(button,a){scroll-behavior:auto!important;transition:none!important}
+}
+@media(prefers-contrast:more){
+ .radio-kicker,.radio-timer-control span,.volume-control span{color:#fff}
+ .radio-tool-button,.radio-hide,.radio-external,.share-button,.install-button{border-color:#fff}
+}

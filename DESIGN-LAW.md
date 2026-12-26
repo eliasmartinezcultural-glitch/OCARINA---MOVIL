@@ -226,3 +226,14 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - Los avisos de ubicación explicarán antes de solicitar permiso que la acción es voluntaria y que las coordenadas no se envían ni se almacenan.
 - El alcance del buscador debe describirse con precisión: nunca debe prometer que busca en secciones o contenidos que no indexa.
 - Cada ajuste tipográfico se revisa en pantallas pequeñas, con ampliación de texto y contraste alto, sin reducir el tamaño de los controles.
+
+
+## 22. Interacción precisa, privacidad explícita y coherencia técnica — versión 1.9
+- Todo control que se utiliza con el dedo debe ofrecer un área de interacción cómoda, preferentemente de al menos 44 × 44 px y sin depender de precisión milimétrica.
+- Los controles del reproductor, compartir, instalar y navegación deben conservar foco visible, contraste suficiente y estados comprensibles; no se acepta que una etiqueta pequeña reduzca la claridad de una acción.
+- Los textos funcionales del reproductor y sus controles tendrán un tamaño legible. Los rótulos decorativos pueden ser menores solo cuando no sean necesarios para comprender o completar una acción.
+- La ubicación se solicita únicamente después de una acción voluntaria. La interfaz debe distinguir entre el tratamiento que realiza Ocarina y el tratamiento que realiza un servicio externo cuando la persona decide abrirlo.
+- Los mensajes de privacidad deben describir el flujo real: Ocarina no transmite ni almacena coordenadas; al abrir el mapa, las coordenadas forman parte de la dirección solicitada al proveedor cartográfico.
+- La versión del núcleo, el catálogo, la portada, la caché offline y las pruebas deben permanecer sincronizadas.
+- Las mejoras no deben agregar pasos, pantallas, registros de cuenta ni recopilación de datos. La complejidad técnica permanece detrás de una experiencia pública directa.
+- Cada cambio se valida con pruebas automáticas y verificación de publicación; no se declara probado en un teléfono físico si no se realizó esa comprobación.
