@@ -1,6 +1,6 @@
 # Ley Mundial de Diseño y Evolución — Ocarina Móvil
 
-**Documento rector · Versión 1.6 · Actualizada para Ocarina Móvil 4.37**
+**Documento rector · Versión 1.7 · Actualizada para Ocarina Móvil 4.38**
 
 Esta ley rige toda decisión visual, funcional y editorial. Ninguna actualización puede degradar silenciosamente una capacidad aprobada. Si una propuesta contradice esta ley, se corrige o se documenta una excepción antes de incorporarla.
 
@@ -204,3 +204,14 @@ Antes de cada cambio identificar problema, personas afectadas, sección, benefic
 - El foco de teclado debe ser visible sobre todas las superficies; los estados hover nunca serán el único indicador de interacción.
 - Las mejoras globales deben respetar tamaños táctiles, zoom, movimiento reducido, contraste alto, safe areas y lectura en pantallas pequeñas.
 - Cada capa nueva se incorpora al shell offline, la validación automática, el registro de cambios y la versión pública.
+
+
+## 20. Claridad de servicios y orientación simple — versión 1.7
+- La página debe ayudar a comprender rápidamente qué ofrece Ocarina y cómo iniciar un contacto, sin convertir la portada en un catálogo comercial invasivo.
+- Los servicios se presentan en una síntesis breve, con lenguaje cotidiano y alcance coherente con las capacidades declaradas en el catálogo. No se inventan clientes, resultados, precios ni certificaciones.
+- La llamada principal a la acción debe describir qué sucede al tocarla y abrir un canal directo con un mensaje inicial comprensible.
+- La navegación inferior identifica de forma semántica la sección activa mediante aria-current; los símbolos ornamentales no reemplazan los nombres accesibles.
+- Los cambios de sección no deben provocar anuncios excesivos en lectores de pantalla. Las regiones vivas se reservan para mensajes breves de estado y contenido que realmente cambia por interacción.
+- Los controles que ocultan o muestran paneles deben trasladar el foco de teclado a un destino visible y permitir cerrar modos de escucha con Escape.
+- El buscador debe indicar a qué región pertenece y dónde se anuncian sus resultados. Los estados vacíos deben ser comprensibles y permitir corregir la búsqueda.
+- Cada mejora se verifica con controles de enlaces internos, IDs únicos, sintaxis, accesibilidad estructural, caché offline y publicación pública.

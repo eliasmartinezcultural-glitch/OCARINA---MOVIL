@@ -34,10 +34,10 @@ audio?.addEventListener('error',()=>{stopElapsed();status('error');});
 try{const saved=Number(core.storage.get('ocarina-radio-volume','0.8'));if(Number.isFinite(saved)&&saved>=0&&saved<=1&&volume)volume.value=String(saved);if(audio)audio.volume=Number(volume?.value??.8);if(audio)audio.muted=core.storage.get('ocarina-radio-muted','false')==='true';if(core.storage.get('ocarina-radio-hidden','0')==='1'){dock.hidden=true;reopen.hidden=false;}}catch(error){}
 paintMute();setMetadata();
 setAction('play',start);setAction('pause',()=>audio?.pause());setAction('stop',()=>{audio?.pause();clearSleep();});setAction('seekbackward',null);setAction('seekforward',null);setAction('previoustrack',null);setAction('nexttrack',null);
-hide?.addEventListener('click',()=>{if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;core.storage.set('ocarina-radio-hidden','1');});
-reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');});
-$('#showRadio')?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');dock?.scrollIntoView({behavior:'smooth',block:'nearest'});});
-if(location.hash==='#radio'||location.hash==='#escuchar'){if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');}
+hide?.addEventListener('click',()=>{if(dock?.classList.contains('is-focus-mode')){dock.classList.remove('is-focus-mode');focus?.setAttribute('aria-pressed','false');if(focus){focus.textContent='⛶';focus.setAttribute('aria-label','Activar modo de escucha');}}if(dock)dock.hidden=true;if(reopen)reopen.hidden=false;core.storage.set('ocarina-radio-hidden','1');reopen?.focus();});
+reopen?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');play?.focus();});
+$('#showRadio')?.addEventListener('click',()=>{if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');dock?.scrollIntoView({behavior:'smooth',block:'nearest'});play?.focus();});
+if(location.hash==='#radio'||location.hash==='#escuchar'){if(dock)dock.hidden=false;if(reopen)reopen.hidden=true;core.storage.remove('ocarina-radio-hidden');}\ndocument.addEventListener('keydown',event=>{if(event.key==='Escape'&&dock?.classList.contains('is-focus-mode')){dock.classList.remove('is-focus-mode');focus?.setAttribute('aria-pressed','false');if(focus){focus.textContent='⛶';focus.setAttribute('aria-label','Activar modo de escucha');}focus?.focus();}});
 status('ready');paintElapsed();
 core.lifecycle.onVisibilityChange(({hidden})=>{if(hidden&&!audio?.paused)stopElapsed();else if(!hidden&&!audio?.paused)startElapsed();});
 core.lifecycle.onPageHide(()=>{if(!audio?.paused)stopElapsed();});

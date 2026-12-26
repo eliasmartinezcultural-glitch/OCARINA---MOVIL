@@ -1,3 +1,11 @@
+## 4.38 · Claridad, navegación y contacto
+- Se incorpora una presentación breve y clara de los tres servicios de Ocarina, reutilizando el catálogo existente.
+- Se mejora el texto y el destino de la llamada principal a WhatsApp para facilitar consultas comerciales.
+- La navegación inferior comunica la sección activa a lectores de pantalla y mantiene orientación al recorrer curiosidades y dedicatoria.
+- Se mejora el manejo del foco al ocultar, reabrir o cerrar el modo de escucha de la radio.
+- Se retiran regiones vivas innecesarias de las colecciones para evitar anuncios extensos; se refuerza la descripción accesible del buscador.
+- Se suma una capa visual ligera para los servicios y se amplían las verificaciones automáticas de estructura.
+
 ## 4.37 · Acabado artesanal de precisión
 - Se incorpora una capa visual transversal con texturas de papel, arcilla, cobre, relieve y cartografía de baja intensidad.
 - Se refinan portada, encabezados, biblioteca, buscador, proyectos, dedicatoria, radio, navegación inferior y pie de página con una terminación coherente.
